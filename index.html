@@ -5,48 +5,304 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#07090a">
 <title>Ôn thi</title>
-<script src="config.js?v=2"></script>
-<script src="assets/doom-site.js?v=2"></script>
+<script>document.documentElement.classList.add("js")</script>
+<script src="config.js?v=3"></script>
+<script src="assets/doom-site.js?v=3"></script>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
-:root{--bg:#e9eeeb;--paper:#f8faf9;--ink:#0d1511;--ink-2:#2c3a33;--muted:#53625a;--line:#cbd5cf;--accent:#0c7a45;--accent-soft:#d5ecdf;--on-accent:#fff;--glow:color-mix(in srgb,var(--accent) 10%,transparent);--display:"Barlow Condensed", "Be Vietnam Pro", sans-serif;color-scheme:light}
-[data-theme=dark]{--bg:#07090a;--paper:#0f1412;--ink:#e3ebe6;--ink-2:#bfcac3;--muted:#8c9a92;--line:#2e3d35;--accent:#3ee08f;--accent-soft:#0f2a1d;--on-accent:#03130a;--glow:color-mix(in srgb,var(--accent) 18%,transparent);color-scheme:dark}
-.theme-btn{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink-2,var(--ink));cursor:pointer;transition:border-color .15s,color .15s}
+:root{--bg:#e9eeeb;--paper:#f8faf9;--sunk:#dfe6e2;--ink:#0d1511;--ink-2:#2c3a33;--muted:#53625a;--line:#cbd5cf;--accent:#0c7a45;--accent-ink:#095c34;--accent-soft:#d5ecdf;--on-accent:#fff;--glow:color-mix(in srgb,var(--accent) 10%,transparent);
+  --display:"Barlow Condensed","Be Vietnam Pro",sans-serif;--sans:"Be Vietnam Pro",system-ui,sans-serif;--serif:"Literata",Georgia,serif;
+  --st-ink:#f1ebe7;--st-muted:#c9bdb6;--st-red:#ff6a50;--st-green:#7af0b3;--ease:cubic-bezier(.16,1,.3,1);color-scheme:light}
+[data-theme=dark]{--bg:#07090a;--paper:#0f1412;--sunk:#161d1a;--ink:#e3ebe6;--ink-2:#bfcac3;--muted:#8c9a92;--line:#2e3d35;--accent:#3ee08f;--accent-ink:#7af0b3;--accent-soft:#0f2a1d;--on-accent:#03130a;--glow:color-mix(in srgb,var(--accent) 18%,transparent);color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html.rm{scroll-behavior:auto}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;background-image:radial-gradient(900px 500px at 50% 0,var(--glow),transparent 70%);background-repeat:no-repeat}
+::selection{background:var(--accent);color:var(--on-accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+a{color:inherit}
+.theme-btn{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink-2);cursor:pointer;transition:border-color .15s,color .15s}
 .theme-btn:hover{border-color:var(--accent);color:var(--accent)}
 [data-theme=dark] .theme-btn svg{transform:rotate(180deg)}
-.theme-btn svg{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-.theme-btn{position:fixed;top:16px;right:16px}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding:24px}
-main{max-width:720px;width:100%}
-h1{font-size:clamp(30px,5vw,42px);line-height:1.12;letter-spacing:-.025em;margin:0 0 12px}
-p{color:var(--muted);margin:0 0 30px;font-size:17px;line-height:1.6;max-width:58ch;text-wrap:pretty}
+.theme-btn svg{transition:transform .35s var(--ease)}
+.kick{display:block;font:700 15px/1.2 var(--display);text-transform:uppercase;letter-spacing:.14em;color:var(--accent);margin:0 0 14px}
+
+/* ---------- ① hero ---------- */
+.s-hero{min-height:100svh;display:grid;place-items:center;padding:96px 24px 40px;position:relative}
+.hero-in{max-width:760px;width:100%}
+.s-hero > .sigil-wrap{width:min(760px,130vw);aspect-ratio:1;left:50%;top:50%;translate:-50% -54%}
+.doom-lit .s-hero > .sigil-wrap{opacity:calc(var(--sigil-op)*.72)}
+h1{font-family:var(--display);text-transform:uppercase;font-size:clamp(44px,7vw,72px);line-height:.98;letter-spacing:.005em;margin:0 0 18px;text-wrap:balance}
+.lead{color:var(--muted);margin:0 0 30px;font-size:17px;line-height:1.6;max-width:58ch;text-wrap:pretty;text-shadow:0 1px 10px var(--bg),0 0 2px var(--bg)}
 .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 a.card{display:block;text-decoration:none;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px;transition:transform .12s,border-color .12s}
-a.card:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 10px 24px -16px rgba(29,36,51,.35)}
-a.card b{display:block;font-size:19px;margin-bottom:6px;color:var(--accent)}
-a.card span{color:var(--muted);font-size:15px}
-body{background-image:radial-gradient(900px 500px at 50% 20%,var(--glow),transparent 70%)}
-::selection{background:var(--accent);color:var(--on-accent)}
-h1{font-family:var(--display);text-transform:uppercase;font-size:clamp(44px,7vw,72px);line-height:.98;letter-spacing:.005em;text-wrap:balance;margin-bottom:18px}
-a.card b{font-family:var(--display);text-transform:uppercase;letter-spacing:.04em;font-size:24px}
-a.card:hover{box-shadow:0 0 0 1px var(--accent),0 16px 34px -14px color-mix(in srgb,var(--accent) 50%,transparent)}
+a.card:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 16px 34px -14px color-mix(in srgb,var(--accent) 50%,transparent)}
+a.card b{display:block;font-family:var(--display);text-transform:uppercase;letter-spacing:.04em;font-size:24px;margin-bottom:6px;color:var(--accent)}
+a.card span{color:var(--muted);font-size:15px;line-height:1.5}
+a.card .meta{display:block;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font:600 13.5px/1.4 var(--sans);color:var(--ink-2)}
+a.card .meta:empty{display:none}
+.cue{display:flex;align-items:center;gap:10px;margin:34px 0 0;color:var(--muted);font-size:14.5px;text-decoration:none;width:max-content}
+.cue:hover{color:var(--accent)}
+.cue i{display:block;width:22px;height:22px;border:1.6px solid currentColor;border-radius:50%;position:relative}
+.cue i::after{content:"";position:absolute;left:50%;top:42%;width:7px;height:7px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translate(-50%,-50%) rotate(45deg)}
+:root:not(.rm) .cue i{animation:cue 2.2s var(--ease) infinite}
+@keyframes cue{0%,100%{transform:none}50%{transform:translateY(5px)}}
+
+/* ---------- story stages (② ③b ④): always cinematic dark ---------- */
+.st{position:relative;background:#050302;color:var(--st-ink);--p:0}
+.st-stage{position:sticky;top:0;height:100svh;overflow:hidden}
+.st-beats{position:relative;z-index:2;margin-top:-100svh}
+.beat{min-height:100svh;display:flex;align-items:center;padding:12svh clamp(20px,6vw,96px)}
+.beat:last-child{min-height:120svh}
+.beat-card{max-width:500px;padding:26px 28px 28px;border-radius:18px;background:rgba(8,4,3,.66);border:1px solid rgba(255,255,255,.09);box-shadow:0 30px 60px -30px #000;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+.js .beat-card{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform 1s var(--ease)}
+.js .beat-card.in{opacity:1;transform:none}
+.beat-card .kick{color:var(--st-red);margin-bottom:12px}
+.beat-card h2{font:700 clamp(38px,5.2vw,60px)/.98 var(--display);text-transform:uppercase;letter-spacing:.01em;margin:0 0 14px;text-wrap:balance}
+.beat-card p{font:400 17.5px/1.65 var(--serif);color:var(--st-muted);margin:0;text-wrap:pretty}
+.beat-card p + p{margin-top:12px}
+.beat-card b{color:var(--st-ink);font-weight:700}
+.st-veil{position:absolute;inset:0;z-index:1;pointer-events:none;background:#000}
+
+/* the scene art from doom-fx.js, stretched to a full stage */
+.st .scene{position:absolute;inset:0;margin:0;border-radius:0;aspect-ratio:auto;min-height:0;height:100%}
+.st .scene .sc-sky,.st .scene svg{height:100%!important;inset:0;width:100%}
+.st .scene .sc-sky{transition:none}
+.st .scene::after{background:linear-gradient(90deg,rgba(0,0,0,.55),transparent 55%)}
+
+/* ② eclipse: the dark lifts off the burning sky, then the tyrant rises */
+.st-eclipse .st-veil{opacity:calc(.82 - .7*var(--p))}
+.st-eclipse .scene .sc-sky{transform:scale(calc(1.16 - .16*var(--p))) translateY(calc((1 - var(--p))*-3%))}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 18px}
+.stats div{border-left:2px solid var(--st-red);padding:2px 0 2px 12px}
+.stats b{display:block;font:700 clamp(44px,6vw,64px)/1 var(--display);color:var(--st-ink);font-variant-numeric:tabular-nums}
+.stats span{font-size:14px;color:var(--st-muted)}
+
+/* ③ seven layers */
+.s-glass{padding:clamp(80px,14vh,140px) 24px clamp(70px,12vh,120px);position:relative}
+.glass-in{max-width:880px;margin:0 auto}
+.glass-head{max-width:640px;margin:0 0 54px}
+.glass-head h2{font:700 clamp(44px,6.4vw,72px)/.96 var(--display);text-transform:uppercase;margin:0 0 18px;letter-spacing:.005em}
+.glass-head p{font:400 18px/1.7 var(--serif);color:var(--ink-2);margin:0;text-wrap:pretty}
+.glass-head .lit-n{display:inline-block;margin-top:18px;font:600 15px/1.4 var(--sans);color:var(--accent-ink);background:var(--accent-soft);border-radius:99px;padding:6px 14px}
+.layers{list-style:none;margin:0;padding:0;position:relative}
+.layers::before{content:"";position:absolute;left:47px;top:30px;bottom:30px;width:1px;background:linear-gradient(var(--line),var(--accent) 50%,var(--line))}
+.layer{display:grid;grid-template-columns:96px minmax(0,1fr);gap:28px;align-items:center;padding:18px 0}
+.js .layer{opacity:0;transform:translateY(30px);transition:opacity .7s var(--ease),transform .9s var(--ease)}
+.js .layer.in{opacity:1;transform:none}
+.layer .pane{--gl:.2;position:relative;display:block;z-index:1}
+.layer .pane svg{display:block;width:100%;height:auto}
+.layer.in .pane.lit{--gl:1}
+.layer.in .pane:not(.lit){--gl:.34}
+.layer .pane::after{content:"";position:absolute;inset:auto 8% -6px;height:14px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 55%,transparent),transparent);opacity:0;transition:opacity 1s .5s}
+.layer.in .pane.lit::after{opacity:1}
+.layer .kick{font-size:13.5px;margin-bottom:6px}
+.layer h3{font:700 clamp(26px,3vw,32px)/1.05 var(--display);text-transform:uppercase;letter-spacing:.015em;margin:0 0 8px}
+.layer p{font:400 16.5px/1.65 var(--serif);color:var(--ink-2);margin:0 0 10px;max-width:62ch;text-wrap:pretty}
+.layer p b{color:var(--ink)}
+.layer .go{display:inline-flex;align-items:center;gap:10px;font:600 14.5px/1.3 var(--sans);color:var(--accent);text-decoration:none;min-height:44px}
+.layer .go:hover{text-decoration:underline;text-underline-offset:4px}
+.layer .st-chip{font:600 12.5px/1 var(--sans);padding:5px 9px;border-radius:99px;background:var(--sunk);color:var(--muted)}
+.layer .st-chip.on{background:var(--accent-soft);color:var(--accent-ink)}
+
+/* ③b the trap-setter */
+.st-tyrant .st-stage{background:radial-gradient(60% 55% at 62% 50%,#3a0604,#120202 60%,#050101 100%)}
+.st-wrath{position:absolute;inset:0;display:grid;place-items:center end;padding-right:6vw}
+.st-wrath .wrath-cracks{position:absolute;inset:0 auto 0 18%;width:100%;height:100%;opacity:.55;clip-path:circle(calc(var(--p)*95%) at 50% 50%)}
+.st-wrath .wrath-face{width:min(62vh,46vw,560px);height:auto;opacity:min(1,calc(var(--p)*2.2));transform:translateY(calc((1 - var(--p))*70px)) scale(calc(.86 + .14*var(--p)));filter:drop-shadow(0 30px 60px #000)}
+.st-fog{position:absolute;left:0;right:0;bottom:-2%;height:46%;z-index:1;pointer-events:none;background:url(assets/img/fog.webp?v=1) 0 100%/900px 100% repeat-x;opacity:.2;mix-blend-mode:screen}
+:root:not(.rm) .st-fog{animation:st-fog 90s linear infinite}
+@keyframes st-fog{to{background-position:-900px 100%}}
+.traps{list-style:none;margin:6px 0 20px;padding:0;display:grid;gap:10px}
+.traps li{font:400 15.5px/1.55 var(--serif);color:var(--st-muted);padding:10px 14px;border-radius:12px;background:rgba(255,90,60,.07);border:1px solid rgba(255,106,80,.22)}
+.traps li b{color:var(--st-ink)}
+.st-btn{display:inline-flex;align-items:center;min-height:48px;padding:12px 20px;border-radius:12px;background:var(--st-red);color:#1a0402;font:700 16px/1.2 var(--sans);text-decoration:none;transition:transform .15s,box-shadow .15s}
+.st-btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px -10px var(--st-red)}
+
+/* ④ dawn */
+.s-dawn{position:relative}
+.dawn-stage{position:relative;height:min(100svh,860px);min-height:520px;background:#020a07;overflow:hidden;color:var(--st-ink)}
+.dawn-stage .scene{position:absolute;inset:0;margin:0;border-radius:0;aspect-ratio:auto;min-height:0;height:100%}
+.dawn-stage .scene .sc-sky,.dawn-stage .scene svg{height:100%!important}
+.dawn-copy{position:absolute;z-index:3;left:clamp(20px,6vw,96px);bottom:clamp(28px,9vh,90px);max-width:520px}
+.dawn-copy .kick{color:var(--st-green)}
+.dawn-copy h2{font:700 clamp(44px,6.6vw,84px)/.95 var(--display);text-transform:uppercase;margin:0 0 14px;color:var(--st-green);text-wrap:balance}
+.dawn-copy p{font:400 18px/1.65 var(--serif);color:#e6fff2;margin:0;text-shadow:0 1px 8px #000}
+.js .dawn-copy{opacity:0;transform:translateY(20px);transition:opacity .9s .5s,transform 1s .5s var(--ease)}
+.s-dawn.in .dawn-copy{opacity:1;transform:none}
+.dawn-go{max-width:760px;margin:0 auto;padding:56px 24px 40px}
+.dawn-go h3{font:700 28px/1.1 var(--display);text-transform:uppercase;letter-spacing:.03em;margin:0 0 18px}
+.foot{max-width:760px;margin:0 auto;padding:0 24px 64px;color:var(--muted);font-size:14px;line-height:1.6}
+
+/* ---------- navigation aids ---------- */
+.rail{position:fixed;right:18px;top:50%;translate:0 -50%;z-index:35;display:flex;flex-direction:column;gap:6px}
+.rail a{position:relative;display:grid;place-items:center;width:28px;height:28px;text-decoration:none}
+.rail a::before{content:"";width:8px;height:8px;border-radius:50%;background:color-mix(in srgb,var(--rail,#8c9a92) 55%,transparent);transition:transform .3s var(--ease),background .3s}
+.rail a.on::before{background:var(--accent);transform:scale(1.6)}
+.rail a span{position:absolute;right:34px;white-space:nowrap;font:600 13px/1 var(--sans);padding:6px 10px;border-radius:8px;background:var(--paper);color:var(--ink);border:1px solid var(--line);opacity:0;translate:6px 0;transition:opacity .2s,translate .2s;pointer-events:none}
+.rail a:hover span,.rail a:focus-visible span{opacity:1;translate:0 0}
+.pill{position:fixed;z-index:36;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));display:flex;gap:6px;padding:6px;border-radius:14px;background:var(--paper);border:1px solid var(--line);box-shadow:0 16px 34px -16px rgba(0,0,0,.7);transition:opacity .3s,translate .3s var(--ease)}
+.pill a{display:grid;place-items:center;min-height:44px;padding:0 14px;border-radius:10px;font:600 14.5px/1 var(--sans);text-decoration:none;color:var(--ink)}
+.pill a:last-child{background:var(--accent);color:var(--on-accent)}
+.pill[data-hide]{opacity:0;translate:0 20px;pointer-events:none;visibility:hidden;transition:opacity .3s,translate .3s var(--ease),visibility 0s .3s}
+@media (min-width:900px){.pill{display:none}}
+@media (max-width:899px){.rail{display:none}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ---------- phones ---------- */
+@media (max-width:640px){
+  .s-hero{padding:88px 20px 32px;place-items:start center}
+  .beat{align-items:flex-end;padding:10svh 16px 8svh}
+  .beat-card{padding:20px 20px 22px;background:rgba(8,4,3,.8);-webkit-backdrop-filter:none;backdrop-filter:none}
+  .beat-card p{font-size:16.5px}
+  .st .scene::after{background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.6))}
+  .st-wrath{place-items:start center;padding:12svh 0 0}
+  .st-wrath .wrath-face{width:min(78vw,46svh)}
+  .st-wrath .wrath-cracks{inset:-22% 0 auto 0;width:100%;height:100%}
+  .beat{padding-bottom:calc(8svh + 76px)}
+  /* portrait screens: keep the figures in frame instead of the far right edge of the painting */
+  .st .scene svg,.dawn-stage .scene svg{width:auto!important;aspect-ratio:1200/500;left:50%;right:auto;translate:-66% 0}
+  .dawn-stage .scene svg{translate:-71% 0}
+  .st .scene .sc-sky,.dawn-stage .scene .sc-sky{object-position:70% 50%}
+  .layers::before{left:31px}
+  .layer{grid-template-columns:64px minmax(0,1fr);gap:18px;align-items:start}
+  .layer p{font-size:16px}
+  .dawn-stage{height:88svh}
+  .dawn-stage .scene::after{background:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.9) 75%)}
+  .dawn-copy{left:20px;right:20px;bottom:28px}
+  .dawn-copy p{font-size:16.5px}
+}
+@media (pointer:coarse) and (max-height:500px){.beat{min-height:130svh}}
+/* still pages for visitors who asked for less motion */
+.rm .st-veil{opacity:.25}
+.rm .st .scene .sc-sky{transform:none}
+.rm .st-wrath .wrath-face{opacity:1;transform:none}
+.rm .st-wrath .wrath-cracks{clip-path:none}
+.rm .beat-card,.rm .layer,.rm .dawn-copy{transition:none}
+@media print{.st,.rail,.pill,.corner{display:none}}
 </style>
-<link rel="stylesheet" href="assets/doom.css?v=2">
-<script src="assets/doom.js?v=2" defer></script>
-<script src="assets/doom-clock.js?v=2" defer></script>
-<script src="assets/doom-music.js?v=2" defer></script>
+<link rel="stylesheet" href="assets/doom.css?v=3">
+<script src="assets/doom.js?v=3" defer></script>
+<script src="assets/doom-clock.js?v=3" defer></script>
+<script src="assets/doom-music.js?v=3" defer></script>
+<script src="assets/doom-fx.js?v=3" defer></script>
+<script src="assets/doom-glass.js?v=3" defer></script>
+<script src="cau-hoi.js?v=3" defer></script>
+<script src="assets/doom-story.js?v=3" defer></script>
 </head>
 <body data-embers>
 <div class="corner"><button class="theme-btn" id="themeBtn" type="button" aria-label="Bật/tắt chế độ tối" title="Sáng/tối"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button></div>
-<main data-sigil>
-  <h1>Ôn thi <span data-site="ten"></span></h1>
-  <p><span data-site="ma"></span> · <span data-site="moTa"></span></p>
-  <div class="clock" id="clock" role="timer" aria-live="off"></div>
-  <div class="grid">
-    <a class="card" href="on-tap-kien-thuc.html"><b>Ôn kiến thức →</b><span>Tóm tắt từng phần, bẫy đề hay gặp và bảng tra nhanh trước giờ thi.</span></a>
-    <a class="card" href="on-tap-cau-hoi.html"><b>Luyện đề →</b><span>Làm từng đề, trộn ngẫu nhiên, ôn câu sai, thẻ ghi nhớ.</span></a>
-  </div>
+
+<nav class="rail" aria-label="Các cảnh">
+  <a href="#s1" class="on"><span>Báo động</span></a>
+  <a href="#s2"><span>Nhật thực</span></a>
+  <a href="#s3"><span>Bảy lớp phòng thủ</span></a>
+  <a href="#s4"><span>Kẻ giăng bẫy</span></a>
+  <a href="#s5"><span>Bình minh</span></a>
+</nav>
+
+<main>
+  <!-- ① BÁO ĐỘNG -->
+  <section class="s-hero" id="s1" data-sigil>
+    <div class="hero-in">
+      <span class="kick">Ngày phán xét đã được ấn định</span>
+      <h1>Ôn thi <span data-site="ten"></span></h1>
+      <p class="lead"><span data-site="ma"></span> · <span data-site="moTa"></span></p>
+      <div class="clock" id="clock" role="timer" aria-live="off"></div>
+      <p class="sr" id="leftSr"></p>
+      <div class="grid">
+        <a class="card" href="on-tap-kien-thuc.html"><b>Ôn kiến thức →</b><span>Tóm tắt từng phần, bẫy đề hay gặp và bảng tra nhanh trước giờ thi.</span><em class="meta" data-meta="kt"></em></a>
+        <a class="card" href="on-tap-cau-hoi.html"><b>Luyện đề →</b><span>Làm từng đề, trộn ngẫu nhiên, ôn câu sai, thẻ ghi nhớ.</span><em class="meta" data-meta="ld"></em></a>
+      </div>
+      <a class="cue" href="#s2"><i aria-hidden="true"></i>Cuộn xuống: chuyện gì đang chờ bạn</a>
+    </div>
+  </section>
+
+  <!-- ② NHẬT THỰC -->
+  <section class="st st-eclipse" id="s2" data-scrub>
+    <div class="st-stage" aria-hidden="true"><div class="scene lose" data-art="defeat"></div><div class="st-veil"></div></div>
+    <div class="st-beats">
+      <div class="beat"><div class="beat-card">
+        <span class="kick">13:00 · thứ Sáu, 25/12/2026</span>
+        <h2>Bầu trời sẽ tối lại.</h2>
+        <p>Còn <b data-left>vài ngày</b> trước khi đề được phát. Đồng hồ không chờ ai.</p>
+      </div></div>
+      <div class="beat"><div class="beat-card">
+        <span class="kick">Thứ đang chờ bạn</span>
+        <div class="stats">
+          <div><b data-count="q">0</b><span>câu hỏi</span></div>
+          <div><b data-count="p">0</b><span>phần</span></div>
+          <div><b data-count="f">0</b><span>thẻ ghi nhớ</span></div>
+        </div>
+        <p>Tất cả tự soạn từ slide Sommerville và Scrum Guide 2020. Mỗi câu có số slide để bạn tự kiểm lại.</p>
+      </div></div>
+      <div class="beat"><div class="beat-card">
+        <span class="kick">Và hắn đã thức dậy</span>
+        <h2>Kẻ giăng bẫy trong từng phương án.</h2>
+        <p>Hắn sống trong những con số gần đúng, những thuật ngữ na ná nhau và những vế bị đảo ngược. Muốn đẩy lùi hắn, bạn cần đủ <b>bảy lớp phòng thủ</b>.</p>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- ③ BẢY LỚP PHÒNG THỦ -->
+  <section class="s-glass" id="s3">
+    <div class="glass-in">
+      <div class="glass-head">
+        <span class="kick">Swiss Cheese Model · Ch14</span>
+        <h2>Bảy lớp phòng thủ</h2>
+        <p>Sự cố chỉ xảy ra khi lỗ trên mọi lớp thẳng hàng. Mỗi phần bạn ôn xong là một lớp không còn lỗ: ô kính của nó sẽ sáng lên. Đánh dấu “Đã ôn” ở trang kiến thức để thắp từng ô.</p>
+        <span class="lit-n" id="litN"></span>
+      </div>
+      <ol class="layers" id="layers"></ol>
+    </div>
+  </section>
+
+  <!-- ③b KẺ GIĂNG BẪY -->
+  <section class="st st-tyrant" id="s4" data-scrub>
+    <div class="st-stage" aria-hidden="true"><div class="st-wrath" data-art="wrath"></div><div class="st-fog"></div></div>
+    <div class="st-beats">
+      <div class="beat"><div class="beat-card">
+        <span class="kick">Kẻ giăng bẫy</span>
+        <h2>Mỗi câu sai, hắn mạnh thêm.</h2>
+        <p id="tyStat">Bạn chưa làm bài nào. Hắn đang chờ lần đầu bạn chọn sai.</p>
+        <p id="tyBest" hidden></p>
+      </div></div>
+      <div class="beat"><div class="beat-card">
+        <span class="kick">Ba cái bẫy hắn thích nhất</span>
+        <ul class="traps">
+          <li>Slide Ch3: team <b>≤ 7</b>, sprint <b>2–4 tuần</b>. Scrum Guide 2020: <b>≤ 10</b> người, Sprint <b>≤ 1 tháng</b>.</li>
+          <li><b>Recovery</b> khôi phục dịch vụ quan trọng. <b>Reinstatement</b> khôi phục toàn bộ.</li>
+          <li><b>Fault</b> là đặc điểm code, <b>error</b> là trạng thái sai, <b>failure</b> là sự kiện người dùng thấy.</li>
+        </ul>
+        <a class="st-btn" id="tyGo" href="on-tap-cau-hoi.html#mix">Thử 40 câu ngẫu nhiên →</a>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- ④ BÌNH MINH -->
+  <section class="s-dawn" id="s5">
+    <div class="dawn-stage">
+      <div class="scene win" data-art="victory" aria-hidden="true"></div>
+      <div class="dawn-copy">
+        <span class="kick">Sau 13:00 ngày 25/12</span>
+        <h2>Bình minh thuộc về người đã chuẩn bị.</h2>
+        <p>Đạt từ <span data-site="diemThang"></span> điểm ở bài luyện là cảnh này hiện ra. Đến lúc ra trận.</p>
+      </div>
+    </div>
+    <div class="dawn-go">
+      <h3>Chọn đường vào</h3>
+      <div class="grid">
+        <a class="card" href="on-tap-kien-thuc.html"><b>Ôn kiến thức →</b><span>7 phần, bẫy đề và bảng tra nhanh.</span><em class="meta" data-meta="kt"></em></a>
+        <a class="card" href="on-tap-cau-hoi.html"><b>Luyện đề →</b><span><span data-qn>270</span> câu, trộn ngẫu nhiên, ôn câu sai, thẻ ghi nhớ.</span><em class="meta" data-meta="ld"></em></a>
+      </div>
+    </div>
+    <p class="foot">Câu hỏi và đáp án tự soạn từ slide bài giảng (Sommerville) và Scrum Guide 2020, không phải đáp án chính thức. Hình minh họa là tranh tự vẽ của bộ theme.</p>
+  </section>
 </main>
+
+<nav class="pill" aria-label="Vào ôn nhanh" data-hide>
+  <a href="on-tap-kien-thuc.html">Ôn kiến thức</a>
+  <a href="on-tap-cau-hoi.html">Luyện đề</a>
+</nav>
 </body>
 </html>

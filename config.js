@@ -1,9 +1,9 @@
 /* Mọi thông tin riêng của môn nằm ở đây. Sửa tệp này và cau-hoi.js là đủ cho trang chủ và trang luyện đề. */
 window.SITE = {
   key: "cnpmnc-hk261",            // tên ngắn, KHÔNG trùng môn khác (dùng để lưu điểm, câu sai, cài đặt)
-  ten: "Công nghệ phần mềm nâng cao",
+  ten: "Công\u00a0nghệ phần\u00a0mềm nâng\u00a0cao",
   ma: "CNPMNC · HK261",
-  moTa: "Agile & Scrum, Dependable · Reliability · Safety · Security · Resilience engineering. Tóm tắt từng phần và luyện trắc nghiệm.",
+  moTa: "7 phần: Agile & Scrum, Dependability, Reliability, Safety, Security, Resilience.",
   thi: "2026-12-25T13:00:00+07:00",
   phut: 50,                       // thời gian làm bài
   soCau: 40,                      // số câu mặc định khi trộn ngẫu nhiên

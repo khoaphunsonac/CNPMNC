@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#07090a">
 <title>Luyện đề</title>
-<script src="config.js?v=2"></script>
-<script src="assets/doom-site.js?v=2"></script>
+<script src="config.js?v=3"></script>
+<script src="assets/doom-site.js?v=3"></script>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 :root{
@@ -162,10 +162,10 @@ h2{font-family:var(--display);text-transform:uppercase;letter-spacing:.03em;font
 .timer,.pill{font-variant-numeric:tabular-nums}
 .fc .face small{font-family:var(--display);text-transform:uppercase;letter-spacing:.08em;font-size:14px}
 </style>
-<link rel="stylesheet" href="assets/doom.css?v=2">
-<script src="assets/doom.js?v=2" defer></script>
-<script src="assets/doom-fx.js?v=2" defer></script>
-<script src="assets/doom-music.js?v=2" defer></script>
+<link rel="stylesheet" href="assets/doom.css?v=3">
+<script src="assets/doom.js?v=3" defer></script>
+<script src="assets/doom-fx.js?v=3" defer></script>
+<script src="assets/doom-music.js?v=3" defer></script>
 </head>
 <body>
 <header class="top">
@@ -186,6 +186,7 @@ h2{font-family:var(--display);text-transform:uppercase;letter-spacing:.03em;font
   <section id="v-home" data-sigil>
     <h1>Chọn đề để luyện</h1>
     <p class="lead"><span id="homeN"></span>, chế độ trộn ngẫu nhiên và chế độ ôn lại các câu đã làm sai. Kết quả được lưu trên trình duyệt này.</p>
+    <div class="omen" id="omenQ"><img src="assets/img/sky-lose.webp?v=3" alt=""><div class="omen-copy"></div></div>
     <div class="grid" id="examGrid"></div>
 
     <div class="settings">
@@ -281,7 +282,7 @@ h2{font-family:var(--display);text-transform:uppercase;letter-spacing:.03em;font
   </section>
 </main>
 <footer>Nguồn: <span data-site="nguon"></span></footer>
-<script src="cau-hoi.js?v=2"></script>
+<script src="cau-hoi.js?v=3"></script>
 
 <script>
 /* ============ TIỆN ÍCH ============ */
@@ -328,6 +329,13 @@ function renderHome(){
   items.push(`<button class="exam-btn" data-exam="unsure"><b>Câu cần lưu ý</b><span>Các câu đáp án tham khảo lệch ${SITE.nguonChuan} hoặc chưa chắc chắn (${ALLQ.filter(q=>q.ref!=null||q.unsure).length} câu)</span></button>`);
   $("#examGrid").innerHTML = items.join("");
   $("#examGrid").querySelectorAll(".exam-btn").forEach(b => b.onclick = () => { if(!b.disabled) start(b.dataset.exam); });
+  // the trap-setter keeps your wrong answers
+  const om = $("#omenQ .omen-copy"), og = $("#omenQ .omen-go");
+  if (og) og.remove();
+  om.innerHTML = wrong.length
+    ? `<span>Kẻ giăng bẫy</span><b>Hắn đang giữ ${wrong.length} câu bạn từng làm sai</b><em>Trả lời đúng câu nào, câu đó được gỡ khỏi tay hắn.</em>`
+    : `<span>Kẻ giăng bẫy</span><b>Hắn chưa giữ câu sai nào của bạn</b><em>Chọn một đề bên dưới. Mỗi câu sai sẽ nằm lại trong tay hắn cho đến khi bạn phục thù.</em>`;
+  if (wrong.length) { const b = document.createElement("button"); b.className = "omen-go"; b.type = "button"; b.textContent = "Phục thù →"; b.onclick = () => start("wrong"); $("#omenQ").appendChild(b); }
   // settings persist
   const st = store.get("settings",{});
   ["optShuffleQ","optShuffleA","optTimer","optFx"].forEach(id => { if(st[id]!=null) $("#"+id).checked = st[id]; });
@@ -540,6 +548,12 @@ $("#bankQ").addEventListener("input", renderBank);
 $("#homeN").textContent = `${EXAMS.length} đề trắc nghiệm (${ALLQ.length} câu)`;
 $("#optN").value = SITE.soCau;
 renderHome();
+// links from the home page: on-tap-cau-hoi.html#mix, #wrong or #<id đề>
+(() => { const h = decodeURIComponent(location.hash.slice(1));
+  if (h==="mix" || (h==="wrong" && store.get("wrong",[]).length) || EXAMS.some(e=>e.id===h)) { history.replaceState(null,"",location.pathname); start(h); } })();
+// a faint sigil behind every answer card (the sigil itself is drawn by doom.js)
+document.addEventListener("DOMContentLoaded", () => { const sg = document.querySelector("#v-home .sigil"), back = document.querySelector("#fc .back");
+  if (sg && back) { const c = sg.cloneNode(true); c.classList.add("fc-sigil"); back.prepend(c); } });
 </script>
 </body>
 </html>

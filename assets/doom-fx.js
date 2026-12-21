@@ -33,5 +33,5 @@ function scene(host,score){
   requestAnimationFrame(function(){requestAnimationFrame(function(){var s=host.firstChild;if(s)s.classList.add("in");});});
   var sc=host.firstChild;if(!RM.matches&&matchMedia("(pointer:fine)").matches)sc.addEventListener("pointermove",function(e){var r=sc.getBoundingClientRect();sc.style.setProperty("--px",((e.clientX-r.left)/r.width-.5).toFixed(3));sc.style.setProperty("--py",((e.clientY-r.top)/r.height-.5).toFixed(3));});
 }
-window.DoomFX={wrath:wrath,triumph:triumph,mood:mood,scene:scene};
+window.DoomFX={wrath:wrath,triumph:triumph,mood:mood,scene:scene,art:SC};
 })();
