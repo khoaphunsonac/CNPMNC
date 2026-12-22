@@ -121,6 +121,12 @@ td b{font-family:var(--serif)}
 mark{background:#ffe27a;color:#1d2433;border-radius:3px;padding:0 1px}
 .hidden-by-search{display:none!important}
 .muted{color:var(--muted)!important}
+/* nghĩa tiếng Việt cạnh thuật ngữ, chip số slide, câu dẫn mỗi mục */
+.g{font-family:var(--sans);font-weight:400;font-size:.88em;color:var(--muted);font-style:normal;letter-spacing:0;text-transform:none}
+.s{display:inline-block;margin-left:7px;font-family:var(--sans);font-style:normal;font-size:11.5px;font-weight:600;line-height:1.6;color:var(--muted);background:var(--sunk);border-radius:99px;padding:0 8px;vertical-align:2px;white-space:nowrap}
+th .s{margin-left:4px;background:var(--paper)}
+main p.intro{font-family:var(--sans);font-size:16px;color:var(--muted);margin:0 0 12px;border-left:3px solid var(--accent-soft);padding-left:12px}
+p.muted{font-size:15px!important;margin-top:-4px}
 
 @media (max-width:960px){
   .layout{grid-template-columns:1fr;padding:28px 20px 100px}
@@ -189,496 +195,559 @@ header.top{box-shadow:inset 0 -1px 0 color-mix(in srgb,var(--accent) 30%,transpa
 <main id="content">
 <div class="hero" data-sigil>
   <h1>Ôn tập kiến thức trọng tâm</h1>
-  <p>Tóm tắt theo slide bài giảng (Sommerville) và <b>Scrum Guide 2020</b>, giữ nguyên thuật ngữ tiếng Anh vì đề thường hỏi đúng chữ trong slide. Ô vàng <b>“Bẫy đề”</b> ghi phương án nhiễu dễ chọn nhầm. Nhớ kỹ các <span class="key">từ khóa được tô màu</span>. Ghi chú “S12” là slide số 12 của chương đó, “SG tr. 9” là trang 9 bản Scrum Guide tiếng Anh.</p>
+  <p>Tóm tắt theo slide bài giảng (Sommerville) và <b>Scrum Guide 2020</b>, viết bằng tiếng Việt. Thuật ngữ giữ tiếng Anh vì đề hỏi đúng chữ trong slide, kèm nghĩa tiếng Việt màu xám trong ngoặc, ví dụ <b>Hazard</b> <span class="g">(mối nguy)</span>. Mỗi mục mở đầu bằng một câu tóm ý. Ô vàng <b>“Bẫy đề”</b> ghi phương án nhiễu dễ chọn nhầm. Nhớ kỹ các <span class="key">từ khóa được tô màu</span>. Chip <span class="s">S12</span> là slide 12 của chương đó, <span class="s">SG tr. 9</span> là trang 9 bản Scrum Guide tiếng Anh.</p>
   <div class="chips"><span class="chip">Thi 13:00 · 25/12/2026</span><span class="chip">Trắc nghiệm</span><span class="chip">Hay nhầm: Slide Ch3 vs Scrum Guide 2020</span><span class="chip">Thuộc lòng: 4R · POFOD/ROCOF/AVAIL · ALARP · CIA</span></div>
   <div class="glass" id="glass"></div>
 </div>
 
 <!-- ================= PHẦN 1 · CH3 AGILE ================= -->
 <section class="chap" id="c1" data-chap="1">
-  <div class="chap-head"><span class="chap-num">Phần 1</span><h2>Agile Software Development (Ch3)</h2><label class="chap-done"><input type="checkbox"> Đã ôn</label></div>
-  <p class="chap-sum">Hay hỏi: 4 giá trị Agile Manifesto, 5 nguyên tắc, thực hành XP, thuật ngữ Scrum theo slide, scaling up/out, vấn đề thực tế khi áp dụng agile.</p>
+  <div class="chap-head"><span class="chap-num">Phần 1</span><h2>Phát triển phần mềm Agile (Ch3)</h2><label class="chap-done"><input type="checkbox"> Đã ôn</label></div>
+  <p class="chap-sum">Hay hỏi: 4 giá trị của Agile Manifesto, 5 nguyên tắc agile, các thực hành của XP, thuật ngữ Scrum theo slide, scaling up và scaling out, khó khăn khi áp dụng agile thực tế.</p>
 
-  <h3 id="c1-1">1. Plan-driven và Agile</h3>
-  <p>Kinh doanh thay đổi nhanh nên <b>gần như không thể có bộ yêu cầu ổn định</b>; phát triển nhanh và giao nhanh thường là yêu cầu quan trọng nhất. Agile xuất hiện <span class="key">cuối thập niên 1990</span> nhằm giảm mạnh thời gian giao phần mềm chạy được (S3).</p>
+  <h3 id="c1-1">1. Phát triển theo kế hoạch (plan-driven) và Agile</h3>
+  <p class="intro">Agile ra đời vì yêu cầu kinh doanh thay đổi quá nhanh, không thể chốt hết yêu cầu từ đầu rồi mới làm.</p>
+  <p>Môi trường kinh doanh thay đổi liên tục nên <b>gần như không thể có một bộ yêu cầu ổn định</b>; làm nhanh và giao nhanh thường là yêu cầu quan trọng nhất. Các phương pháp agile xuất hiện vào <span class="key">cuối thập niên 1990</span> nhằm rút ngắn mạnh thời gian giao phần mềm chạy được.<span class="s">S3</span></p>
   <div class="grid2">
-    <div class="mini"><b>Plan-driven</b>Các giai đoạn tách riêng, đầu ra của từng giai đoạn được <span class="key">lên kế hoạch trước</span>. Không nhất thiết là waterfall: plan-driven vẫn có thể incremental. Lặp xảy ra <b>bên trong</b> từng hoạt động (S6).</div>
-    <div class="mini"><b>Agile</b>Đặc tả, thiết kế, cài đặt, kiểm thử <span class="key">đan xen (inter-leaved)</span>; đầu ra được quyết định qua <b>thương lượng</b> trong quá trình phát triển. Tài liệu tối thiểu, tập trung vào code chạy được, dùng nhiều công cụ (kiểm thử tự động) (S4, S6).</div>
+    <div class="mini"><b>Plan-driven <span class="g">(phát triển theo kế hoạch)</span></b>Các giai đoạn tách riêng, đầu ra của từng giai đoạn được <span class="key">lên kế hoạch trước</span>. Không nhất thiết là mô hình thác nước (waterfall): plan-driven vẫn có thể làm tăng dần (incremental). Việc lặp chỉ diễn ra <b>bên trong</b> từng hoạt động.<span class="s">S6</span></div>
+    <div class="mini"><b>Agile <span class="g">(phát triển linh hoạt)</span></b>Đặc tả, thiết kế, cài đặt và kiểm thử diễn ra <span class="key">đan xen nhau (inter-leaved)</span>; đầu ra được quyết định qua <b>thương lượng</b> trong lúc phát triển. Tài liệu tối thiểu, tập trung vào code chạy được, dùng nhiều công cụ như kiểm thử tự động.<span class="s">S4, S6</span></div>
   </div>
-  <p>Agile ra đời vì bất mãn với <b>overhead</b> của các phương pháp thiết kế thập niên 1980–1990: tập trung vào <b>code thay vì design</b>, dựa trên cách tiếp cận <b>lặp (iterative)</b>, giao nhanh và tiến hóa nhanh (S8).</p>
+  <p>Agile xuất phát từ sự bất mãn với <b>chi phí phụ (overhead)</b> quá lớn của các phương pháp thiết kế thập niên 1980–1990. Agile tập trung vào <b>code thay vì tài liệu thiết kế</b>, phát triển theo <b>vòng lặp (iterative)</b>, giao nhanh và tiến hóa nhanh.<span class="s">S8</span></p>
 
   <h3 id="c1-2">2. Agile Manifesto và 5 nguyên tắc</h3>
-  <div class="quote">Coi trọng <b>individuals and interactions</b> hơn processes and tools · <b>working software</b> hơn comprehensive documentation · <b>customer collaboration</b> hơn contract negotiation · <b>responding to change</b> hơn following a plan. Nghĩa là, dù các mục bên phải có giá trị, chúng tôi coi trọng các mục bên trái hơn.<cite>Agile Manifesto · Ch3 S9</cite></div>
-  <div class="trap">Manifesto <b>không bỏ</b> vế phải (process, documentation, contract, plan): vế phải vẫn có giá trị, chỉ là vế trái được coi trọng <b>hơn</b>. Cặp đúng là <b>Customer collaboration</b> over <b>contract negotiation</b> (không phải “over documentation”).</div>
-  <table><tr><th style="width:28%">Nguyên tắc</th><th>Nội dung (S10)</th></tr>
-  <tr><td><b>Customer involvement</b></td><td>Khách hàng tham gia sát suốt quá trình: <span class="key">cung cấp và ưu tiên yêu cầu</span>, đánh giá các vòng lặp.</td></tr>
-  <tr><td><b>Incremental delivery</b></td><td>Phát triển theo increment, khách hàng chỉ định yêu cầu cho từng increment.</td></tr>
-  <tr><td><b>People not process</b></td><td>Ghi nhận kỹ năng của đội; để đội tự tìm cách làm, không áp quy trình bắt buộc.</td></tr>
-  <tr><td><b>Embrace change</b></td><td>Chờ đón yêu cầu thay đổi và thiết kế để chứa thay đổi.</td></tr>
-  <tr><td><b>Maintain simplicity</b></td><td>Đơn giản cả phần mềm lẫn quy trình; chủ động loại bỏ độ phức tạp.</td></tr></table>
-  <p><b>Phù hợp nhất (S11):</b> phát triển <b>sản phẩm nhỏ/vừa để bán</b>; hệ thống tùy biến trong tổ chức khi khách hàng cam kết tham gia và <b>ít quy định bên ngoài</b>.</p>
+  <p class="intro">Tuyên ngôn Agile gồm 4 cặp “coi trọng A hơn B”; kèm theo là 5 nguyên tắc mà các phương pháp agile cùng tuân theo.</p>
+  <div class="quote">Chúng tôi coi trọng <b>cá nhân và sự tương tác (individuals and interactions)</b> hơn quy trình và công cụ · <b>phần mềm chạy được (working software)</b> hơn tài liệu đầy đủ · <b>hợp tác với khách hàng (customer collaboration)</b> hơn thương lượng hợp đồng · <b>phản hồi với thay đổi (responding to change)</b> hơn bám theo kế hoạch. Nghĩa là, dù các mục bên phải có giá trị, chúng tôi coi trọng các mục bên trái hơn.<cite>Agile Manifesto · Ch3 S9</cite></div>
+  <div class="trap">Manifesto <b>không bỏ</b> vế phải (quy trình, tài liệu, hợp đồng, kế hoạch): vế phải vẫn có giá trị, chỉ là vế trái được coi trọng <b>hơn</b>. Cặp đúng là <b>Customer collaboration</b> hơn <b>contract negotiation</b> (không phải “hơn documentation”).</div>
+  <table><tr><th style="width:30%">Nguyên tắc</th><th>Nội dung <span class="s">S10</span></th></tr>
+  <tr><td><b>Customer involvement</b> <span class="g">(khách hàng tham gia)</span></td><td>Khách hàng tham gia sát suốt quá trình: <span class="key">cung cấp và xếp ưu tiên yêu cầu</span>, đánh giá kết quả từng vòng lặp.</td></tr>
+  <tr><td><b>Incremental delivery</b> <span class="g">(giao tăng dần)</span></td><td>Phần mềm làm theo từng phần (increment); khách hàng chỉ định yêu cầu cho từng phần.</td></tr>
+  <tr><td><b>People not process</b> <span class="g">(con người hơn quy trình)</span></td><td>Ghi nhận kỹ năng của đội; để đội tự tìm cách làm, không áp quy trình bắt buộc.</td></tr>
+  <tr><td><b>Embrace change</b> <span class="g">(đón nhận thay đổi)</span></td><td>Chờ đón yêu cầu thay đổi và thiết kế hệ thống sao cho dễ thay đổi.</td></tr>
+  <tr><td><b>Maintain simplicity</b> <span class="g">(giữ sự đơn giản)</span></td><td>Giữ đơn giản cả phần mềm lẫn quy trình; chủ động loại bỏ độ phức tạp.</td></tr></table>
+  <p><b>Agile hợp nhất với:</b> phát triển <b>sản phẩm cỡ nhỏ và vừa để bán</b>; hệ thống làm riêng cho một tổ chức khi khách hàng cam kết tham gia và có <b>ít quy định pháp lý bên ngoài</b>.<span class="s">S11</span></p>
 
   <h3 id="c1-3">3. Extreme Programming (XP)</h3>
-  <p>XP đưa phát triển lặp đến mức “cực đoan”: phiên bản mới có thể build <span class="key">nhiều lần mỗi ngày</span>; increment giao khách <span class="key">mỗi 2 tuần</span>; <b>mọi test phải chạy ở mỗi build</b>, build chỉ được nhận khi test chạy thành công (S13).</p>
-  <table><tr><th style="width:30%">Thực hành XP</th><th>Ý chính (S15–16)</th></tr>
-  <tr><td><b>Incremental planning</b></td><td>Yêu cầu ghi trên <span class="key">story cards</span>; chọn story theo thời gian có và độ ưu tiên; dev chia story thành <b>Tasks</b>.</td></tr>
-  <tr><td><b>Small releases</b></td><td>Làm trước tập chức năng hữu ích tối thiểu mang lại giá trị; release thường xuyên.</td></tr>
-  <tr><td><b>Simple design</b></td><td>Thiết kế vừa đủ cho yêu cầu hiện tại, <b>không hơn</b>.</td></tr>
-  <tr><td><b>Test-first development</b></td><td>Viết test tự động <b>trước</b> khi cài đặt chức năng.</td></tr>
-  <tr><td><b>Refactoring</b></td><td>Mọi dev refactor liên tục ngay khi thấy cải tiến được.</td></tr>
-  <tr><td><b>Pair programming</b></td><td>Làm theo cặp, kiểm tra công việc của nhau.</td></tr>
-  <tr><td><b>Collective ownership</b></td><td>Các cặp làm mọi phần hệ thống, không có “đảo chuyên môn”; <span class="key">ai cũng sửa được mọi thứ</span>.</td></tr>
-  <tr><td><b>Continuous integration</b></td><td>Xong task là tích hợp ngay; sau tích hợp mọi unit test phải pass.</td></tr>
-  <tr><td><b>Sustainable pace</b></td><td>Không chấp nhận tăng ca nhiều vì làm giảm chất lượng code và năng suất trung hạn.</td></tr>
-  <tr><td><b>On-site customer</b></td><td>Đại diện người dùng làm <b>toàn thời gian</b> với đội, là thành viên đội, mang yêu cầu đến.</td></tr></table>
-  <p><b>XP ↔ nguyên tắc agile (S17):</b> incremental qua small frequent releases; customer involvement qua full-time customer; people not process qua <b>pair programming, collective ownership, tránh làm việc giờ dài</b>; change qua regular releases; simplicity qua <b>constant refactoring</b>.</p>
-  <p>XP nặng kỹ thuật, khó hòa với quản lý nên ít dùng nguyên bản; 4 thực hành có ảnh hưởng lớn: <span class="key">user stories, refactoring, test-first development, pair programming</span> (S18).</p>
-  <h4>User stories</h4>
-  <p>Khách hàng là một phần đội XP, quyết định về yêu cầu. Story viết trên thẻ, đội chia thành <b>task</b>; task là cơ sở <b>ước lượng lịch và chi phí</b>. Khách hàng chọn story cho release tiếp theo dựa trên ưu tiên và ước lượng (S19).</p>
-  <h4>Refactoring</h4>
-  <p>Truyền thống: <b>design for change</b> (dự đoán thay đổi). XP cho rằng việc này <b>không đáng</b> vì không thể dự đoán thay đổi đáng tin cậy; thay vào đó cải tiến code liên tục (S22). Refactoring làm code dễ hiểu hơn nên <b>giảm nhu cầu tài liệu</b>, nhưng <b>architecture refactoring</b> thì đắt hơn nhiều (S23). Ví dụ: tổ chức lại class hierarchy bỏ code trùng; đổi tên thuộc tính/phương thức; thay code inline bằng lời gọi hàm thư viện (S24).</p>
-  <h4>Test-first / TDD</h4>
-  <ul><li>Đặc điểm kiểm thử XP: test-first; phát triển test tăng dần từ <b>scenarios</b>; người dùng tham gia phát triển và validate test; <b>automated test harness</b> chạy mọi test mỗi khi build release mới (S25).</li>
-  <li>Viết test trước code <b>làm rõ yêu cầu</b>. Test là <b>chương trình chứ không phải dữ liệu</b> để chạy tự động; thường dùng framework như <b>JUnit</b> (S26).</li>
-  <li>Vai trò khách hàng: giúp viết <span class="key">acceptance tests</span> cho story. Nhưng khách hàng ít thời gian, có thể nghĩ đưa yêu cầu là đủ (S27).</li>
-  <li><b>Vấn đề (S30):</b> lập trình viên đi tắt, viết test thiếu exception; một số test khó viết tăng dần (UI phức tạp, “display logic”); khó đánh giá độ đầy đủ của bộ test.</li></ul>
-  <h4>Pair programming</h4>
-  <p>Hai người cùng một máy; cặp được tạo <b>động</b>. Lợi ích: sở hữu chung code, lan tỏa kiến thức (<b>giảm rủi ro khi người rời dự án</b>), đóng vai trò <span class="key">informal review</span>, khuyến khích refactoring. Có bằng chứng một cặp hiệu quả hơn 2 người làm riêng (S31–32).</p>
-  <div class="trap">Pair programming là <b>informal review</b>, không phải formal inspection. Và slide nói nó <b>không nhất thiết kém hiệu quả</b>.</div>
+  <p class="intro">XP đẩy việc phát triển lặp lên mức “cực đoan”: build nhiều lần mỗi ngày, giao khách hàng mỗi 2 tuần, test phải chạy hết ở mỗi lần build.</p>
+  <p>Trong XP, phiên bản mới có thể được build <span class="key">nhiều lần mỗi ngày</span>; phần mới (increment) được giao cho khách hàng <span class="key">mỗi 2 tuần</span>; <b>mọi test phải chạy ở mỗi lần build</b> và build chỉ được chấp nhận khi toàn bộ test chạy thành công.<span class="s">S13</span></p>
+  <table><tr><th style="width:32%">Thực hành XP</th><th>Ý chính <span class="s">S15–16</span></th></tr>
+  <tr><td><b>Incremental planning</b> <span class="g">(lập kế hoạch tăng dần)</span></td><td>Yêu cầu ghi trên <span class="key">thẻ câu chuyện (story cards)</span>; chọn story theo thời gian còn lại và độ ưu tiên; lập trình viên chia story thành các <b>công việc (tasks)</b>.</td></tr>
+  <tr><td><b>Small releases</b> <span class="g">(phát hành nhỏ)</span></td><td>Làm trước bộ chức năng tối thiểu nhưng có ích; phát hành thường xuyên.</td></tr>
+  <tr><td><b>Simple design</b> <span class="g">(thiết kế đơn giản)</span></td><td>Chỉ thiết kế vừa đủ cho yêu cầu hiện tại, <b>không hơn</b>.</td></tr>
+  <tr><td><b>Test-first development</b> <span class="g">(viết test trước)</span></td><td>Viết test tự động <b>trước</b> khi viết chức năng.</td></tr>
+  <tr><td><b>Refactoring</b> <span class="g">(tái cấu trúc code)</span></td><td>Mọi lập trình viên sửa sang code liên tục ngay khi thấy chỗ cải tiến được.</td></tr>
+  <tr><td><b>Pair programming</b> <span class="g">(lập trình cặp)</span></td><td>Hai người làm chung, kiểm tra công việc của nhau.</td></tr>
+  <tr><td><b>Collective ownership</b> <span class="g">(sở hữu chung)</span></td><td>Các cặp làm trên mọi phần của hệ thống, không ai giữ riêng một mảng; <span class="key">ai cũng sửa được mọi thứ</span>.</td></tr>
+  <tr><td><b>Continuous integration</b> <span class="g">(tích hợp liên tục)</span></td><td>Làm xong task là tích hợp ngay; sau khi tích hợp, mọi unit test phải chạy qua.</td></tr>
+  <tr><td><b>Sustainable pace</b> <span class="g">(nhịp làm việc bền vững)</span></td><td>Không chấp nhận tăng ca nhiều vì sẽ làm giảm chất lượng code và năng suất về trung hạn.</td></tr>
+  <tr><td><b>On-site customer</b> <span class="g">(khách hàng tại chỗ)</span></td><td>Một người đại diện người dùng làm việc <b>toàn thời gian</b> cùng đội, là thành viên của đội và mang yêu cầu đến.</td></tr></table>
+  <p><b>XP hiện thực 5 nguyên tắc agile như sau:</b><span class="s">S17</span></p>
+  <ul><li>Giao tăng dần → phát hành nhỏ và thường xuyên.</li>
+  <li>Khách hàng tham gia → có khách hàng làm việc toàn thời gian với đội.</li>
+  <li>Con người hơn quy trình → <b>lập trình cặp, sở hữu chung code, tránh làm việc quá giờ</b>.</li>
+  <li>Đón nhận thay đổi → phát hành đều đặn.</li>
+  <li>Giữ đơn giản → <b>refactoring liên tục</b>.</li></ul>
+  <p>XP nặng về kỹ thuật, khó kết hợp với cách quản lý của tổ chức nên ít được dùng nguyên bản. Bốn thực hành có ảnh hưởng lớn nhất là <span class="key">user stories, refactoring, test-first development, pair programming</span>.<span class="s">S18</span></p>
+  <h4>User stories <span class="g">(câu chuyện người dùng)</span></h4>
+  <p>Khách hàng là một phần của đội XP và quyết định về yêu cầu. Mỗi story viết trên một thẻ, đội chia story thành các <b>task</b>; task là cơ sở để <b>ước lượng lịch và chi phí</b>. Khách hàng chọn story cho lần phát hành sau dựa trên độ ưu tiên và ước lượng.<span class="s">S19</span></p>
+  <h4>Refactoring <span class="g">(tái cấu trúc code)</span></h4>
+  <p>Cách truyền thống là <b>thiết kế để đón thay đổi (design for change)</b>, tức là đoán trước thay đổi. XP cho rằng làm vậy <b>không đáng</b> vì không đoán trước thay đổi một cách đáng tin được; thay vào đó XP cải tiến code liên tục.<span class="s">S22</span> Refactoring làm code dễ hiểu nên <b>giảm nhu cầu viết tài liệu</b>, nhưng <b>refactor kiến trúc</b> thì tốn kém hơn nhiều.<span class="s">S23</span> Ví dụ: sắp xếp lại cây kế thừa để bỏ code trùng; đổi tên thuộc tính và phương thức; thay đoạn code viết tay bằng lời gọi hàm thư viện.<span class="s">S24</span></p>
+  <h4>Test-first development / TDD <span class="g">(phát triển hướng kiểm thử)</span></h4>
+  <ul><li>Đặc điểm kiểm thử trong XP: viết test trước; test được phát triển tăng dần từ các <b>kịch bản (scenarios)</b>; người dùng tham gia viết và xác nhận test; có <b>bộ chạy test tự động (automated test harness)</b> chạy toàn bộ test mỗi khi build phiên bản mới.<span class="s">S25</span></li>
+  <li>Viết test trước code giúp <b>làm rõ yêu cầu</b>. Test là <b>chương trình chứ không phải dữ liệu</b>, để chạy tự động được; thường dùng framework như <b>JUnit</b>.<span class="s">S26</span></li>
+  <li>Vai trò của khách hàng: giúp viết <span class="key">kiểm thử chấp nhận (acceptance tests)</span> cho từng story. Nhưng khách hàng thường ít thời gian và có thể nghĩ đưa yêu cầu là đủ.<span class="s">S27</span></li>
+  <li><b>Khó khăn:</b> lập trình viên làm tắt, viết test thiếu trường hợp ngoại lệ; một số test khó viết tăng dần (giao diện phức tạp, phần logic hiển thị); khó đánh giá bộ test đã đủ hay chưa.<span class="s">S30</span></li></ul>
+  <h4>Pair programming <span class="g">(lập trình cặp)</span></h4>
+  <p>Hai người ngồi chung một máy; các cặp được ghép <b>thay đổi linh hoạt</b>. Lợi ích: cả đội cùng sở hữu code; kiến thức lan ra cả đội nên <b>giảm rủi ro khi có người rời dự án</b>; đóng vai trò <span class="key">review không chính thức (informal review)</span>; khuyến khích refactoring. Có bằng chứng cho thấy một cặp làm hiệu quả hơn hai người làm riêng.<span class="s">S31–32</span></p>
+  <div class="trap">Pair programming là <b>review không chính thức (informal review)</b>, không phải kiểm duyệt chính thức (formal inspection). Slide cũng nói nó <b>không nhất thiết kém hiệu quả</b> hơn làm riêng.</div>
 
   <h3 id="c1-4">4. Scrum theo slide Ch3 (khác Scrum Guide 2020!)</h3>
-  <p>Scrum là phương pháp agile tập trung <span class="key">quản lý phát triển lặp</span> hơn là các thực hành agile cụ thể (S35).</p>
-  <div class="flow"><b>3 pha (S35):</b><span>Outline planning</span><i>→</i><span>Sprint cycles</span><i>→</i><span>Project closure</span></div>
-  <ul><li><b>Outline planning:</b> lập mục tiêu chung và <b>thiết kế kiến trúc phần mềm</b>.</li><li><b>Sprint cycles:</b> mỗi vòng làm ra một increment.</li><li><b>Project closure:</b> hoàn thiện tài liệu (help frames, user manuals), rút kinh nghiệm.</li></ul>
-  <table><tr><th style="width:30%">Thuật ngữ (S36–37)</th><th>Định nghĩa trong slide</th></tr>
-  <tr><td><b>Development team</b></td><td>Nhóm tự tổ chức, <span class="key">không quá 7 người</span>.</td></tr>
-  <tr><td><b>Potentially shippable product increment</b></td><td>Increment ở trạng thái hoàn chỉnh, không cần thêm việc (như testing) để đưa vào sản phẩm; thực tế không phải lúc nào cũng đạt.</td></tr>
-  <tr><td><b>Product backlog</b></td><td>Danh sách “to do”: tính năng, yêu cầu, user stories, việc phụ (architecture definition, user documentation).</td></tr>
-  <tr><td><b>Product owner</b></td><td>Một cá nhân (<b>hoặc có thể một nhóm nhỏ</b>) xác định, ưu tiên tính năng, liên tục review backlog. Có thể là khách hàng hoặc product manager.</td></tr>
-  <tr><td><b>Scrum</b></td><td>Cuộc họp <b>hằng ngày</b> của đội, review tiến độ và ưu tiên việc trong ngày; lý tưởng là ngắn, trực tiếp, cả đội.</td></tr>
-  <tr><td><b>ScrumMaster</b></td><td>Đảm bảo quy trình Scrum được tuân thủ; giao tiếp với phần còn lại của công ty; bảo vệ đội khỏi can thiệp bên ngoài. <b>Không phải project manager</b>.</td></tr>
-  <tr><td><b>Sprint</b></td><td>Một vòng lặp, thường <span class="key">2–4 tuần</span>.</td></tr>
-  <tr><td><b>Velocity</b></td><td>Ước lượng lượng backlog đội làm được trong một sprint; cơ sở đo cải thiện hiệu suất.</td></tr></table>
-  <p><b>Sprint cycle (S39–41):</b> độ dài cố định 2–4 tuần; điểm bắt đầu là product backlog; pha <b>selection</b> cả đội làm việc với khách hàng chọn tính năng; trong sprint đội <b>cách ly</b> khỏi khách hàng và tổ chức, mọi giao tiếp qua Scrum master; cuối sprint review và trình bày cho stakeholders. Scrum master là <b>facilitator</b>: sắp xếp họp hằng ngày, theo dõi backlog, ghi quyết định, đo tiến độ, giao tiếp với khách hàng và quản lý.</p>
-  <p><b>Lợi ích Scrum (S42):</b> chia sản phẩm thành phần dễ quản lý; <span class="key">yêu cầu không ổn định không cản tiến độ</span>; cả đội thấy mọi thứ; khách hàng thấy giao đúng hạn và phản hồi; tạo niềm tin.</p>
-  <div class="trap">Slide Ch3: dev team <b>≤ 7</b>, sprint <b>2–4 tuần</b>, PO có thể là nhóm nhỏ. Scrum Guide 2020: Scrum Team <b>≤ 10</b>, Sprint <b>≤ 1 tháng</b>, PO là <b>một người</b>, không còn từ “Development Team” mà là <b>Developers</b>. Đọc kỹ đề hỏi “theo slide” hay “theo Scrum Guide”.</div>
+  <p class="intro">Slide Ch3 mô tả Scrum theo cách cũ; nhiều con số và tên gọi khác với Scrum Guide 2020 ở Phần 2, đề rất hay bẫy chỗ này.</p>
+  <p>Scrum là phương pháp agile tập trung vào <span class="key">quản lý quá trình phát triển lặp</span>, chứ không đi vào các thực hành kỹ thuật cụ thể.<span class="s">S35</span></p>
+  <div class="flow"><b>3 giai đoạn:</b><span>Outline planning</span><i>→</i><span>Sprint cycles</span><i>→</i><span>Project closure</span></div>
+  <ul><li><b>Outline planning</b> <span class="g">(lập kế hoạch tổng quát)</span>: đặt mục tiêu chung và <b>thiết kế kiến trúc phần mềm</b>.</li><li><b>Sprint cycles</b> <span class="g">(các vòng sprint)</span>: mỗi vòng làm ra một phần mới (increment).</li><li><b>Project closure</b> <span class="g">(kết thúc dự án)</span>: hoàn thiện tài liệu (trang trợ giúp, hướng dẫn sử dụng) và rút kinh nghiệm.<span class="s">S35</span></li></ul>
+  <table><tr><th style="width:32%">Thuật ngữ</th><th>Định nghĩa trong slide <span class="s">S36–37</span></th></tr>
+  <tr><td><b>Development team</b> <span class="g">(đội phát triển)</span></td><td>Nhóm tự tổ chức, <span class="key">không quá 7 người</span>.</td></tr>
+  <tr><td><b>Potentially shippable product increment</b> <span class="g">(phần sản phẩm có thể giao)</span></td><td>Phần làm ra đã hoàn chỉnh, không cần làm thêm gì (như kiểm thử) để đưa vào sản phẩm; thực tế không phải lúc nào cũng đạt.</td></tr>
+  <tr><td><b>Product backlog</b> <span class="g">(danh sách việc của sản phẩm)</span></td><td>Danh sách việc cần làm: tính năng, yêu cầu, user stories, và việc phụ như định nghĩa kiến trúc, viết tài liệu người dùng.</td></tr>
+  <tr><td><b>Product owner</b> <span class="g">(chủ sản phẩm)</span></td><td>Một người (<b>hoặc có thể là một nhóm nhỏ</b>) xác định tính năng, xếp ưu tiên và liên tục xem lại backlog. Có thể là khách hàng hoặc người quản lý sản phẩm.</td></tr>
+  <tr><td><b>Scrum</b> <span class="g">(cuộc họp scrum)</span></td><td>Cuộc họp <b>hằng ngày</b> của đội để xem tiến độ và xếp ưu tiên việc trong ngày; lý tưởng là ngắn, gặp trực tiếp, đủ cả đội.</td></tr>
+  <tr><td><b>ScrumMaster</b></td><td>Bảo đảm đội làm đúng quy trình Scrum; làm đầu mối liên lạc với phần còn lại của công ty; che chắn đội khỏi can thiệp bên ngoài. <b>Không phải người quản lý dự án</b>.</td></tr>
+  <tr><td><b>Sprint</b> <span class="g">(vòng lặp)</span></td><td>Một vòng phát triển, thường dài <span class="key">2–4 tuần</span>.</td></tr>
+  <tr><td><b>Velocity</b> <span class="g">(tốc độ)</span></td><td>Ước lượng lượng backlog đội làm được trong một sprint; dùng để đo mức cải thiện năng suất.</td></tr></table>
+  <p><b>Diễn biến một sprint:</b><span class="s">S39–41</span></p>
+  <ul><li>Độ dài cố định 2–4 tuần; điểm xuất phát là product backlog.</li>
+  <li>Giai đoạn <b>chọn việc (selection)</b>: cả đội làm việc với khách hàng để chọn tính năng sẽ làm.</li>
+  <li>Trong sprint, đội <b>làm việc cách ly</b> với khách hàng và tổ chức; mọi liên lạc đi qua ScrumMaster.</li>
+  <li>Cuối sprint, đội xem lại kết quả và trình bày cho các bên liên quan (stakeholders).</li>
+  <li>ScrumMaster là <b>người điều phối (facilitator)</b>: tổ chức họp hằng ngày, theo dõi backlog, ghi lại quyết định, đo tiến độ, liên lạc với khách hàng và cấp quản lý.</li></ul>
+  <p><b>Lợi ích của Scrum:</b> chia sản phẩm thành các phần dễ quản lý; <span class="key">yêu cầu chưa ổn định cũng không làm chậm tiến độ</span>; cả đội nhìn thấy mọi việc; khách hàng thấy hàng được giao đúng hạn và góp ý được; tạo dựng niềm tin.<span class="s">S42</span></p>
+  <div class="trap">Slide Ch3: đội phát triển <b>≤ 7</b> người, sprint <b>2–4 tuần</b>, Product Owner có thể là nhóm nhỏ. Scrum Guide 2020: Scrum Team <b>≤ 10</b> người, Sprint <b>≤ 1 tháng</b>, Product Owner là <b>một người</b>, và không còn gọi là “Development Team” mà gọi là <b>Developers</b>. Đọc kỹ đề hỏi “theo slide” hay “theo Scrum Guide”.</div>
 
-  <h3 id="c1-5">5. Scaling agile và vấn đề thực tế</h3>
+  <h3 id="c1-5">5. Mở rộng agile (scaling) và khó khăn thực tế</h3>
+  <p class="intro">Agile vốn dành cho đội nhỏ; phần này nói về việc đưa agile lên hệ thống lớn, tổ chức lớn và những trở ngại gặp phải.</p>
   <div class="grid2">
-    <div class="mini"><b>Scaling up</b>Dùng agile để phát triển <span class="key">hệ thống lớn</span> mà một đội nhỏ không làm nổi.</div>
-    <div class="mini"><b>Scaling out</b>Đưa agile vào khắp <span class="key">một tổ chức lớn</span> có nhiều năm kinh nghiệm phát triển.</div>
+    <div class="mini"><b>Scaling up <span class="g">(mở rộng theo quy mô hệ thống)</span></b>Dùng agile để làm <span class="key">hệ thống lớn</span> mà một đội nhỏ không làm nổi.</div>
+    <div class="mini"><b>Scaling out <span class="g">(mở rộng ra toàn tổ chức)</span></b>Đưa agile vào khắp <span class="key">một tổ chức lớn</span> đã có nhiều năm làm phần mềm theo cách cũ.</div>
   </div>
-  <p>Khi scale phải giữ nền tảng agile: <b>flexible planning, frequent releases, continuous integration, TDD, good team communications</b> (S46).</p>
-  <p><b>Vấn đề thực tế (S47–50):</b></p>
-  <ul><li>Tính không hình thức xung đột với <b>hợp đồng pháp lý</b> dựa trên đặc tả; cần hợp đồng <span class="key">trả theo thời gian dev thay vì chức năng</span>, nhưng bộ phận pháp lý thấy rủi ro cao.</li>
-  <li>Agile hợp với phát triển mới hơn <b>bảo trì</b>, mà phần lớn chi phí là bảo trì. Vấn đề bảo trì: <b>thiếu tài liệu sản phẩm</b>, giữ khách hàng tham gia, <b>giữ liên tục đội phát triển</b>.</li>
-  <li>Agile thiết kế cho đội nhỏ <b>co-located</b>, trong khi nhiều dự án là đội phân tán toàn cầu.</li></ul>
-  <p><b>Chọn agile hay plan-driven (S51, S55–57):</b> cần đặc tả chi tiết trước → plan-driven; giao tăng dần và phản hồi nhanh khả thi → agile; hệ thống lớn, đội lớn → plan-driven. Hệ thống <b>tuổi thọ dài</b> cần tài liệu; hệ thống <b>bị quản lý bởi luật (regulated)</b> cần tài liệu chi tiết cho safety case; đội phân tán cần tài liệu thiết kế; thiếu tài liệu thiết kế thì cần IDE hỗ trợ phân tích chương trình; agile được cho là cần kỹ năng cao hơn.</p>
-  <table><tr><th style="width:28%">Nguyên tắc</th><th>Khó khăn trong tổ chức (S52–53)</th></tr>
-  <tr><td><b>Customer involvement</b></td><td>Khách hàng bận; khó đại diện stakeholder bên ngoài như cơ quan quản lý.</td></tr>
-  <tr><td><b>Embrace change</b></td><td>Ưu tiên thay đổi rất khó khi nhiều stakeholder.</td></tr>
-  <tr><td><b>Incremental delivery</b></td><td>Lặp nhanh không khớp kế hoạch kinh doanh/marketing dài hạn.</td></tr>
-  <tr><td><b>Maintain simplicity</b></td><td>Áp lực lịch giao, không có thời gian đơn giản hóa.</td></tr>
-  <tr><td><b>People not process</b></td><td>Một số thành viên không hợp tính cách với mức tương tác cao.</td></tr></table>
-  <h4>Hệ thống lớn (S58–62)</h4>
-  <ul><li>Là tập các hệ thống riêng do nhiều đội ở nhiều nơi; là <span class="key">brownfield systems</span> (tương tác hệ thống có sẵn); phần lớn công việc là <b>cấu hình</b> chứ không phải viết code mới; bị ràng buộc luật lệ; thời gian dài khó giữ đội; nhiều stakeholder.</li>
-  <li>Khi scale up: không thể làm RE hoàn toàn tăng dần; <b>không thể có một product owner duy nhất</b>; không thể chỉ tập trung vào code; phải thiết kế cơ chế giao tiếp giữa các đội; <b>continuous integration gần như không thể</b> nhưng vẫn cần build thường xuyên.</li></ul>
-  <table><tr><th style="width:30%">Multi-team Scrum (S63)</th><th>Ý nghĩa</th></tr>
-  <tr><td><b>Role replication</b></td><td>Mỗi đội có PO cho thành phần của mình và ScrumMaster.</td></tr>
-  <tr><td><b>Product architects</b></td><td>Mỗi đội chọn một kiến trúc sư; các kiến trúc sư phối hợp thiết kế kiến trúc tổng.</td></tr>
-  <tr><td><b>Release alignment</b></td><td>Căn ngày release của các đội để ra hệ thống hoàn chỉnh demo được.</td></tr>
-  <tr><td><b>Scrum of Scrums</b></td><td>Họp <b>hằng ngày</b> giữa đại diện các đội.</td></tr></table>
-  <p><b>Agile trong tổ chức lớn (S64):</b> PM thiếu kinh nghiệm ngại rủi ro; thủ tục chất lượng quan liêu; kỹ năng không đồng đều; kháng cự văn hóa.</p>
+  <p>Khi mở rộng vẫn phải giữ các nền tảng của agile: <b>lập kế hoạch linh hoạt, phát hành thường xuyên, tích hợp liên tục, TDD, giao tiếp tốt trong đội</b>.<span class="s">S46</span></p>
+  <p><b>Khó khăn thực tế:</b><span class="s">S47–50</span></p>
+  <ul><li>Cách làm không hình thức của agile xung đột với <b>hợp đồng pháp lý</b> vốn dựa trên đặc tả. Cần hợp đồng <span class="key">trả tiền theo thời gian làm thay vì theo chức năng</span>, nhưng bộ phận pháp chế thấy như vậy rủi ro cao.</li>
+  <li>Agile hợp với làm mới hơn là <b>bảo trì</b>, trong khi phần lớn chi phí phần mềm nằm ở bảo trì. Khó khăn khi bảo trì: <b>thiếu tài liệu sản phẩm</b>, khó giữ khách hàng tiếp tục tham gia, <b>khó giữ nguyên đội phát triển</b>.</li>
+  <li>Agile thiết kế cho đội nhỏ <b>ngồi cùng một chỗ (co-located)</b>, trong khi nhiều dự án có đội phân tán khắp thế giới.</li></ul>
+  <p><b>Chọn agile hay plan-driven:</b><span class="s">S51, S55–57</span></p>
+  <ul><li>Cần đặc tả chi tiết trước khi làm → plan-driven. Giao tăng dần và nhận phản hồi nhanh được → agile. Hệ thống lớn, đội lớn → plan-driven.</li>
+  <li>Hệ thống <b>dùng lâu năm</b> cần tài liệu; hệ thống <b>chịu sự quản lý của luật (regulated)</b> cần tài liệu chi tiết để làm hồ sơ an toàn (safety case); đội phân tán cần tài liệu thiết kế; thiếu tài liệu thiết kế thì cần IDE hỗ trợ phân tích chương trình.</li>
+  <li>Agile được cho là đòi hỏi kỹ năng cao hơn.</li></ul>
+  <table><tr><th style="width:30%">Nguyên tắc</th><th>Khó khăn khi áp dụng trong tổ chức <span class="s">S52–53</span></th></tr>
+  <tr><td><b>Customer involvement</b> <span class="g">(khách hàng tham gia)</span></td><td>Khách hàng bận; khó có người đại diện cho các bên ngoài như cơ quan quản lý.</td></tr>
+  <tr><td><b>Embrace change</b> <span class="g">(đón nhận thay đổi)</span></td><td>Xếp ưu tiên các thay đổi rất khó khi có nhiều bên liên quan.</td></tr>
+  <tr><td><b>Incremental delivery</b> <span class="g">(giao tăng dần)</span></td><td>Vòng lặp nhanh không khớp với kế hoạch kinh doanh, marketing dài hạn.</td></tr>
+  <tr><td><b>Maintain simplicity</b> <span class="g">(giữ đơn giản)</span></td><td>Áp lực hạn giao hàng, không có thời gian đơn giản hóa.</td></tr>
+  <tr><td><b>People not process</b> <span class="g">(con người hơn quy trình)</span></td><td>Có người không hợp tính cách với việc phải tương tác nhiều.</td></tr></table>
+  <h4>Hệ thống lớn</h4>
+  <ul><li>Đặc điểm: gồm nhiều hệ thống con do nhiều đội ở nhiều nơi làm; là <span class="key">hệ thống brownfield</span> (phải làm việc với các hệ thống có sẵn); phần lớn công việc là <b>cấu hình</b> chứ không phải viết code mới; bị ràng buộc bởi luật lệ; kéo dài nhiều năm nên khó giữ đội; có nhiều bên liên quan.<span class="s">S58–60</span></li>
+  <li>Khi scaling up: không thể làm phân tích yêu cầu hoàn toàn tăng dần; <b>không thể chỉ có một Product Owner</b>; không thể chỉ tập trung vào code; phải thiết kế cách giao tiếp giữa các đội; <b>tích hợp liên tục gần như không thể</b> nhưng vẫn cần build thường xuyên.<span class="s">S61–62</span></li></ul>
+  <table><tr><th style="width:32%">Scrum nhiều đội (multi-team Scrum)</th><th>Ý nghĩa <span class="s">S63</span></th></tr>
+  <tr><td><b>Role replication</b> <span class="g">(nhân bản vai trò)</span></td><td>Mỗi đội có Product Owner cho phần việc của mình và có ScrumMaster riêng.</td></tr>
+  <tr><td><b>Product architects</b> <span class="g">(kiến trúc sư sản phẩm)</span></td><td>Mỗi đội cử một kiến trúc sư; các kiến trúc sư phối hợp thiết kế kiến trúc tổng thể.</td></tr>
+  <tr><td><b>Release alignment</b> <span class="g">(đồng bộ ngày phát hành)</span></td><td>Các đội thống nhất ngày phát hành để ra được một hệ thống hoàn chỉnh, demo được.</td></tr>
+  <tr><td><b>Scrum of Scrums</b> <span class="g">(họp scrum giữa các đội)</span></td><td>Cuộc họp <b>hằng ngày</b> giữa đại diện của các đội.</td></tr></table>
+  <p><b>Đưa agile vào tổ chức lớn gặp trở ngại:</b> quản lý dự án thiếu kinh nghiệm agile nên ngại rủi ro; thủ tục chất lượng quan liêu; kỹ năng nhân viên không đồng đều; văn hóa cũ chống lại thay đổi.<span class="s">S64</span></p>
 </section>
 
 <!-- ================= PHẦN 2 · SCRUM GUIDE 2020 ================= -->
 <section class="chap" id="c2" data-chap="2">
   <div class="chap-head"><span class="chap-num">Phần 2</span><h2>Scrum Guide 2020</h2><label class="chap-done"><input type="checkbox"> Đã ôn</label></div>
-  <p class="chap-sum">Hay hỏi: 3 trụ cột, 5 giá trị, 3 accountabilities, 5 events và timebox, 3 artifacts + 3 commitments, ai được hủy Sprint.</p>
+  <p class="chap-sum">Hay hỏi: 3 trụ cột, 5 giá trị, 3 vai trò trách nhiệm, 5 sự kiện và giới hạn thời gian, 3 artifact cùng 3 cam kết đi kèm, ai được hủy Sprint.</p>
 
-  <h3 id="c2-1">1. Định nghĩa và lý thuyết</h3>
-  <div class="quote">Scrum là một <b>lightweight framework</b> giúp con người, đội và tổ chức tạo ra giá trị thông qua các giải pháp thích ứng (adaptive solutions) cho những vấn đề phức tạp.<cite>Định nghĩa Scrum · SG tr. 3</cite></div>
-  <div class="flow"><b>Vòng Scrum:</b><span>PO sắp xếp công việc vào Product Backlog</span><i>→</i><span>Scrum Team biến một phần thành Increment trong Sprint</span><i>→</i><span>Team + stakeholders inspect, adjust</span><i>→</i><span>Lặp lại</span></div>
-  <p>Scrum <b>cố ý không đầy đủ (purposefully incomplete)</b>, chỉ định nghĩa phần cần thiết. Scrum dựa trên <span class="key">empiricism</span> (tri thức đến từ kinh nghiệm, quyết định dựa trên quan sát) và <span class="key">lean thinking</span> (giảm lãng phí, tập trung cái cốt lõi). Dùng cách tiếp cận <b>iterative, incremental</b> để tối ưu khả năng dự đoán và kiểm soát rủi ro (SG tr. 3).</p>
-  <p>Scrum có <b>4 sự kiện chính thức</b> để inspect &amp; adapt nằm trong sự kiện chứa là <b>Sprint</b> (tổng cộng 5 events).</p>
+  <h3 id="c2-1">1. Định nghĩa và nền tảng lý thuyết</h3>
+  <p class="intro">Scrum là một khung làm việc gọn nhẹ, dựa trên kinh nghiệm thực tế; mọi thứ xoay quanh 3 trụ cột minh bạch, kiểm tra, thích ứng.</p>
+  <div class="quote">Scrum là một <b>khung làm việc gọn nhẹ (lightweight framework)</b> giúp con người, đội và tổ chức tạo ra giá trị thông qua các giải pháp thích ứng (adaptive solutions) cho những vấn đề phức tạp.<cite>Định nghĩa Scrum · SG tr. 3</cite></div>
+  <div class="flow"><b>Vòng Scrum:</b><span>Product Owner xếp công việc vào Product Backlog</span><i>→</i><span>Scrum Team biến một phần thành Increment trong Sprint</span><i>→</i><span>Đội và các bên liên quan kiểm tra, điều chỉnh</span><i>→</i><span>Lặp lại</span></div>
+  <p>Scrum <b>cố ý không đầy đủ (purposefully incomplete)</b>: chỉ định nghĩa những phần thật cần thiết. Scrum dựa trên <span class="key">chủ nghĩa kinh nghiệm (empiricism)</span>, tức tri thức đến từ trải nghiệm và quyết định dựa trên quan sát; và <span class="key">tư duy tinh gọn (lean thinking)</span>, tức giảm lãng phí, tập trung vào cái cốt lõi. Scrum làm theo cách <b>lặp và tăng dần (iterative, incremental)</b> để dự đoán tốt hơn và kiểm soát rủi ro.<span class="s">SG tr. 3</span></p>
+  <p>Scrum có <b>4 sự kiện chính thức</b> để kiểm tra và thích ứng, cả 4 nằm trong sự kiện bao ngoài là <b>Sprint</b> (tổng cộng 5 sự kiện).</p>
   <div class="grid2">
-    <div class="mini"><b>Transparency</b>Quy trình và công việc phải hiển thị với người làm và người nhận. Transparency cho phép inspection; inspection thiếu transparency là sai lệch, lãng phí.</div>
-    <div class="mini"><b>Inspection</b>Kiểm tra artifacts và tiến độ thường xuyên. Inspection cho phép adaptation; inspection thiếu adaptation là <b>vô nghĩa</b>.</div>
-    <div class="mini"><b>Adaptation</b>Lệch ngoài giới hạn chấp nhận được thì điều chỉnh <b>càng sớm càng tốt</b>. Khó hơn khi người làm không được trao quyền hoặc không self-managing.</div>
+    <div class="mini"><b>Transparency <span class="g">(minh bạch)</span></b>Quy trình và công việc phải hiện rõ với cả người làm lẫn người nhận. Minh bạch giúp kiểm tra được; kiểm tra mà thiếu minh bạch thì dễ sai và lãng phí.</div>
+    <div class="mini"><b>Inspection <span class="g">(kiểm tra)</span></b>Thường xuyên kiểm tra các artifact và tiến độ. Kiểm tra giúp thích ứng được; kiểm tra mà không thích ứng thì <b>vô nghĩa</b>.</div>
+    <div class="mini"><b>Adaptation <span class="g">(thích ứng)</span></b>Khi có lệch ra ngoài giới hạn chấp nhận được thì phải điều chỉnh <b>càng sớm càng tốt</b>. Khó thích ứng nếu người làm không được trao quyền hoặc không tự quản.</div>
   </div>
-  <p><b>5 giá trị (SG tr. 4):</b> <span class="key">Commitment, Focus, Openness, Respect, Courage</span>.</p>
-  <div class="trap">3 trụ cột là <b>Transparency, Inspection, Adaptation</b>. “Commitment”, “Courage”… là <b>giá trị</b>, không phải trụ cột. “Self-organizing” là chữ cũ: bản 2020 dùng <b>self-managing</b>.</div>
+  <p><b>5 giá trị:</b> <span class="key">Commitment (cam kết), Focus (tập trung), Openness (cởi mở), Respect (tôn trọng), Courage (can đảm)</span>.<span class="s">SG tr. 4</span></p>
+  <div class="trap">3 trụ cột là <b>Transparency, Inspection, Adaptation</b>. “Commitment”, “Courage”… là <b>giá trị</b>, không phải trụ cột. “Self-organizing” (tự tổ chức) là chữ của bản cũ; bản 2020 dùng <b>self-managing</b> (tự quản).</div>
 
-  <h3 id="c2-2">2. Scrum Team</h3>
-  <p>Gồm <b>một Scrum Master, một Product Owner và Developers</b>; không có sub-team hay phân cấp; tập trung vào <b>một mục tiêu một lúc: Product Goal</b>. <span class="key">Cross-functional</span> (đủ kỹ năng tạo giá trị mỗi Sprint) và <span class="key">self-managing</span> (tự quyết ai làm gì, khi nào, thế nào). Thường <span class="key">10 người trở xuống</span>. Quá lớn thì tách thành nhiều Scrum Team cùng sản phẩm, <b>chung Product Goal, Product Backlog và Product Owner</b> (SG tr. 5).</p>
-  <table><tr><th style="width:22%">Accountability</th><th>Chịu trách nhiệm</th></tr>
-  <tr><td><b>Developers</b></td><td>Tạo kế hoạch Sprint (<b>Sprint Backlog</b>); đảm bảo chất lượng bằng tuân thủ <b>Definition of Done</b>; điều chỉnh kế hoạch mỗi ngày hướng tới Sprint Goal; giữ nhau có trách nhiệm như chuyên gia (SG tr. 5).</td></tr>
-  <tr><td><b>Product Owner</b></td><td><span class="key">Tối đa hóa giá trị sản phẩm</span>; quản lý Product Backlog: phát triển và truyền đạt Product Goal, tạo và truyền đạt PBI, <b>sắp xếp thứ tự (ordering)</b> PBI, đảm bảo backlog minh bạch. Có thể ủy quyền nhưng vẫn chịu trách nhiệm. <b>Một người, không phải ủy ban</b>. Ai muốn đổi backlog phải thuyết phục PO (SG tr. 5–6).</td></tr>
-  <tr><td><b>Scrum Master</b></td><td>Thiết lập Scrum đúng như Scrum Guide; chịu trách nhiệm về <span class="key">hiệu quả (effectiveness) của Scrum Team</span>; là <b>true leader who serves</b>. Phục vụ team (coach self-management, cross-functionality; loại bỏ impediments; đảm bảo events diễn ra, tích cực, trong timebox), phục vụ PO (kỹ thuật định nghĩa Product Goal, quản lý backlog), phục vụ tổ chức (đào tạo, coaching áp dụng Scrum, gỡ rào cản giữa stakeholders và team) (SG tr. 6–7).</td></tr></table>
-  <div class="trap">Người <b>sắp xếp thứ tự</b> Product Backlog là <b>PO</b>. Người <b>ước lượng kích thước (sizing)</b> là <b>Developers</b>. Người lập <b>Sprint Backlog</b> là <b>Developers</b>. Cả Scrum Team chịu trách nhiệm tạo Increment có giá trị mỗi Sprint.</div>
+  <h3 id="c2-2">2. Scrum Team <span class="g">(đội Scrum)</span></h3>
+  <p class="intro">Một đội Scrum có đúng 3 vai trò trách nhiệm (accountabilities): Developers, Product Owner và Scrum Master.</p>
+  <p>Đội gồm <b>một Scrum Master, một Product Owner và các Developers</b>; không có đội con hay phân cấp; cả đội tập trung vào <b>một mục tiêu tại một thời điểm, là Product Goal</b>. Đội phải <span class="key">đa năng (cross-functional)</span>, tức có đủ kỹ năng để tạo ra giá trị mỗi Sprint, và <span class="key">tự quản (self-managing)</span>, tức tự quyết ai làm gì, khi nào, làm thế nào. Đội thường có <span class="key">từ 10 người trở xuống</span>. Nếu quá lớn thì tách thành nhiều Scrum Team cùng làm một sản phẩm, <b>dùng chung Product Goal, Product Backlog và Product Owner</b>.<span class="s">SG tr. 5</span></p>
+  <table><tr><th style="width:24%">Vai trò</th><th>Chịu trách nhiệm</th></tr>
+  <tr><td><b>Developers</b> <span class="g">(người phát triển)</span></td><td>Lập kế hoạch cho Sprint (<b>Sprint Backlog</b>); bảo đảm chất lượng bằng cách tuân thủ <b>Definition of Done</b>; điều chỉnh kế hoạch mỗi ngày để hướng tới Sprint Goal; nhắc nhau giữ trách nhiệm như những người chuyên nghiệp.<span class="s">SG tr. 5</span></td></tr>
+  <tr><td><b>Product Owner</b> <span class="g">(chủ sản phẩm)</span></td><td><span class="key">Tối đa hóa giá trị của sản phẩm</span>. Quản lý Product Backlog: xây dựng và truyền đạt Product Goal; tạo và mô tả rõ các hạng mục backlog (PBI); <b>sắp xếp thứ tự (ordering)</b> các PBI; giữ backlog minh bạch. Có thể giao việc cho người khác nhưng vẫn là người chịu trách nhiệm. <b>Là một người, không phải một ủy ban</b>. Ai muốn đổi backlog phải thuyết phục Product Owner.<span class="s">SG tr. 5–6</span></td></tr>
+  <tr><td><b>Scrum Master</b></td><td>Áp dụng Scrum đúng như Scrum Guide; chịu trách nhiệm về <span class="key">hiệu quả làm việc (effectiveness) của Scrum Team</span>; là <b>người lãnh đạo phục vụ (true leader who serves)</b>.
+    <ul><li>Phục vụ đội: huấn luyện tự quản và đa năng; gỡ bỏ trở ngại (impediments); bảo đảm các sự kiện diễn ra, có ích và đúng giới hạn thời gian.</li>
+    <li>Phục vụ Product Owner: chỉ cách xác định Product Goal và quản lý backlog.</li>
+    <li>Phục vụ tổ chức: đào tạo, hướng dẫn áp dụng Scrum, gỡ rào cản giữa các bên liên quan và đội.<span class="s">SG tr. 6–7</span></li></ul></td></tr></table>
+  <div class="trap">Người <b>sắp xếp thứ tự</b> Product Backlog là <b>Product Owner</b>. Người <b>ước lượng kích thước (sizing)</b> là <b>Developers</b>. Người lập <b>Sprint Backlog</b> là <b>Developers</b>. Cả Scrum Team cùng chịu trách nhiệm tạo ra Increment có giá trị mỗi Sprint.</div>
 
-  <h3 id="c2-3">3. Scrum Events</h3>
-  <p>Sprint là <b>container</b> cho mọi sự kiện khác. Sự kiện giúp tạo đều đặn và <b>giảm các cuộc họp không được định nghĩa trong Scrum</b>; tốt nhất tổ chức cùng giờ, cùng nơi (SG tr. 7).</p>
-  <table><tr><th style="width:22%">Event</th><th style="width:22%">Timebox (Sprint 1 tháng)</th><th>Mục đích, ghi nhớ</th></tr>
-  <tr><td><b>Sprint</b></td><td>Cố định, <span class="key">≤ 1 tháng</span></td><td>“Heartbeat of Scrum”. Sprint mới bắt đầu <b>ngay</b> sau Sprint trước. Trong Sprint: không thay đổi gây nguy hại Sprint Goal; chất lượng không giảm; backlog được refine khi cần; scope có thể làm rõ, thương lượng lại với PO. Chỉ <span class="key">PO được hủy Sprint</span>, khi Sprint Goal lỗi thời (SG tr. 7–8).</td></tr>
-  <tr><td><b>Sprint Planning</b></td><td>Tối đa <span class="key">8 giờ</span></td><td>Cả Scrum Team. 3 chủ đề: <b>Why</b> (Sprint có giá trị gì → Sprint Goal, phải chốt trước khi kết thúc Planning), <b>What</b> (Developers chọn PBI cùng PO), <b>How</b> (Developers lên kế hoạch, thường chia việc ≤ 1 ngày; chỉ Developers quyết) (SG tr. 8–9).</td></tr>
-  <tr><td><b>Daily Scrum</b></td><td><span class="key">15 phút</span></td><td>Sự kiện <b>cho Developers</b>; cùng giờ, cùng nơi mỗi ngày làm việc. Inspect tiến độ tới Sprint Goal, adapt Sprint Backlog. Developers tự chọn cấu trúc. PO/SM chỉ tham gia như Developer nếu đang làm việc trong Sprint Backlog. Không phải lúc duy nhất được điều chỉnh kế hoạch (SG tr. 9).</td></tr>
-  <tr><td><b>Sprint Review</b></td><td>Tối đa <span class="key">4 giờ</span></td><td>Inspect kết quả Sprint và quyết định thích ứng tương lai; trình bày cho stakeholders chính; là <b>working session</b>, không chỉ là thuyết trình. Là sự kiện <b>áp chót</b> của Sprint (SG tr. 9).</td></tr>
-  <tr><td><b>Sprint Retrospective</b></td><td>Tối đa <span class="key">3 giờ</span></td><td>Lên kế hoạch tăng <b>chất lượng và hiệu quả</b>: xem xét individuals, interactions, processes, tools, Definition of Done. Cải tiến có thể đưa vào Sprint Backlog Sprint sau. <b>Kết thúc Sprint</b> (SG tr. 10).</td></tr></table>
-  <div class="trap">Thứ tự cuối Sprint: <b>Review rồi Retrospective</b>. Retrospective nói về <b>cách làm việc</b> (quy trình, con người, công cụ, DoD), Review nói về <b>sản phẩm/Increment</b>. Không có sự kiện “Backlog Refinement” chính thức: refinement là <b>hoạt động liên tục</b>. Burn-down chart không thay thế empiricism.</div>
+  <h3 id="c2-3">3. Các sự kiện Scrum (Scrum Events)</h3>
+  <p class="intro">Có 5 sự kiện: Sprint bao ngoài, bên trong là Planning, Daily Scrum, Review và Retrospective; mỗi sự kiện có giới hạn thời gian (timebox) tối đa.</p>
+  <p>Sprint là <b>vật chứa (container)</b> cho mọi sự kiện khác. Các sự kiện giúp tạo nhịp đều đặn và <b>bớt những cuộc họp không có trong Scrum</b>; tốt nhất nên tổ chức cùng giờ, cùng nơi.<span class="s">SG tr. 7</span></p>
+  <table><tr><th style="width:22%">Sự kiện</th><th style="width:22%">Giới hạn thời gian (với Sprint 1 tháng)</th><th>Mục đích, ghi nhớ</th></tr>
+  <tr><td><b>Sprint</b></td><td>Cố định, <span class="key">≤ 1 tháng</span></td><td>“Nhịp tim của Scrum” (heartbeat of Scrum). Sprint mới bắt đầu <b>ngay</b> sau khi Sprint trước kết thúc. Trong Sprint: không thay đổi điều gì gây nguy hại cho Sprint Goal; chất lượng không được giảm; backlog được tinh chỉnh khi cần; phạm vi có thể làm rõ, thương lượng lại với Product Owner. Chỉ <span class="key">Product Owner được hủy Sprint</span>, khi Sprint Goal không còn phù hợp.<span class="s">SG tr. 7–8</span></td></tr>
+  <tr><td><b>Sprint Planning</b> <span class="g">(lập kế hoạch Sprint)</span></td><td>Tối đa <span class="key">8 giờ</span></td><td>Cả Scrum Team tham gia, trả lời 3 câu:
+    <ul><li><b>Vì sao (Why)</b>: Sprint này mang lại giá trị gì → chốt Sprint Goal trước khi kết thúc buổi Planning.</li>
+    <li><b>Làm gì (What)</b>: Developers cùng Product Owner chọn các PBI.</li>
+    <li><b>Làm thế nào (How)</b>: Developers lên kế hoạch, thường chia việc nhỏ ≤ 1 ngày; phần này chỉ Developers quyết.<span class="s">SG tr. 8–9</span></li></ul></td></tr>
+  <tr><td><b>Daily Scrum</b> <span class="g">(họp hằng ngày)</span></td><td><span class="key">15 phút</span></td><td>Sự kiện <b>dành cho Developers</b>; cùng giờ, cùng nơi mỗi ngày làm việc. Kiểm tra tiến độ tới Sprint Goal và điều chỉnh Sprint Backlog. Developers tự chọn cách tổ chức buổi họp. Product Owner và Scrum Master chỉ tham gia với tư cách Developer nếu đang trực tiếp làm việc trong Sprint Backlog. Đây không phải lúc duy nhất được điều chỉnh kế hoạch.<span class="s">SG tr. 9</span></td></tr>
+  <tr><td><b>Sprint Review</b> <span class="g">(xem lại kết quả Sprint)</span></td><td>Tối đa <span class="key">4 giờ</span></td><td>Kiểm tra kết quả của Sprint và quyết định hướng điều chỉnh tiếp theo; trình bày cho các bên liên quan chính; là <b>buổi làm việc (working session)</b>, không chỉ là thuyết trình. Là sự kiện <b>áp chót</b> của Sprint.<span class="s">SG tr. 9</span></td></tr>
+  <tr><td><b>Sprint Retrospective</b> <span class="g">(cải tiến cách làm việc)</span></td><td>Tối đa <span class="key">3 giờ</span></td><td>Lên kế hoạch nâng <b>chất lượng và hiệu quả làm việc</b>: xem lại con người, cách tương tác, quy trình, công cụ và Definition of Done. Các cải tiến có thể đưa vào Sprint Backlog của Sprint sau. Là sự kiện <b>kết thúc Sprint</b>.<span class="s">SG tr. 10</span></td></tr></table>
+  <div class="trap">Thứ tự cuối Sprint: <b>Review rồi mới đến Retrospective</b>. Retrospective nói về <b>cách làm việc</b> (quy trình, con người, công cụ, DoD); Review nói về <b>sản phẩm, tức Increment</b>. Không có sự kiện chính thức tên “Backlog Refinement”: tinh chỉnh backlog là <b>hoạt động diễn ra liên tục</b>. Biểu đồ burn-down không thay thế được chủ nghĩa kinh nghiệm.</div>
 
-  <h3 id="c2-4">4. Artifacts và Commitments</h3>
-  <p>Mỗi artifact có một <b>commitment</b> để tăng minh bạch và tập trung (SG tr. 10):</p>
-  <table><tr><th style="width:24%">Artifact</th><th style="width:24%">Commitment</th><th>Ghi nhớ</th></tr>
-  <tr><td><b>Product Backlog</b></td><td><span class="key">Product Goal</span></td><td>Danh sách <b>emergent, ordered</b>; <b>nguồn công việc duy nhất</b> của Scrum Team. PBI làm Done được trong một Sprint là “ready”. Refinement: chia nhỏ, thêm mô tả, thứ tự, kích thước; Developers chịu trách nhiệm sizing. Product Goal là mục tiêu <b>dài hạn</b>; phải hoàn thành (hoặc bỏ) mục tiêu này trước khi nhận mục tiêu tiếp (SG tr. 10–11).</td></tr>
-  <tr><td><b>Sprint Backlog</b></td><td><span class="key">Sprint Goal</span></td><td>Gồm Sprint Goal (<b>why</b>) + PBI đã chọn (<b>what</b>) + kế hoạch hành động (<b>how</b>). Là kế hoạch <b>by and for the Developers</b>, cập nhật suốt Sprint. Sprint Goal là mục tiêu <b>duy nhất</b> của Sprint, là cam kết của Developers nhưng linh hoạt về công việc cụ thể (SG tr. 11).</td></tr>
-  <tr><td><b>Increment</b></td><td><span class="key">Definition of Done</span></td><td>Bước tiến cụ thể tới Product Goal; cộng dồn vào các Increment trước, phải <b>usable</b>. <b>Có thể tạo nhiều Increment trong một Sprint</b> và có thể giao trước khi Sprint kết thúc; Sprint Review không phải cổng release (SG tr. 11–12).</td></tr></table>
-  <p><b>Definition of Done:</b> mô tả hình thức trạng thái Increment khi đạt chuẩn chất lượng. PBI đạt DoD thì <b>Increment ra đời</b>. Không đạt DoD thì không được release, không được trình bày ở Review, mà <b>quay về Product Backlog</b>. Nếu DoD là chuẩn tổ chức, mọi Scrum Team phải theo tối thiểu; nhiều team cùng sản phẩm phải dùng <b>chung một DoD</b> (SG tr. 12).</p>
-  <p><b>End note:</b> khung Scrum là <b>bất biến (immutable)</b>; làm một phần thì được nhưng kết quả <b>không phải Scrum</b> (SG tr. 13).</p>
+  <h3 id="c2-4">4. Artifacts và cam kết (Commitments)</h3>
+  <p class="intro">Có 3 artifact; mỗi artifact gắn với một cam kết để mọi người biết đang hướng tới đâu.</p>
+  <p>Mỗi artifact có một <b>cam kết (commitment)</b> đi kèm để tăng minh bạch và sự tập trung:<span class="s">SG tr. 10</span></p>
+  <table><tr><th style="width:24%">Artifact</th><th style="width:24%">Cam kết đi kèm</th><th>Ghi nhớ</th></tr>
+  <tr><td><b>Product Backlog</b> <span class="g">(danh sách việc của sản phẩm)</span></td><td><span class="key">Product Goal</span> <span class="g">(mục tiêu sản phẩm)</span></td><td>Danh sách <b>luôn thay đổi theo thời gian (emergent) và có thứ tự (ordered)</b>; là <b>nguồn công việc duy nhất</b> của Scrum Team. PBI đủ nhỏ để làm xong trong một Sprint thì gọi là “sẵn sàng” (ready). Tinh chỉnh backlog gồm chia nhỏ, thêm mô tả, xếp thứ tự, ước lượng kích thước; Developers chịu trách nhiệm ước lượng. Product Goal là mục tiêu <b>dài hạn</b>; phải hoàn thành (hoặc bỏ) mục tiêu này rồi mới nhận mục tiêu tiếp theo.<span class="s">SG tr. 10–11</span></td></tr>
+  <tr><td><b>Sprint Backlog</b> <span class="g">(danh sách việc của Sprint)</span></td><td><span class="key">Sprint Goal</span> <span class="g">(mục tiêu Sprint)</span></td><td>Gồm Sprint Goal (<b>vì sao</b>) + các PBI đã chọn (<b>làm gì</b>) + kế hoạch thực hiện (<b>làm thế nào</b>). Là kế hoạch <b>do Developers lập và dành cho Developers</b>, cập nhật suốt Sprint. Sprint Goal là mục tiêu <b>duy nhất</b> của Sprint: Developers cam kết với nó, nhưng công việc cụ thể để đạt được thì linh hoạt.<span class="s">SG tr. 11</span></td></tr>
+  <tr><td><b>Increment</b> <span class="g">(phần sản phẩm tăng thêm)</span></td><td><span class="key">Definition of Done</span> <span class="g">(định nghĩa hoàn thành)</span></td><td>Một bước tiến cụ thể tới Product Goal; cộng dồn với các Increment trước và phải <b>dùng được (usable)</b>. <b>Một Sprint có thể tạo ra nhiều Increment</b> và có thể giao trước khi Sprint kết thúc; Sprint Review không phải là cửa ải để được phát hành.<span class="s">SG tr. 11–12</span></td></tr></table>
+  <p><b>Definition of Done</b> là bản mô tả chính thức trạng thái mà Increment phải đạt về chất lượng. PBI nào đạt DoD thì <b>một Increment ra đời</b>. Chưa đạt DoD thì không được phát hành, không được trình bày ở Review, mà phải <b>quay về Product Backlog</b>. Nếu DoD là chuẩn chung của tổ chức thì mọi Scrum Team phải theo tối thiểu chuẩn đó; nhiều đội cùng làm một sản phẩm phải dùng <b>chung một DoD</b>.<span class="s">SG tr. 12</span></p>
+  <p><b>Lời kết của Scrum Guide:</b> khung Scrum là <b>bất biến (immutable)</b>; chỉ áp dụng một phần thì được, nhưng kết quả đó <b>không phải là Scrum</b>.<span class="s">SG tr. 13</span></p>
 </section>
 
 <!-- ================= PHẦN 3 · CH10 DEPENDABLE ================= -->
 <section class="chap" id="c3" data-chap="3">
-  <div class="chap-head"><span class="chap-num">Phần 3</span><h2>Dependable systems (Ch10)</h2><label class="chap-done"><input type="checkbox"> Đã ôn</label></div>
-  <p class="chap-sum">Hay hỏi: 5 thuộc tính chính, 3 nguyên nhân hỏng, STS stack 7 tầng, redundancy vs diversity, đặc điểm quy trình tin cậy, formal methods.</p>
+  <div class="chap-head"><span class="chap-num">Phần 3</span><h2>Hệ thống tin cậy (Dependable systems, Ch10)</h2><label class="chap-done"><input type="checkbox"> Đã ôn</label></div>
+  <p class="chap-sum">Hay hỏi: 5 thuộc tính chính, 3 nguyên nhân gây hỏng, 7 tầng của hệ thống kỹ thuật–xã hội, redundancy khác diversity thế nào, đặc điểm của quy trình tin cậy, phương pháp hình thức.</p>
 
-  <h3 id="c3-1">1. Dependability và các thuộc tính</h3>
-  <p>Dependability phản ánh <span class="key">mức độ tin tưởng (trust) của người dùng</span> vào hệ thống: tin rằng nó vận hành như mong đợi và không “fail” khi dùng bình thường. Bao gồm reliability, availability, security… và <b>phụ thuộc lẫn nhau</b> (S3).</p>
-  <p><b>Tầm quan trọng (S4):</b> lỗi ảnh hưởng nhiều người; hệ thống không tin cậy bị người dùng <b>từ chối</b>; chi phí hỏng hóc rất cao; mất thông tin với chi phí phục hồi cao.</p>
-  <table><tr><th style="width:26%">Nguyên nhân hỏng (S5)</th><th>Giải thích</th></tr>
-  <tr><td><b>Hardware failure</b></td><td>Lỗi thiết kế, sản xuất, linh kiện hết tuổi thọ.</td></tr>
-  <tr><td><b>Software failure</b></td><td>Lỗi trong đặc tả, thiết kế hoặc cài đặt.</td></tr>
-  <tr><td><b>Operational failure</b></td><td>Người vận hành mắc lỗi. Có lẽ là <span class="key">nguyên nhân lớn nhất</span> trong hệ thống sociotechnical.</td></tr></table>
-  <table><tr><th style="width:22%">Thuộc tính chính</th><th>Định nghĩa (S8–9)</th></tr>
-  <tr><td><b>Availability</b></td><td><span class="key">Xác suất</span> hệ thống đang chạy và cung cấp được dịch vụ hữu ích.</td></tr>
-  <tr><td><b>Reliability</b></td><td><span class="key">Xác suất</span> hệ thống cung cấp dịch vụ <b>đúng</b> như người dùng mong đợi.</td></tr>
-  <tr><td><b>Safety</b></td><td><span class="key">Đánh giá (judgment)</span> khả năng hệ thống gây hại cho người hoặc môi trường.</td></tr>
-  <tr><td><b>Security</b></td><td>Đánh giá khả năng hệ thống chống lại xâm nhập vô tình hoặc cố ý.</td></tr>
-  <tr><td><b>Resilience</b></td><td>Đánh giá khả năng duy trì <b>liên tục dịch vụ quan trọng</b> khi có sự kiện gây gián đoạn (hỏng thiết bị, tấn công mạng).</td></tr></table>
-  <div class="trap">Availability và Reliability là <b>xác suất</b> (đo được). Safety, Security, Resilience là <b>đánh giá (judgment)</b>. Thuộc tính khác: <b>Repairability</b> (sửa được khi hỏng), <b>Maintainability</b> (thích ứng yêu cầu mới), <b>Error tolerance</b> (tránh và chịu được lỗi nhập của người dùng) (S10). Đừng nhầm maintainability với repairability.</div>
-  <p><b>Phụ thuộc giữa thuộc tính (S11):</b> vận hành an toàn phụ thuộc availability và reliability; dữ liệu bị tấn công làm hỏng → unreliable; DoS nhằm làm hệ thống unavailable; nhiễm virus thì không tin được reliability hay safety.</p>
-  <p><b>Đạt dependability (S12–13):</b> tránh đưa lỗi vào khi phát triển; V&amp;V hiệu quả tìm lỗi còn sót; thiết kế <b>fault tolerant</b>; cơ chế bảo vệ chống tấn công; cấu hình đúng môi trường; nhận diện và chống tấn công mạng; cơ chế phục hồi.</p>
-  <p><b>Chi phí (S14–16):</b> tăng <span class="key">theo hàm mũ</span> khi yêu cầu dependability cao hơn, vì (1) kỹ thuật và phần cứng đắt hơn, (2) kiểm thử và validation nhiều hơn để thuyết phục khách hàng và cơ quan quản lý. Đôi khi chấp nhận hệ thống kém tin cậy và trả chi phí hỏng lại kinh tế hơn, tùy yếu tố xã hội, uy tín và loại hệ thống.</p>
+  <h3 id="c3-1">1. Dependability <span class="g">(độ tin cậy)</span> và các thuộc tính</h3>
+  <p class="intro">Dependability là mức độ người dùng tin tưởng hệ thống; nó gồm nhiều thuộc tính, trong đó có 5 thuộc tính chính.</p>
+  <p>Dependability phản ánh <span class="key">mức độ tin tưởng (trust) của người dùng</span> vào hệ thống: tin rằng hệ thống chạy như mong đợi và không hỏng khi dùng bình thường. Nó bao gồm reliability, availability, security… và các thuộc tính này <b>phụ thuộc lẫn nhau</b>.<span class="s">S3</span></p>
+  <p><b>Vì sao quan trọng:</b> lỗi hệ thống ảnh hưởng tới nhiều người; hệ thống không đáng tin sẽ bị người dùng <b>từ chối</b>; chi phí khi hỏng rất cao; mất dữ liệu thì tốn kém để khôi phục.<span class="s">S4</span></p>
+  <table><tr><th style="width:28%">Nguyên nhân gây hỏng</th><th>Giải thích <span class="s">S5</span></th></tr>
+  <tr><td><b>Hardware failure</b> <span class="g">(hỏng phần cứng)</span></td><td>Lỗi thiết kế, lỗi sản xuất, hoặc linh kiện hết tuổi thọ.</td></tr>
+  <tr><td><b>Software failure</b> <span class="g">(hỏng phần mềm)</span></td><td>Lỗi trong đặc tả, thiết kế hoặc cài đặt.</td></tr>
+  <tr><td><b>Operational failure</b> <span class="g">(lỗi vận hành)</span></td><td>Người vận hành thao tác sai. Có lẽ là <span class="key">nguyên nhân lớn nhất</span> trong các hệ thống kỹ thuật–xã hội.</td></tr></table>
+  <table><tr><th style="width:24%">Thuộc tính chính</th><th>Định nghĩa <span class="s">S8–9</span></th></tr>
+  <tr><td><b>Availability</b> <span class="g">(tính sẵn sàng)</span></td><td><span class="key">Xác suất</span> hệ thống đang chạy và cung cấp được dịch vụ hữu ích.</td></tr>
+  <tr><td><b>Reliability</b> <span class="g">(độ tin cậy vận hành)</span></td><td><span class="key">Xác suất</span> hệ thống cung cấp dịch vụ <b>đúng</b> như người dùng mong đợi.</td></tr>
+  <tr><td><b>Safety</b> <span class="g">(tính an toàn)</span></td><td><span class="key">Sự đánh giá (judgment)</span> về khả năng hệ thống gây hại cho người hoặc môi trường.</td></tr>
+  <tr><td><b>Security</b> <span class="g">(tính bảo mật)</span></td><td>Sự đánh giá về khả năng hệ thống chống lại xâm nhập, dù vô tình hay cố ý.</td></tr>
+  <tr><td><b>Resilience</b> <span class="g">(khả năng chống chịu)</span></td><td>Sự đánh giá về khả năng duy trì <b>liên tục các dịch vụ quan trọng</b> khi có sự cố gây gián đoạn (hỏng thiết bị, tấn công mạng).</td></tr></table>
+  <div class="trap">Availability và Reliability là <b>xác suất</b> (đo được). Safety, Security, Resilience là <b>sự đánh giá (judgment)</b>. Các thuộc tính phụ: <b>Repairability</b> (sửa được khi hỏng), <b>Maintainability</b> (thích ứng được với yêu cầu mới), <b>Error tolerance</b> (tránh và chịu được lỗi nhập liệu của người dùng).<span class="s">S10</span> Đừng nhầm maintainability với repairability.</div>
+  <p><b>Các thuộc tính phụ thuộc nhau:</b> muốn vận hành an toàn thì cần availability và reliability; dữ liệu bị tấn công làm hỏng thì hệ thống không còn reliable; tấn công từ chối dịch vụ (DoS) nhằm làm hệ thống không available; máy nhiễm virus thì không thể tin vào reliability hay safety của nó nữa.<span class="s">S11</span></p>
+  <p><b>Cách đạt dependability:</b> tránh đưa lỗi vào khi phát triển; kiểm chứng và thẩm định (V&amp;V) hiệu quả để tìm lỗi còn sót; thiết kế hệ thống <b>chịu lỗi (fault tolerant)</b>; có cơ chế bảo vệ chống tấn công; cấu hình đúng với môi trường chạy; nhận diện và chống tấn công mạng; có cơ chế phục hồi.<span class="s">S12–13</span></p>
+  <p><b>Chi phí:</b> tăng <span class="key">theo hàm mũ</span> khi yêu cầu dependability càng cao, vì (1) phải dùng kỹ thuật và phần cứng đắt hơn, (2) phải kiểm thử và thẩm định nhiều hơn để thuyết phục khách hàng và cơ quan quản lý. Đôi khi chấp nhận hệ thống kém tin cậy rồi chịu chi phí khi hỏng lại có lợi hơn về kinh tế, tùy vào yếu tố xã hội, uy tín và loại hệ thống.<span class="s">S14–16</span></p>
 
-  <h3 id="c3-2">2. Sociotechnical systems</h3>
-  <p>Kỹ nghệ phần mềm là một phần của <b>systems engineering</b>; phần mềm là thành phần của hệ thống lớn hơn có mục đích con người, xã hội, tổ chức (S18).</p>
-  <div class="flow"><b>STS stack (dưới lên):</b><span>Equipment</span><i>→</i><span>Operating system</span><i>→</i><span>Communications &amp; data management</span><i>→</i><span>Application systems</span><i>→</i><span>Business processes</span><i>→</i><span>Organizations</span><i>→</i><span>Society</span></div>
-  <ul><li><b>Communications and data management:</b> <span class="key">middleware</span> truy cập hệ thống và CSDL từ xa.</li><li><b>Society:</b> luật, quy định, văn hóa (S20–21).</li>
-  <li><b>Holistic design (S22):</b> thay đổi một tầng lan sang tầng khác (luật đổi → quy trình nghiệp vụ và phần mềm đổi). Cần <b>chứa lỗi phần mềm trong các tầng bao quanh</b> và hiểu lỗi ở tầng kề ảnh hưởng phần mềm ra sao.</li></ul>
-  <p><b>Regulated systems (S24–25):</b> phải được <span class="key">cơ quan quản lý bên ngoài phê duyệt</span> trước khi vận hành (hạt nhân, kiểm soát không lưu, thiết bị y tế). Cần <b>safety/dependability case</b>. Quy định áp lên <b>toàn bộ hệ thống sociotechnical</b>, không chỉ phần mềm. Chi phí làm tài liệu chứng nhận có thể <b>ngang chi phí phát triển hệ thống</b>.</p>
+  <h3 id="c3-2">2. Hệ thống kỹ thuật–xã hội (Sociotechnical systems)</h3>
+  <p class="intro">Phần mềm không đứng một mình mà nằm trong hệ thống lớn gồm thiết bị, con người, tổ chức và xã hội; lỗi ở tầng này lan sang tầng khác.</p>
+  <p>Kỹ nghệ phần mềm là một phần của <b>kỹ nghệ hệ thống (systems engineering)</b>; phần mềm chỉ là một thành phần trong hệ thống lớn hơn phục vụ mục đích của con người, xã hội và tổ chức.<span class="s">S18</span></p>
+  <div class="flow"><b>7 tầng (từ dưới lên):</b><span>Equipment</span><i>→</i><span>Operating system</span><i>→</i><span>Communications &amp; data management</span><i>→</i><span>Application systems</span><i>→</i><span>Business processes</span><i>→</i><span>Organizations</span><i>→</i><span>Society</span></div>
+  <ul><li>Tên tiếng Việt lần lượt: thiết bị → hệ điều hành → truyền thông và quản lý dữ liệu → ứng dụng → quy trình nghiệp vụ → tổ chức → xã hội.</li>
+  <li><b>Communications and data management:</b> tầng <span class="key">phần mềm trung gian (middleware)</span>, giúp truy cập hệ thống và cơ sở dữ liệu ở xa.</li><li><b>Society:</b> luật pháp, quy định, văn hóa.<span class="s">S20–21</span></li>
+  <li><b>Thiết kế tổng thể (holistic design):</b> thay đổi ở một tầng lan sang tầng khác (luật đổi → quy trình nghiệp vụ đổi → phần mềm đổi). Cần <b>giữ lỗi phần mềm không lan ra các tầng bao quanh</b> và hiểu lỗi ở tầng kề bên ảnh hưởng tới phần mềm ra sao.<span class="s">S22</span></li></ul>
+  <p><b>Hệ thống chịu quản lý (regulated systems):</b> phải được <span class="key">cơ quan quản lý bên ngoài phê duyệt</span> trước khi đưa vào vận hành (nhà máy hạt nhân, kiểm soát không lưu, thiết bị y tế). Cần có <b>hồ sơ an toàn (safety case / dependability case)</b>. Quy định áp lên <b>toàn bộ hệ thống kỹ thuật–xã hội</b>, không chỉ phần mềm. Chi phí làm hồ sơ chứng nhận có thể <b>ngang với chi phí phát triển hệ thống</b>.<span class="s">S24–25</span></p>
 
-  <h3 id="c3-3">3. Redundancy và diversity</h3>
+  <h3 id="c3-3">3. Redundancy <span class="g">(dư thừa)</span> và diversity <span class="g">(đa dạng)</span></h3>
+  <p class="intro">Hai cách cơ bản để hệ thống chịu được lỗi: có thêm bản dự phòng, và làm cùng một việc theo nhiều cách khác nhau.</p>
   <div class="grid2">
-    <div class="mini"><b>Redundancy</b>Giữ <span class="key">nhiều hơn một phiên bản</span> thành phần quan trọng để có dự phòng. Ví dụ: e-commerce giữ backup server và tự chuyển khi lỗi.</div>
-    <div class="mini"><b>Diversity</b>Cung cấp cùng chức năng theo <span class="key">các cách khác nhau</span> để không hỏng giống nhau. Ví dụ: server dùng Windows và Linux để chống tấn công.</div>
+    <div class="mini"><b>Redundancy <span class="g">(dư thừa)</span></b>Giữ <span class="key">nhiều hơn một bản</span> của thành phần quan trọng để có dự phòng. Ví dụ: trang thương mại điện tử có máy chủ dự phòng, tự chuyển sang khi máy chính lỗi.</div>
+    <div class="mini"><b>Diversity <span class="g">(đa dạng)</span></b>Cung cấp cùng một chức năng theo <span class="key">các cách khác nhau</span> để không bị hỏng cùng một kiểu. Ví dụ: dùng cả máy chủ Windows lẫn Linux để chống tấn công.</div>
   </div>
-  <p>Thành phần dư thừa và đa dạng phải <b>độc lập</b> để tránh <span class="key">common-mode failures</span> (ví dụ dùng ngôn ngữ lập trình khác nhau thì một lỗi compiler không ảnh hưởng tất cả) (S27).</p>
-  <p><b>Process diversity (S29):</b> validation không nên chỉ dựa vào một cách (như testing); các hoạt động V&amp;V đa dạng bổ sung, kiểm tra chéo nhau.</p>
-  <div class="trap">Nhược điểm: thêm redundancy/diversity làm <b>tăng độ phức tạp</b>, có thể tăng lỗi do tương tác không lường trước. Nên có người chủ trương <b>đơn giản + V&amp;V kỹ</b>. Ví dụ slide: <b>Airbus</b> FCS redundant/diverse; <b>Boeing 777</b> FCS <b>không có software diversity</b> (S30).</div>
+  <p>Các thành phần dư thừa và đa dạng phải <b>độc lập với nhau</b> để tránh <span class="key">lỗi chung một nguyên nhân (common-mode failures)</span>. Ví dụ: viết bằng nhiều ngôn ngữ lập trình khác nhau thì một lỗi trình biên dịch không làm hỏng tất cả.<span class="s">S27</span></p>
+  <p><b>Đa dạng quy trình (process diversity):</b> không nên chỉ thẩm định bằng một cách (như kiểm thử); dùng nhiều hoạt động V&amp;V khác nhau để bổ sung và kiểm tra chéo nhau.<span class="s">S29</span></p>
+  <div class="trap">Nhược điểm: thêm redundancy và diversity làm <b>hệ thống phức tạp hơn</b>, có thể sinh thêm lỗi do các thành phần tương tác ngoài dự kiến. Vì vậy có người chủ trương <b>giữ đơn giản + V&amp;V thật kỹ</b>. Ví dụ trên slide: hệ điều khiển bay (FCS) của <b>Airbus</b> có dư thừa và đa dạng; FCS của <b>Boeing 777</b> thì <b>không đa dạng phần mềm</b>.<span class="s">S30</span></div>
 
-  <h3 id="c3-4">4. Dependable processes</h3>
-  <p>Cần quy trình <b>well-defined, repeatable</b>, không phụ thuộc hoàn toàn kỹ năng cá nhân; cơ quan quản lý dùng thông tin quy trình để kiểm tra thực hành tốt; dành nhiều công sức cho V&amp;V (S32). Hai đặc trưng: <b>Explicitly defined</b> (có process model, thu thập dữ liệu chứng minh đã theo) và <b>Repeatable</b> (không dựa vào phán đoán cá nhân) (S33).</p>
-  <table><tr><th style="width:22%">Thuộc tính (S34)</th><th>Mô tả</th></tr>
-  <tr><td><b>Auditable</b></td><td>Người <b>ngoài</b> quy trình hiểu được và kiểm tra được việc tuân thủ chuẩn.</td></tr>
-  <tr><td><b>Diverse</b></td><td>Có hoạt động V&amp;V dư thừa và đa dạng.</td></tr>
-  <tr><td><b>Documentable</b></td><td>Có process model định nghĩa hoạt động và tài liệu phải tạo.</td></tr>
-  <tr><td><b>Robust</b></td><td>Phục hồi được khi một hoạt động trong quy trình thất bại.</td></tr>
-  <tr><td><b>Standardized</b></td><td>Có bộ chuẩn phát triển và tài liệu đầy đủ.</td></tr></table>
-  <p><b>Hoạt động (S35–36):</b> requirements reviews, requirements management, formal specification, system modeling, design &amp; program inspections, static analysis, test planning &amp; management.</p>
-  <p><b>Với agile (S37–38):</b> dependable software thường cần chứng nhận nên cần tài liệu và phân tích yêu cầu trước, xung đột với agile. Có thể định nghĩa quy trình agile (iterative, test-first, user involvement) và ghi lại hành động, nhưng <span class="key">“pure agile” không thực tế</span> cho dependable systems.</p>
+  <h3 id="c3-4">4. Quy trình tin cậy (Dependable processes)</h3>
+  <p class="intro">Muốn phần mềm đáng tin thì quy trình làm ra nó phải rõ ràng, lặp lại được và kiểm tra được từ bên ngoài.</p>
+  <p>Quy trình phải <b>được định nghĩa rõ và lặp lại được (well-defined, repeatable)</b>, không phụ thuộc hoàn toàn vào tay nghề cá nhân. Cơ quan quản lý dựa vào thông tin về quy trình để kiểm tra xem đội có làm đúng cách không. Phần lớn công sức dành cho V&amp;V.<span class="s">S32</span></p>
+  <p>Hai đặc trưng: <b>Explicitly defined</b> <span class="g">(định nghĩa tường minh)</span>, tức có mô hình quy trình và có thu thập dữ liệu chứng minh đã làm theo; và <b>Repeatable</b> <span class="g">(lặp lại được)</span>, tức không dựa vào phán đoán của từng người.<span class="s">S33</span></p>
+  <table><tr><th style="width:24%">Thuộc tính</th><th>Mô tả <span class="s">S34</span></th></tr>
+  <tr><td><b>Auditable</b> <span class="g">(kiểm toán được)</span></td><td>Người <b>bên ngoài</b> quy trình đọc hiểu được và kiểm tra được việc tuân thủ chuẩn.</td></tr>
+  <tr><td><b>Diverse</b> <span class="g">(đa dạng)</span></td><td>Có các hoạt động V&amp;V dư thừa và đa dạng.</td></tr>
+  <tr><td><b>Documentable</b> <span class="g">(có tài liệu)</span></td><td>Có mô hình quy trình định nghĩa các hoạt động và tài liệu phải tạo ra.</td></tr>
+  <tr><td><b>Robust</b> <span class="g">(vững vàng)</span></td><td>Vẫn phục hồi được khi một hoạt động trong quy trình thất bại.</td></tr>
+  <tr><td><b>Standardized</b> <span class="g">(chuẩn hóa)</span></td><td>Có bộ chuẩn phát triển và tài liệu đầy đủ.</td></tr></table>
+  <p><b>Các hoạt động điển hình:</b> rà soát yêu cầu (requirements reviews), quản lý yêu cầu, đặc tả hình thức (formal specification), mô hình hóa hệ thống, kiểm duyệt thiết kế và code (inspections), phân tích tĩnh (static analysis), lập kế hoạch và quản lý kiểm thử.<span class="s">S35–36</span></p>
+  <p><b>Với agile:</b> phần mềm tin cậy thường cần chứng nhận, nên phải có tài liệu và phân tích yêu cầu từ trước, điều này mâu thuẫn với agile. Có thể xây dựng một quy trình agile (lặp, viết test trước, người dùng tham gia) và ghi lại các hoạt động, nhưng <span class="key">agile “thuần túy” không thực tế</span> cho hệ thống cần độ tin cậy cao.<span class="s">S37–38</span></p>
 
-  <h3 id="c3-5">5. Formal methods</h3>
-  <p>Dựa trên <b>biểu diễn và phân tích toán học</b>. Gồm: formal specification; specification analysis and proof; transformational development; program verification (S40).</p>
+  <h3 id="c3-5">5. Phương pháp hình thức (Formal methods)</h3>
+  <p class="intro">Dùng toán học để đặc tả và chứng minh phần mềm đúng; mạnh nhưng ít được dùng vì khó hiểu và tốn kém.</p>
+  <p>Dựa trên <b>biểu diễn và phân tích bằng toán học</b>. Gồm: đặc tả hình thức; phân tích và chứng minh đặc tả; phát triển bằng biến đổi (transformational development); kiểm chứng chương trình (program verification).<span class="s">S40</span></p>
   <div class="grid2">
-    <div class="mini"><b>Verification-based</b>Chứng minh các biểu diễn (đặc tả và chương trình) <b>tương đương</b> → không có lỗi cài đặt.</div>
-    <div class="mini"><b>Refinement-based</b>Biến đổi có hệ thống một biểu diễn thành biểu diễn mức thấp hơn (đặc tả → cài đặt); nếu biến đổi đúng thì tương đương.</div>
+    <div class="mini"><b>Verification-based <span class="g">(dựa trên kiểm chứng)</span></b>Chứng minh các bản biểu diễn (đặc tả và chương trình) <b>tương đương nhau</b> → không có lỗi cài đặt.</div>
+    <div class="mini"><b>Refinement-based <span class="g">(dựa trên làm mịn)</span></b>Biến đổi dần một bản biểu diễn thành bản ở mức thấp hơn (đặc tả → cài đặt); nếu mỗi bước biến đổi đúng thì hai bản tương đương.</div>
   </div>
-  <p><b>Lớp lỗi phát hiện được (S43):</b> lỗi và thiếu sót đặc tả/thiết kế (model checking tìm trạng thái xấu như <b>deadlock</b>); không nhất quán giữa đặc tả và chương trình.</p>
-  <p><b>Lợi ích (S44):</b> phân tích chi tiết yêu cầu; phân tích tự động; dùng <b>B method</b> biến đặc tả thành chương trình “đúng”; giảm chi phí kiểm thử.</p>
-  <p><b>Ít được chấp nhận vì (S45):</b> chủ sở hữu vấn đề <span class="key">không hiểu đặc tả hình thức</span>; dễ tính chi phí khó tính lợi ích; kỹ sư không quen; khó scale lên hệ thống lớn; <b>không tương thích agile</b>.</p>
+  <p><b>Loại lỗi phát hiện được:</b> lỗi và thiếu sót trong đặc tả, thiết kế (kiểm tra mô hình, model checking, tìm được trạng thái xấu như <b>bế tắc (deadlock)</b>); chỗ không nhất quán giữa đặc tả và chương trình.<span class="s">S43</span></p>
+  <p><b>Lợi ích:</b> buộc phân tích yêu cầu thật chi tiết; phân tích được tự động; dùng <b>phương pháp B (B method)</b> để biến đặc tả thành chương trình “đúng”; giảm chi phí kiểm thử.<span class="s">S44</span></p>
+  <p><b>Ít được dùng vì:</b> người nắm bài toán <span class="key">không đọc hiểu được đặc tả hình thức</span>; dễ tính chi phí nhưng khó tính lợi ích; kỹ sư không quen; khó áp dụng cho hệ thống lớn; <b>không hợp với agile</b>.<span class="s">S45</span></p>
 </section>
 
 <!-- ================= PHẦN 4 · CH11 RELIABILITY ================= -->
 <section class="chap" id="c4" data-chap="4">
-  <div class="chap-head"><span class="chap-num">Phần 4</span><h2>Reliability engineering (Ch11)</h2><label class="chap-done"><input type="checkbox"> Đã ôn</label></div>
-  <p class="chap-sum">Hay hỏi: human error → fault → error → failure, 3 cách đạt reliability, POFOD/ROCOF/MTTF/AVAIL và ví dụ hệ thống, bảng availability, kiến trúc chịu lỗi, 8 guideline lập trình, operational profile.</p>
+  <div class="chap-head"><span class="chap-num">Phần 4</span><h2>Kỹ nghệ độ tin cậy (Reliability engineering, Ch11)</h2><label class="chap-done"><input type="checkbox"> Đã ôn</label></div>
+  <p class="chap-sum">Hay hỏi: chuỗi human error → fault → error → failure, 3 cách đạt reliability, các thước đo POFOD/ROCOF/MTTF/AVAIL và hệ thống tương ứng, bảng availability, kiến trúc chịu lỗi, 8 nguyên tắc lập trình, operational profile.</p>
 
-  <h3 id="c4-1">1. Fault, error, failure</h3>
-  <table><tr><th style="width:22%">Thuật ngữ (S4)</th><th>Định nghĩa · ví dụ wilderness weather station</th></tr>
-  <tr><td><b>Human error / mistake</b></td><td>Hành vi con người đưa lỗi vào hệ thống. Lập trình viên quyết định cộng 1 giờ vào thời điểm hiện tại.</td></tr>
-  <tr><td><b>System fault</b></td><td>Một <span class="key">đặc điểm của phần mềm</span> có thể dẫn tới system error. Đoạn code cộng 1 giờ không kiểm tra ≥ 23:00.</td></tr>
-  <tr><td><b>System error</b></td><td>Một <span class="key">trạng thái sai</span> của hệ thống có thể dẫn tới hành vi không mong đợi. Thời điểm truyền bị đặt 24.XX thay vì 00.XX.</td></tr>
-  <tr><td><b>System failure</b></td><td>Một <span class="key">sự kiện</span> tại một thời điểm khi hệ thống không cung cấp dịch vụ như mong đợi. Không truyền dữ liệu thời tiết.</td></tr></table>
+  <h3 id="c4-1">1. Fault, error, failure <span class="g">(khiếm khuyết, trạng thái lỗi, sự cố)</span></h3>
+  <p class="intro">Bốn khái niệm nối tiếp nhau: con người sai → để lại khiếm khuyết trong code → hệ thống rơi vào trạng thái sai → người dùng thấy sự cố.</p>
+  <table><tr><th style="width:24%">Thuật ngữ</th><th>Định nghĩa · ví dụ trạm thời tiết vùng hoang dã <span class="s">S4</span></th></tr>
+  <tr><td><b>Human error / mistake</b> <span class="g">(lỗi của con người)</span></td><td>Hành động của con người đưa lỗi vào hệ thống. <i>Ví dụ:</i> lập trình viên quyết định cộng 1 giờ vào thời điểm hiện tại để tính giờ truyền.</td></tr>
+  <tr><td><b>System fault</b> <span class="g">(khiếm khuyết)</span></td><td>Một <span class="key">đặc điểm của phần mềm</span> có thể dẫn tới system error. <i>Ví dụ:</i> đoạn code cộng 1 giờ mà không kiểm tra trường hợp từ 23:00 trở đi.</td></tr>
+  <tr><td><b>System error</b> <span class="g">(trạng thái lỗi)</span></td><td>Một <span class="key">trạng thái sai</span> của hệ thống có thể dẫn tới hành vi ngoài mong đợi. <i>Ví dụ:</i> giờ truyền bị đặt thành 24.XX thay vì 00.XX.</td></tr>
+  <tr><td><b>System failure</b> <span class="g">(sự cố)</span></td><td>Một <span class="key">sự kiện</span> xảy ra tại một thời điểm, khi hệ thống không cung cấp dịch vụ như người dùng mong đợi. <i>Ví dụ:</i> không truyền dữ liệu thời tiết.</td></tr></table>
   <div class="flow"><b>Chuỗi:</b><span>Human error</span><i>→</i><span>Fault</span><i>→</i><span>Error</span><i>→</i><span>Failure</span></div>
-  <div class="trap">Fault <b>không nhất thiết</b> gây error (trạng thái sai thoáng qua được sửa; code lỗi không bao giờ chạy). Error <b>không nhất thiết</b> gây failure (phát hiện và phục hồi sẵn có; cơ chế bảo vệ) (S5). Đề hay hỏi “trạng thái sai” = <b>error</b>, “đặc điểm code” = <b>fault</b>, “sự kiện người dùng thấy” = <b>failure</b>.</div>
-  <table><tr><th style="width:26%">Reliability achievement (S6–7)</th><th>Ý chính</th></tr>
-  <tr><td><b>Fault avoidance</b></td><td>Kỹ thuật phát triển giảm khả năng mắc lỗi hoặc bắt lỗi <b>trước khi</b> thành fault.</td></tr>
-  <tr><td><b>Fault detection and removal</b></td><td>V&amp;V tìm và sửa lỗi <b>trước khi</b> đưa vào vận hành.</td></tr>
-  <tr><td><b>Fault tolerance</b></td><td>Kỹ thuật <span class="key">run-time</span> để fault không gây error và/hoặc error không gây failure.</td></tr></table>
-  <p>Chi phí loại bỏ lỗi còn sót <b>tăng dần</b> khi càng ít lỗi còn lại (S8).</p>
+  <div class="trap">Fault <b>không nhất thiết</b> gây ra error (trạng thái sai thoáng qua rồi tự được sửa; đoạn code lỗi không bao giờ được chạy). Error <b>không nhất thiết</b> gây ra failure (hệ thống phát hiện và phục hồi kịp; có cơ chế bảo vệ).<span class="s">S5</span> Mẹo: “trạng thái sai” = <b>error</b>, “đặc điểm của code” = <b>fault</b>, “sự kiện người dùng nhìn thấy” = <b>failure</b>.</div>
+  <table><tr><th style="width:30%">Cách đạt reliability</th><th>Ý chính <span class="s">S6–7</span></th></tr>
+  <tr><td><b>Fault avoidance</b> <span class="g">(tránh lỗi)</span></td><td>Dùng kỹ thuật phát triển giảm khả năng mắc lỗi, hoặc bắt được lỗi <b>trước khi</b> nó thành fault.</td></tr>
+  <tr><td><b>Fault detection and removal</b> <span class="g">(phát hiện và loại bỏ lỗi)</span></td><td>Dùng V&amp;V để tìm và sửa lỗi <b>trước khi</b> đưa hệ thống vào vận hành.</td></tr>
+  <tr><td><b>Fault tolerance</b> <span class="g">(chịu lỗi)</span></td><td>Dùng kỹ thuật <span class="key">lúc chạy (run-time)</span> để fault không gây error và/hoặc error không gây failure.</td></tr></table>
+  <p>Càng ít lỗi còn lại thì chi phí tìm và loại bỏ lỗi còn sót càng <b>tăng cao</b>.<span class="s">S8</span></p>
 
-  <h3 id="c4-2">2. Availability và reliability</h3>
+  <h3 id="c4-2">2. Availability <span class="g">(tính sẵn sàng)</span> và reliability <span class="g">(độ tin cậy vận hành)</span></h3>
+  <p class="intro">Reliability nhìn vào một khoảng thời gian, availability nhìn vào một thời điểm; trong thực tế, cảm nhận của người dùng quan trọng hơn con số trên đặc tả.</p>
   <div class="grid2">
-    <div class="mini"><b>Reliability</b>Xác suất vận hành <span class="key">không hỏng trong một khoảng thời gian xác định</span>, trong môi trường và mục đích cho trước.</div>
-    <div class="mini"><b>Availability</b>Xác suất hệ thống, <span class="key">tại một thời điểm</span>, đang vận hành và cung cấp được dịch vụ. 0.999 = chạy 99.9% thời gian.</div>
+    <div class="mini"><b>Reliability</b>Xác suất chạy <span class="key">không hỏng trong một khoảng thời gian xác định</span>, ở môi trường và mục đích sử dụng cho trước.</div>
+    <div class="mini"><b>Availability</b>Xác suất hệ thống, <span class="key">tại một thời điểm</span>, đang chạy và cung cấp được dịch vụ. Availability 0.999 = hệ thống chạy được 99.9% thời gian.</div>
   </div>
-  <p>Reliability chỉ định nghĩa hình thức được so với <b>đặc tả</b> (failure = lệch đặc tả); nhưng đặc tả thường thiếu hoặc sai, người dùng không đọc đặc tả → <span class="key">perceived reliability</span> quan trọng hơn trong thực tế (S11). Nhận thức phụ thuộc môi trường sử dụng và <b>hậu quả</b> lỗi (cần gạt nước hỏng ở vùng khô không quan trọng) (S12).</p>
-  <p><b>Availability perception (S14):</b> phần trăm không tính đến <b>số người bị ảnh hưởng</b> (đêm khuya ít quan trọng hơn giờ cao điểm) và <b>độ dài gián đoạn</b> (nhiều lần ngắn ít phiền hơn một lần dài).</p>
-  <div class="trap">Loại bỏ X% lỗi <b>không</b> làm reliability tăng X%: lỗi có thể nằm ở đoạn code hiếm chạy; người dùng né tính năng hay hỏng. Chương trình có lỗi đã biết vẫn có thể được coi là reliable (S16).</div>
+  <p>Về hình thức, reliability chỉ định nghĩa được khi so với <b>đặc tả</b> (failure = hành vi lệch khỏi đặc tả). Nhưng đặc tả thường thiếu hoặc sai, và người dùng không đọc đặc tả, nên trong thực tế <span class="key">độ tin cậy theo cảm nhận của người dùng (perceived reliability)</span> quan trọng hơn.<span class="s">S11</span> Cảm nhận này phụ thuộc môi trường sử dụng và <b>hậu quả</b> của lỗi (cần gạt nước ô tô hỏng ở vùng khô hạn thì chẳng sao).<span class="s">S12</span></p>
+  <p><b>Cảm nhận về availability:</b> con số phần trăm không phản ánh <b>số người bị ảnh hưởng</b> (ngừng lúc nửa đêm ít hại hơn giờ cao điểm) và <b>độ dài mỗi lần gián đoạn</b> (nhiều lần ngắn đỡ phiền hơn một lần dài).<span class="s">S14</span></p>
+  <div class="trap">Loại bỏ X% lỗi <b>không</b> làm reliability tăng X%: lỗi có thể nằm ở đoạn code hiếm khi chạy; người dùng tự né những tính năng hay hỏng. Một chương trình còn lỗi đã biết vẫn có thể được xem là reliable.<span class="s">S16</span></div>
 
-  <h3 id="c4-3">3. Reliability requirements và metrics</h3>
-  <p><b>Functional reliability requirements:</b> chức năng tránh, phát hiện, chịu lỗi. <b>Non-functional:</b> định lượng số failure chấp nhận được hoặc thời gian available (S18).</p>
-  <table><tr><th style="width:18%">Metric</th><th>Ý nghĩa</th><th style="width:32%">Dùng cho (ví dụ slide)</th></tr>
-  <tr><td><b>POFOD</b></td><td>Probability of failure on demand: xác suất hỏng <b>khi có yêu cầu dịch vụ</b>. Hợp khi yêu cầu <b>gián đoạn, không thường xuyên</b>.</td><td><span class="key">Protection systems</span>, hệ an toàn: emergency shutdown nhà máy hóa chất; <b>insulin pump</b> (S20, S30).</td></tr>
-  <tr><td><b>ROCOF</b></td><td>Rate of occurrence of failures. 0.002 = 2 lỗi mỗi 1000 đơn vị thời gian.</td><td>Xử lý <b>nhiều yêu cầu tương tự trong thời gian ngắn</b>: thẻ tín dụng, đặt vé máy bay (S21).</td></tr>
-  <tr><td><b>MTTF</b></td><td>Mean time to failure = <span class="key">nghịch đảo của ROCOF</span>; phải dài hơn độ dài giao dịch.</td><td>Hệ thống có <b>giao dịch dài</b>: CAD (S21).</td></tr>
-  <tr><td><b>AVAIL</b></td><td>Tỉ lệ thời gian sẵn sàng; <b>tính cả thời gian sửa và khởi động lại</b>. 0.998 = 998/1000.</td><td>Hệ thống <b>chạy liên tục</b>: tổng đài điện thoại, tín hiệu đường sắt (S22).</td></tr></table>
-  <table><tr><th style="width:20%">Availability</th><th>Thời gian ngừng trong 24 giờ (S23)</th></tr>
-  <tr><td><b>0.9</b></td><td>144 phút</td></tr><tr><td><b>0.99</b></td><td>14.4 phút</td></tr><tr><td><b>0.999</b></td><td>84 giây</td></tr><tr><td><b>0.9999</b></td><td>8.4 giây (≈ 1 phút/tuần)</td></tr></table>
-  <p><b>Lợi ích đặc tả reliability (S25):</b> làm rõ stakeholder cần gì; là cơ sở <span class="key">quyết định khi nào dừng kiểm thử</span>; so sánh chiến lược thiết kế; bằng chứng cho chứng nhận.</p>
-  <p><b>Cách đặc tả (S26):</b> xác suất hỏng thấp hơn cho failure chi phí cao; reliability cao nhất cho dịch vụ quan trọng; tự hỏi có thật cần reliability cao không.</p>
-  <h4>Ví dụ ATM và insulin pump</h4>
-  <ul><li><b>ATM:</b> <span class="key">availability quan trọng hơn reliability</span> (S27). Dịch vụ CSDL tài khoản là quan trọng nhất: ~<b>0.9999</b> từ 7h–23h (&lt; 1 phút/tuần). Phần mềm từng máy ATM: <b>0.999</b> (1–2 phút/ngày) (S28–29).</li>
-  <li><b>Insulin pump:</b> dùng <b>POFOD</b>. Lỗi tạm thời (người dùng hiệu chỉnh lại) POFOD 0.002 (1/500 lần); lỗi vĩnh viễn (nhà sản xuất cài lại) không quá 1 lần/năm, POFOD &lt; 0.00002 (S30).</li></ul>
-  <table><tr><th style="width:26%">Functional reliability req.</th><th>Ví dụ (S31–32)</th></tr>
-  <tr><td><b>Checking</b></td><td>RR1: kiểm tra mọi input của operator nằm trong khoảng định trước.</td></tr>
-  <tr><td><b>Recovery</b></td><td>RR2: bản sao CSDL bệnh nhân trên 2 server ở 2 tòa nhà khác nhau (recovery, redundancy).</td></tr>
-  <tr><td><b>Redundancy</b></td><td>RR3: dùng N-version programming cho hệ thống phanh.</td></tr>
-  <tr><td><b>Process</b></td><td>RR4: cài đặt bằng safe subset của Ada và kiểm tra bằng static analysis.</td></tr></table>
+  <h3 id="c4-3">3. Yêu cầu về reliability và các thước đo (metrics)</h3>
+  <p class="intro">Có 4 thước đo cần thuộc kèm loại hệ thống phù hợp: POFOD, ROCOF, MTTF, AVAIL.</p>
+  <p><b>Yêu cầu chức năng (functional reliability requirements):</b> các chức năng giúp tránh, phát hiện và chịu lỗi. <b>Yêu cầu phi chức năng:</b> nêu bằng con số số lần failure chấp nhận được hoặc thời gian hệ thống phải sẵn sàng.<span class="s">S18</span></p>
+  <table><tr><th style="width:18%">Thước đo</th><th>Ý nghĩa</th><th style="width:32%">Dùng cho (ví dụ slide)</th></tr>
+  <tr><td><b>POFOD</b></td><td><i>Probability of failure on demand</i> (xác suất hỏng khi được yêu cầu): xác suất hệ thống hỏng <b>đúng lúc có yêu cầu dịch vụ</b>. Hợp với hệ thống mà yêu cầu đến <b>thưa thớt, không thường xuyên</b>.</td><td><span class="key">Hệ thống bảo vệ (protection systems)</span> và hệ an toàn: hệ ngắt khẩn cấp của nhà máy hóa chất; <b>bơm insulin</b>.<span class="s">S20, S30</span></td></tr>
+  <tr><td><b>ROCOF</b></td><td><i>Rate of occurrence of failures</i> (tần suất xảy ra hỏng). ROCOF 0.002 = 2 lần hỏng trong 1000 đơn vị thời gian.</td><td>Hệ thống xử lý <b>rất nhiều yêu cầu giống nhau trong thời gian ngắn</b>: xử lý thẻ tín dụng, đặt vé máy bay.<span class="s">S21</span></td></tr>
+  <tr><td><b>MTTF</b></td><td><i>Mean time to failure</i> (thời gian trung bình đến khi hỏng) = <span class="key">nghịch đảo của ROCOF</span>; phải dài hơn thời gian của một giao dịch.</td><td>Hệ thống có <b>giao dịch kéo dài</b>: phần mềm thiết kế CAD.<span class="s">S21</span></td></tr>
+  <tr><td><b>AVAIL</b></td><td>Tỉ lệ thời gian hệ thống sẵn sàng; <b>có tính cả thời gian sửa và khởi động lại</b>. AVAIL 0.998 = sẵn sàng 998 trên 1000 đơn vị thời gian.</td><td>Hệ thống <b>chạy liên tục</b>: tổng đài điện thoại, hệ thống tín hiệu đường sắt.<span class="s">S22</span></td></tr></table>
+  <table><tr><th style="width:20%">Availability</th><th>Thời gian ngừng trong 24 giờ <span class="s">S23</span></th></tr>
+  <tr><td><b>0.9</b></td><td>144 phút</td></tr><tr><td><b>0.99</b></td><td>14.4 phút</td></tr><tr><td><b>0.999</b></td><td>84 giây</td></tr><tr><td><b>0.9999</b></td><td>8.4 giây (≈ 1 phút mỗi tuần)</td></tr></table>
+  <p><b>Lợi ích của việc đặc tả reliability:</b> làm rõ các bên liên quan thật sự cần gì; là căn cứ để <span class="key">quyết định khi nào dừng kiểm thử</span>; so sánh được các phương án thiết kế; là bằng chứng khi xin chứng nhận.<span class="s">S25</span></p>
+  <p><b>Cách đặt yêu cầu:</b> loại failure gây thiệt hại lớn thì đặt xác suất hỏng thấp hơn; dịch vụ quan trọng thì đặt reliability cao nhất; luôn tự hỏi có thật cần reliability cao đến vậy không.<span class="s">S26</span></p>
+  <h4>Ví dụ ATM và bơm insulin</h4>
+  <ul><li><b>ATM:</b> <span class="key">availability quan trọng hơn reliability</span>.<span class="s">S27</span> Dịch vụ cơ sở dữ liệu tài khoản quan trọng nhất: khoảng <b>0.9999</b> từ 7h đến 23h (ngừng dưới 1 phút mỗi tuần). Phần mềm trên từng máy ATM: <b>0.999</b> (ngừng 1–2 phút mỗi ngày).<span class="s">S28–29</span></li>
+  <li><b>Bơm insulin:</b> dùng <b>POFOD</b>. Lỗi tạm thời (người dùng tự hiệu chỉnh lại được): POFOD 0.002, tức 1 trên 500 lần. Lỗi vĩnh viễn (phải gửi nhà sản xuất cài lại): không quá 1 lần mỗi năm, POFOD &lt; 0.00002.<span class="s">S30</span></li></ul>
+  <table><tr><th style="width:28%">Loại yêu cầu chức năng</th><th>Ví dụ <span class="s">S31–32</span></th></tr>
+  <tr><td><b>Checking</b> <span class="g">(kiểm tra)</span></td><td>RR1: kiểm tra mọi dữ liệu người vận hành nhập vào đều nằm trong khoảng định trước.</td></tr>
+  <tr><td><b>Recovery</b> <span class="g">(phục hồi)</span></td><td>RR2: lưu bản sao cơ sở dữ liệu bệnh nhân trên 2 máy chủ đặt ở 2 tòa nhà khác nhau (vừa phục hồi vừa dư thừa).</td></tr>
+  <tr><td><b>Redundancy</b> <span class="g">(dư thừa)</span></td><td>RR3: dùng lập trình N phiên bản (N-version programming) cho hệ thống phanh.</td></tr>
+  <tr><td><b>Process</b> <span class="g">(quy trình)</span></td><td>RR4: viết bằng tập con an toàn của ngôn ngữ Ada và kiểm tra bằng phân tích tĩnh.</td></tr></table>
 
-  <h3 id="c4-4">4. Fault-tolerant architectures</h3>
-  <p>Cần fault tolerance khi yêu cầu availability cao hoặc chi phí hỏng rất cao. <b>Kể cả khi đã chứng minh đúng đặc tả</b> vẫn cần chịu lỗi vì đặc tả hoặc validation có thể sai (S34). Các kiến trúc chịu lỗi đều dựa trên <span class="key">redundancy và diversity</span> (S35).</p>
-  <table><tr><th style="width:22%">Kiến trúc</th><th>Đặc điểm</th></tr>
-  <tr><td><b>Protection system</b></td><td>Hệ chuyên biệt gắn với hệ điều khiển, <b>giám sát độc lập</b> và ra lệnh khẩn cấp (dừng tàu khi vượt đèn đỏ, tắt lò phản ứng). Dư thừa (lặp chức năng giám sát), nên <b>đa dạng công nghệ</b>, <b>đơn giản hơn</b> hệ điều khiển; mục tiêu POFOD thấp (S36–38).</td></tr>
-  <tr><td><b>Self-monitoring</b></td><td>Đa kênh, cùng tính toán trên mỗi kênh rồi so sánh; khác nhau → raise failure exception. Phần cứng và phần mềm mỗi kênh phải đa dạng. Cần availability cao thì chạy song song nhiều hệ self-checking: cách của <span class="key">Airbus</span> (S39–41).</td></tr>
-  <tr><td><b>N-version programming</b></td><td>Nhiều phiên bản chạy cùng lúc, số lẻ (thường <b>3</b>), <b>voting</b> lấy đa số. Xuất phát từ <b>TMR</b> phần cứng. Do các đội khác nhau làm (S44, S48).</td></tr></table>
-  <p><b>Airbus FCS (S43):</b> <span class="key">5 máy tính</span>, máy nào cũng chạy được phần mềm điều khiển; primary và secondary dùng bộ xử lý và chipset khác hãng; phần mềm secondary đơn giản hơn (chỉ chức năng quan trọng); mỗi kênh do đội khác nhau viết bằng ngôn ngữ khác nhau.</p>
-  <p><b>TMR (S45):</b> 3 thành phần giống hệt, nhận cùng input, so sánh output; output khác bị bỏ qua. Dựa trên giả định lỗi chủ yếu do <b>hỏng linh kiện</b> chứ không phải lỗi thiết kế, và xác suất hỏng đồng thời thấp.</p>
-  <p><b>Software diversity (S49):</b> giả định các cài đặt (a) độc lập và (b) không có lỗi chung. Cách đạt: ngôn ngữ khác nhau, phương pháp và công cụ thiết kế khác nhau, chỉ định thuật toán khác nhau.</p>
-  <div class="trap">Vấn đề diversity (S50–51): đội không đa dạng văn hóa nên giải giống nhau; <b>các đội mắc cùng lỗi ở chỗ khó</b>; <b>lỗi đặc tả</b> ảnh hưởng mọi phiên bản (cả hai cách dư thừa phần mềm đều dễ bị lỗi đặc tả). Thực tế cải thiện reliability chỉ <b>5–9 lần</b> (S52).</div>
+  <h3 id="c4-4">4. Kiến trúc chịu lỗi (Fault-tolerant architectures)</h3>
+  <p class="intro">Có 3 kiến trúc chịu lỗi, tất cả đều dựa trên dư thừa và đa dạng: hệ thống bảo vệ, tự giám sát, và lập trình N phiên bản.</p>
+  <p>Cần chịu lỗi khi yêu cầu availability cao hoặc khi hỏng hóc gây thiệt hại rất lớn. <b>Kể cả khi đã chứng minh hệ thống đúng với đặc tả</b> vẫn cần chịu lỗi, vì bản thân đặc tả hoặc việc thẩm định có thể sai.<span class="s">S34</span> Mọi kiến trúc chịu lỗi đều dựa trên <span class="key">dư thừa và đa dạng</span>.<span class="s">S35</span></p>
+  <table><tr><th style="width:26%">Kiến trúc</th><th>Đặc điểm</th></tr>
+  <tr><td><b>Protection system</b> <span class="g">(hệ thống bảo vệ)</span></td><td>Một hệ chuyên biệt đi kèm hệ điều khiển, <b>giám sát độc lập</b> và ra lệnh khẩn cấp khi cần (dừng tàu khi vượt đèn đỏ, tắt lò phản ứng). Đây là dư thừa vì lặp lại chức năng giám sát; nên dùng <b>công nghệ khác</b> và <b>đơn giản hơn</b> hệ điều khiển; mục tiêu là POFOD thấp.<span class="s">S36–38</span></td></tr>
+  <tr><td><b>Self-monitoring</b> <span class="g">(tự giám sát)</span></td><td>Có nhiều kênh, mỗi kênh tính cùng một phép tính rồi so kết quả; nếu khác nhau thì báo lỗi (raise failure exception). Phần cứng và phần mềm của mỗi kênh phải khác nhau. Cần availability cao thì chạy song song nhiều hệ tự giám sát: đây là cách của <span class="key">Airbus</span>.<span class="s">S39–41</span></td></tr>
+  <tr><td><b>N-version programming</b> <span class="g">(lập trình N phiên bản)</span></td><td>Nhiều phiên bản phần mềm chạy cùng lúc, số lượng lẻ (thường là <b>3</b>), rồi <b>biểu quyết (voting)</b> lấy kết quả đa số. Ý tưởng lấy từ <b>TMR</b> ở phần cứng. Mỗi phiên bản do một đội khác nhau làm.<span class="s">S44, S48</span></td></tr></table>
+  <p><b>Hệ điều khiển bay Airbus:</b> có <span class="key">5 máy tính</span>, máy nào cũng chạy được phần mềm điều khiển; máy chính và máy phụ dùng bộ xử lý và chipset của các hãng khác nhau; phần mềm máy phụ đơn giản hơn (chỉ có chức năng quan trọng); mỗi kênh do một đội khác viết bằng ngôn ngữ khác.<span class="s">S43</span></p>
+  <p><b>TMR</b> <span class="g">(Triple Modular Redundancy, dư thừa bộ ba)</span>: 3 thành phần giống hệt nhau nhận cùng dữ liệu vào, so sánh kết quả; kết quả nào khác thì bị bỏ. Dựa trên giả định lỗi chủ yếu do <b>linh kiện hỏng</b> chứ không phải lỗi thiết kế, và xác suất hai linh kiện hỏng cùng lúc là thấp.<span class="s">S45</span></p>
+  <p><b>Đa dạng phần mềm (software diversity)</b> giả định các bản cài đặt (a) độc lập với nhau và (b) không có lỗi chung. Cách tạo đa dạng: dùng ngôn ngữ khác nhau, phương pháp và công cụ thiết kế khác nhau, chỉ định thuật toán khác nhau.<span class="s">S49</span></p>
+  <div class="trap">Vấn đề của đa dạng phần mềm: các đội cùng nền văn hóa nên giải bài toán giống nhau; <b>các đội hay mắc cùng một lỗi ở những chỗ khó</b>; <b>lỗi đặc tả</b> ảnh hưởng tới mọi phiên bản (cả hai cách dư thừa phần mềm đều dính lỗi đặc tả).<span class="s">S50–51</span> Thực tế reliability chỉ tăng khoảng <b>5–9 lần</b>.<span class="s">S52</span></div>
 
-  <h3 id="c4-5">5. Programming for reliability</h3>
-  <p>Thực hành lập trình tốt hỗ trợ cả fault avoidance, detection và tolerance (S54).</p>
-  <table><tr><th style="width:36%">8 guideline (S55)</th><th>Ý chính</th></tr>
-  <tr><td><b>1. Limit the visibility of information</b></td><td>Thành phần chỉ truy cập dữ liệu cần; dùng <b>abstract data types</b>, truy cập qua get()/put().</td></tr>
-  <tr><td><b>2. Check all inputs for validity</b></td><td>Range, <b>size</b> (≤ 40 ký tự cho tên), <b>representation</b> (tên không chứa số), <b>reasonableness</b> checks (S58).</td></tr>
-  <tr><td><b>3. Provide a handler for all exceptions</b></td><td>3 chiến lược: báo cho thành phần gọi; xử lý thay thế; chuyển cho run-time support. Exception handling là một cơ chế fault tolerance (S61).</td></tr>
-  <tr><td><b>4. Minimize error-prone constructs</b></td><td>goto, floating-point, pointers, dynamic memory allocation, parallelism, recursion, interrupts, inheritance, aliasing, unbounded arrays, default input processing (S63–65).</td></tr>
-  <tr><td><b>5. Provide restart capabilities</b></td><td>Giữ bản sao form; lưu trạng thái định kỳ và khởi động lại từ đó.</td></tr>
-  <tr><td><b>6. Check array bounds</b></td><td>Tránh lỗ hổng <b>buffer overflow</b> (C cho phép ghi ngoài mảng).</td></tr>
-  <tr><td><b>7. Include timeouts</b> khi gọi thành phần ngoài</td><td>Máy ở xa hỏng có thể “im lặng”; hết thời gian thì coi là lỗi và phục hồi.</td></tr>
-  <tr><td><b>8. Name all constants</b> biểu diễn giá trị thực</td><td>Ví dụ thuế suất; ít gõ nhầm, đổi một chỗ.</td></tr></table>
-  <div class="trap"><b>Inheritance</b> là error-prone vì code không cục bộ; <b>aliasing</b> = dùng hơn 1 tên cho cùng biến trạng thái; <b>recursion</b> gây tràn stack; <b>floating-point</b> không chính xác gây so sánh sai.</div>
+  <h3 id="c4-5">5. Lập trình để tăng độ tin cậy (Programming for reliability)</h3>
+  <p class="intro">8 nguyên tắc lập trình giúp tránh, phát hiện và chịu lỗi ngay từ trong code.</p>
+  <p>Thực hành lập trình tốt hỗ trợ cả ba việc: tránh lỗi, phát hiện lỗi và chịu lỗi.<span class="s">S54</span></p>
+  <table><tr><th style="width:38%">8 nguyên tắc <span class="s">S55</span></th><th>Ý chính</th></tr>
+  <tr><td><b>1. Limit the visibility of information</b> <span class="g">(hạn chế phạm vi nhìn thấy dữ liệu)</span></td><td>Mỗi thành phần chỉ truy cập dữ liệu nó cần; dùng <b>kiểu dữ liệu trừu tượng (abstract data types)</b>, truy cập qua get()/put().</td></tr>
+  <tr><td><b>2. Check all inputs for validity</b> <span class="g">(kiểm tra mọi dữ liệu vào)</span></td><td>Kiểm tra khoảng giá trị; <b>kích thước</b> (tên tối đa 40 ký tự); <b>dạng biểu diễn</b> (tên không chứa chữ số); <b>tính hợp lý</b>.<span class="s">S58</span></td></tr>
+  <tr><td><b>3. Provide a handler for all exceptions</b> <span class="g">(xử lý mọi ngoại lệ)</span></td><td>3 cách: báo cho thành phần đã gọi; xử lý theo cách thay thế; chuyển cho hệ thống hỗ trợ lúc chạy (run-time support). Xử lý ngoại lệ chính là một cơ chế chịu lỗi.<span class="s">S61</span></td></tr>
+  <tr><td><b>4. Minimize error-prone constructs</b> <span class="g">(hạn chế cấu trúc dễ gây lỗi)</span></td><td>goto, số thực dấu phẩy động, con trỏ, cấp phát bộ nhớ động, xử lý song song, đệ quy, ngắt (interrupts), kế thừa, bí danh (aliasing), mảng không giới hạn, xử lý giá trị nhập mặc định.<span class="s">S63–65</span></td></tr>
+  <tr><td><b>5. Provide restart capabilities</b> <span class="g">(cho phép khởi động lại)</span></td><td>Giữ bản sao dữ liệu đang nhập; lưu trạng thái định kỳ và khởi động lại từ điểm đã lưu.</td></tr>
+  <tr><td><b>6. Check array bounds</b> <span class="g">(kiểm tra biên mảng)</span></td><td>Tránh lỗ hổng <b>tràn bộ đệm (buffer overflow)</b>; ngôn ngữ C cho phép ghi ra ngoài mảng.</td></tr>
+  <tr><td><b>7. Include timeouts</b> <span class="g">(đặt thời gian chờ)</span> khi gọi thành phần bên ngoài</td><td>Máy ở xa hỏng có thể “im lặng” không báo gì; hết thời gian chờ thì coi là lỗi và phục hồi.</td></tr>
+  <tr><td><b>8. Name all constants</b> <span class="g">(đặt tên cho hằng số)</span> biểu diễn giá trị thực tế</td><td>Ví dụ thuế suất; ít gõ nhầm, muốn đổi chỉ sửa một chỗ.</td></tr></table>
+  <div class="trap"><b>Kế thừa (inheritance)</b> dễ gây lỗi vì code không nằm tập trung một chỗ; <b>bí danh (aliasing)</b> là dùng hơn một tên cho cùng một biến; <b>đệ quy</b> có thể gây tràn stack; <b>số thực dấu phẩy động</b> không chính xác nên so sánh dễ sai.</div>
 
-  <h3 id="c4-6">6. Reliability measurement</h3>
-  <p>Dữ liệu cần (S71): số failure / số yêu cầu → <b>POFOD</b>; thời gian hoặc số giao dịch giữa các failure → <b>ROCOF, MTTF</b>; thời gian sửa/khởi động lại → <b>availability</b>.</p>
-  <p><b>Statistical (reliability) testing (S72–73):</b> chạy chương trình để đánh giá đã đạt reliability yêu cầu chưa; <b>không gộp được với defect testing</b> vì dữ liệu defect testing không điển hình. Cần bộ dữ liệu theo mẫu sử dụng thực.</p>
-  <p><b>Operational profile (S76–78):</b> tập test có tần suất khớp tần suất input khi dùng bình thường. Sinh từ dữ liệu thật hoặc (thường hơn) từ giả định. Khó tự động cho hệ tương tác; khó dự đoán input hiếm; hệ thống mới chưa biết mẫu dùng; profile <b>thay đổi</b> khi người dùng học cách dùng.</p>
-  <p><b>Vấn đề đo (S75):</b> operational profile uncertainty; chi phí sinh test data cao; <b>statistical uncertainty</b> (hệ rất tin cậy hiếm khi hỏng); khó nhận biết failure.</p>
+  <h3 id="c4-6">6. Đo độ tin cậy (Reliability measurement)</h3>
+  <p class="intro">Muốn đo reliability phải kiểm thử bằng dữ liệu giống cách người dùng thật sử dụng, gọi là operational profile.</p>
+  <p><b>Dữ liệu cần thu thập:</b> số lần hỏng trên số lần yêu cầu → <b>POFOD</b>; thời gian hoặc số giao dịch giữa hai lần hỏng → <b>ROCOF, MTTF</b>; thời gian sửa và khởi động lại → <b>availability</b>.<span class="s">S71</span></p>
+  <p><b>Kiểm thử thống kê (statistical testing):</b> chạy chương trình để đánh giá đã đạt reliability yêu cầu chưa. <b>Không gộp chung với kiểm thử tìm lỗi (defect testing)</b> được, vì dữ liệu của defect testing không giống dữ liệu dùng thực tế. Cần bộ dữ liệu theo đúng mẫu sử dụng thật.<span class="s">S72–73</span></p>
+  <p><b>Operational profile</b> <span class="g">(hồ sơ vận hành)</span>: tập test có tần suất các loại dữ liệu vào khớp với tần suất khi dùng bình thường. Được tạo từ dữ liệu thật hoặc (thường gặp hơn) từ giả định. Khó khăn: khó tự động với hệ thống tương tác; khó đoán các dữ liệu vào hiếm gặp; hệ thống mới thì chưa biết người dùng dùng thế nào; hồ sơ <b>thay đổi</b> khi người dùng quen dần hệ thống.<span class="s">S76–78</span></p>
+  <p><b>Khó khăn khi đo:</b> không chắc operational profile có đúng không; chi phí tạo dữ liệu test cao; <b>sai số thống kê</b> (hệ thống rất tin cậy thì hiếm khi hỏng, khó đủ mẫu); khó nhận ra thế nào là một failure.<span class="s">S75</span></p>
 </section>
 
 <!-- ================= PHẦN 5 · CH12 SAFETY ================= -->
 <section class="chap" id="c5" data-chap="5">
-  <div class="chap-head"><span class="chap-num">Phần 5</span><h2>Safety engineering (Ch12)</h2><label class="chap-done"><input type="checkbox"> Đã ôn</label></div>
-  <p class="chap-sum">Hay hỏi: safety vs reliability, primary/secondary, thuật ngữ hazard/accident/risk, ALARP, fault tree, static analysis, model checking, safety case và safety argument.</p>
+  <div class="chap-head"><span class="chap-num">Phần 5</span><h2>Kỹ nghệ an toàn (Safety engineering, Ch12)</h2><label class="chap-done"><input type="checkbox"> Đã ôn</label></div>
+  <p class="chap-sum">Hay hỏi: safety khác reliability thế nào, hệ thống primary và secondary, thuật ngữ hazard/accident/risk, ALARP, cây lỗi (fault tree), phân tích tĩnh, kiểm tra mô hình, safety case và lập luận an toàn.</p>
 
-  <h3 id="c5-1">1. Safety và safety-critical systems</h3>
-  <div class="quote"><b>Safety</b> là thuộc tính của hệ thống, phản ánh khả năng hệ thống vận hành, dù bình thường hay bất thường, mà không gây nguy cơ thương tích hay tử vong cho con người và không gây hại cho môi trường của hệ thống.<cite>Ch12 S3</cite></div>
-  <div class="trap">Reliability và availability là điều kiện <b>cần nhưng không đủ</b> cho safety. Reliability = tuân thủ đặc tả; safety = không gây hại <b>bất kể có tuân thủ đặc tả hay không</b>. <b>Hệ thống reliable vẫn có thể unsafe</b> (S5).</div>
+  <h3 id="c5-1">1. Safety <span class="g">(tính an toàn)</span> và hệ thống quan trọng về an toàn</h3>
+  <p class="intro">An toàn nghĩa là không gây hại cho người và môi trường; một hệ thống chạy đúng đặc tả vẫn có thể không an toàn.</p>
+  <div class="quote"><b>Safety</b> là thuộc tính của hệ thống, phản ánh khả năng hệ thống vận hành, dù bình thường hay bất thường, mà không gây nguy cơ thương tích hay tử vong cho con người và không gây hại cho môi trường xung quanh.<cite>Ch12 S3</cite></div>
+  <div class="trap">Reliability và availability là điều kiện <b>cần nhưng chưa đủ</b> cho safety. Reliability = chạy đúng đặc tả; safety = không gây hại, <b>bất kể có đúng đặc tả hay không</b>. <b>Hệ thống reliable vẫn có thể unsafe</b> (không an toàn).<span class="s">S5</span></div>
   <div class="grid2">
-    <div class="mini"><b>Primary safety-critical</b>Phần mềm nhúng mà lỗi làm phần cứng hỏng và <span class="key">đe dọa trực tiếp</span> con người. Ví dụ: <b>insulin pump</b>.</div>
-    <div class="mini"><b>Secondary safety-critical</b>Lỗi gây lỗi ở hệ thống khác, rồi mới dẫn tới hậu quả an toàn. Ví dụ: <b>Mentcare</b> (kê sai điều trị), hệ điều khiển hạ tầng.</div>
+    <div class="mini"><b>Primary safety-critical <span class="g">(an toàn trực tiếp)</span></b>Phần mềm nhúng mà lỗi của nó làm phần cứng hỏng và <span class="key">đe dọa trực tiếp</span> con người. Ví dụ: <b>bơm insulin</b>.</div>
+    <div class="mini"><b>Secondary safety-critical <span class="g">(an toàn gián tiếp)</span></b>Lỗi của nó gây lỗi ở một hệ thống khác, rồi từ đó mới dẫn tới hậu quả an toàn. Ví dụ: hệ thống <b>Mentcare</b> (kê sai phác đồ điều trị), hệ điều khiển hạ tầng.</div>
   </div>
-  <table><tr><th style="width:26%">Safety achievement (S10)</th><th>Ý chính</th></tr>
-  <tr><td><b>Hazard avoidance</b></td><td>Thiết kế để một số lớp hazard <b>không thể xảy ra</b>.</td></tr>
-  <tr><td><b>Hazard detection and removal</b></td><td>Phát hiện và loại bỏ hazard <b>trước khi gây tai nạn</b>.</td></tr>
-  <tr><td><b>Damage limitation</b></td><td>Tính năng bảo vệ giảm thiệt hại <b>sau khi</b> có tai nạn.</td></tr></table>
+  <table><tr><th style="width:30%">Cách đạt safety</th><th>Ý chính <span class="s">S10</span></th></tr>
+  <tr><td><b>Hazard avoidance</b> <span class="g">(tránh mối nguy)</span></td><td>Thiết kế sao cho một số loại mối nguy <b>không thể xảy ra</b>.</td></tr>
+  <tr><td><b>Hazard detection and removal</b> <span class="g">(phát hiện và loại bỏ mối nguy)</span></td><td>Phát hiện và loại bỏ mối nguy <b>trước khi nó gây tai nạn</b>.</td></tr>
+  <tr><td><b>Damage limitation</b> <span class="g">(hạn chế thiệt hại)</span></td><td>Có tính năng bảo vệ để giảm thiệt hại <b>sau khi</b> tai nạn đã xảy ra.</td></tr></table>
 
   <h3 id="c5-2">2. Thuật ngữ an toàn</h3>
-  <table><tr><th style="width:22%">Thuật ngữ (S11)</th><th>Định nghĩa · ví dụ insulin pump</th></tr>
-  <tr><td><b>Accident (mishap)</b></td><td>Sự kiện <b>không kế hoạch</b> gây chết người, thương tích, thiệt hại tài sản hay môi trường. Quá liều insulin.</td></tr>
-  <tr><td><b>Hazard</b></td><td><span class="key">Điều kiện có tiềm năng</span> gây hoặc góp phần gây tai nạn. Cảm biến đường huyết hỏng.</td></tr>
-  <tr><td><b>Damage</b></td><td>Thước đo tổn thất từ tai nạn.</td></tr>
-  <tr><td><b>Hazard severity</b></td><td>Đánh giá thiệt hại <b>tồi tệ nhất</b> có thể từ hazard (catastrophic → minor).</td></tr>
-  <tr><td><b>Hazard probability</b></td><td>Xác suất các sự kiện tạo ra hazard (probable → implausible).</td></tr>
-  <tr><td><b>Risk</b></td><td>Xác suất hệ thống gây tai nạn; xét <b>hazard probability, hazard severity, và xác suất hazard dẫn tới accident</b>.</td></tr></table>
-  <p><b>Normal accidents (S12):</b> tai nạn trong hệ phức tạp hiếm khi có một nguyên nhân; nguyên tắc cơ bản là <span class="key">không để single point of failure gây tai nạn</span>; hầu hết tai nạn do <b>kết hợp nhiều trục trặc</b>; không thể an toàn tuyệt đối, tai nạn là không tránh khỏi.</p>
+  <p class="intro">Phân biệt rõ: hazard là điều kiện có thể gây tai nạn, accident là tai nạn thật, risk là xác suất gây tai nạn.</p>
+  <table><tr><th style="width:24%">Thuật ngữ</th><th>Định nghĩa · ví dụ bơm insulin <span class="s">S11</span></th></tr>
+  <tr><td><b>Accident / mishap</b> <span class="g">(tai nạn)</span></td><td>Sự kiện <b>ngoài kế hoạch</b> gây chết người, thương tích, thiệt hại tài sản hoặc môi trường. <i>Ví dụ:</i> bệnh nhân bị tiêm quá liều insulin.</td></tr>
+  <tr><td><b>Hazard</b> <span class="g">(mối nguy)</span></td><td><span class="key">Điều kiện có khả năng</span> gây ra hoặc góp phần gây ra tai nạn. <i>Ví dụ:</i> cảm biến đo đường huyết bị hỏng.</td></tr>
+  <tr><td><b>Damage</b> <span class="g">(thiệt hại)</span></td><td>Thước đo mức tổn thất do tai nạn gây ra.</td></tr>
+  <tr><td><b>Hazard severity</b> <span class="g">(mức nghiêm trọng của mối nguy)</span></td><td>Đánh giá thiệt hại <b>tồi tệ nhất</b> mà mối nguy có thể gây ra (từ thảm khốc đến nhẹ).</td></tr>
+  <tr><td><b>Hazard probability</b> <span class="g">(xác suất mối nguy)</span></td><td>Xác suất xảy ra các sự kiện tạo nên mối nguy (từ hay xảy ra đến gần như không thể).</td></tr>
+  <tr><td><b>Risk</b> <span class="g">(rủi ro)</span></td><td>Xác suất hệ thống gây ra tai nạn; tính dựa trên <b>xác suất mối nguy, mức nghiêm trọng của mối nguy, và xác suất mối nguy dẫn tới tai nạn</b>.</td></tr></table>
+  <p><b>Tai nạn “bình thường” (normal accidents):</b> tai nạn trong hệ thống phức tạp hiếm khi chỉ có một nguyên nhân. Nguyên tắc cơ bản là <span class="key">không để một điểm hỏng duy nhất (single point of failure) gây ra tai nạn</span>. Hầu hết tai nạn do <b>nhiều trục trặc cùng lúc</b>. Không thể an toàn tuyệt đối; tai nạn là điều không tránh khỏi.<span class="s">S12</span></p>
 
-  <h3 id="c5-3">3. Safety requirements và hazard-driven analysis</h3>
-  <p>Safety requirements thường là yêu cầu dạng <span class="key">“shall not”</span>. Functional safety requirements định nghĩa tính năng kiểm tra, phục hồi, bảo vệ (S14).</p>
-  <div class="flow"><b>Quy trình (S15):</b><span>Hazard identification</span><i>→</i><span>Hazard assessment</span><i>→</i><span>Hazard analysis</span><i>→</i><span>Safety requirements specification</span></div>
-  <p><b>Identification:</b> theo loại physical, electrical, biological, service failure… Ví dụ insulin pump: quá/thiếu liều (service failure); hết pin, nhiễu điện (electrical); tiếp xúc kém, linh kiện vỡ trong cơ thể (physical); nhiễm trùng, dị ứng (biological) (S16–17).</p>
-  <table><tr><th style="width:24%">Hazard assessment (S18)</th><th>Ý nghĩa</th></tr>
-  <tr><td><b>Intolerable</b></td><td>Không bao giờ được xảy ra hoặc gây tai nạn.</td></tr>
-  <tr><td><b>ALARP</b></td><td><span class="key">As low as reasonably practical</span>: giảm tối đa khả năng rủi ro trong ràng buộc chi phí và lịch.</td></tr>
-  <tr><td><b>Acceptable</b></td><td>Hậu quả chấp nhận được, không tốn thêm chi phí giảm xác suất.</td></tr></table>
-  <p>Ước lượng thường dùng giá trị tương đối (“unlikely”, “rare”, “very high”) (S20). Bảng insulin pump (S21): <b>overdose computation</b> và <b>machine incorrectly fitted</b> = Intolerable; underdose, power failure, allergic reaction = Acceptable; hardware monitoring failure, machine breaks, infection, electrical interference = ALARP.</p>
+  <h3 id="c5-3">3. Yêu cầu an toàn và phân tích theo mối nguy</h3>
+  <p class="intro">Yêu cầu an toàn được rút ra theo 4 bước: nhận diện mối nguy → đánh giá → phân tích nguyên nhân → viết yêu cầu.</p>
+  <p>Yêu cầu an toàn thường viết dạng <span class="key">“không được” (shall not)</span>. Yêu cầu chức năng về an toàn định nghĩa các tính năng kiểm tra, phục hồi và bảo vệ.<span class="s">S14</span></p>
+  <div class="flow"><b>Quy trình:</b><span>Hazard identification</span><i>→</i><span>Hazard assessment</span><i>→</i><span>Hazard analysis</span><i>→</i><span>Safety requirements specification</span></div>
+  <p class="muted">Nghĩa lần lượt: nhận diện mối nguy → đánh giá mối nguy → phân tích nguyên nhân → đặc tả yêu cầu an toàn.<span class="s">S15</span></p>
+  <p><b>Nhận diện mối nguy:</b> chia theo loại vật lý, điện, sinh học, lỗi dịch vụ… Ví dụ bơm insulin: tiêm quá liều hoặc thiếu liều (lỗi dịch vụ); hết pin, nhiễu điện (điện); máy gắn không khớp, linh kiện vỡ trong cơ thể (vật lý); nhiễm trùng, dị ứng (sinh học).<span class="s">S16–17</span></p>
+  <table><tr><th style="width:26%">Mức chấp nhận rủi ro</th><th>Ý nghĩa <span class="s">S18</span></th></tr>
+  <tr><td><b>Intolerable</b> <span class="g">(không thể chấp nhận)</span></td><td>Không bao giờ được xảy ra hoặc gây tai nạn.</td></tr>
+  <tr><td><b>ALARP</b></td><td><span class="key">As low as reasonably practical</span> (thấp nhất trong mức khả thi hợp lý): giảm khả năng xảy ra rủi ro nhiều nhất có thể trong giới hạn chi phí và thời gian.</td></tr>
+  <tr><td><b>Acceptable</b> <span class="g">(chấp nhận được)</span></td><td>Hậu quả chấp nhận được, không cần tốn thêm chi phí để giảm xác suất.</td></tr></table>
+  <p>Khi ước lượng thường dùng mức tương đối (“khó xảy ra”, “hiếm”, “rất cao”).<span class="s">S20</span> Bảng của bơm insulin: <b>tính sai liều quá cao</b> và <b>gắn máy sai</b> = Intolerable; tiêm thiếu liều, mất nguồn, dị ứng = Acceptable; hỏng phần giám sát phần cứng, máy vỡ, nhiễm trùng, nhiễu điện = ALARP.<span class="s">S21</span></p>
   <div class="grid2">
-    <div class="mini"><b>Inductive, bottom-up</b>Bắt đầu từ một <b>failure</b> đề xuất, đánh giá hazard có thể phát sinh.</div>
-    <div class="mini"><b>Deductive, top-down</b>Bắt đầu từ một <b>hazard</b>, suy ra nguyên nhân. <span class="key">Fault-tree analysis</span> thuộc loại này.</div>
+    <div class="mini"><b>Inductive, bottom-up <span class="g">(quy nạp, từ dưới lên)</span></b>Bắt đầu từ một <b>sự cố (failure)</b> giả định, đánh giá xem nó có thể gây ra mối nguy nào.</div>
+    <div class="mini"><b>Deductive, top-down <span class="g">(diễn dịch, từ trên xuống)</span></b>Bắt đầu từ một <b>mối nguy (hazard)</b>, suy ngược ra nguyên nhân. <span class="key">Phân tích cây lỗi (fault-tree analysis)</span> thuộc loại này.</div>
   </div>
-  <p><b>Fault-tree analysis (S23–25):</b> đặt hazard ở <b>gốc</b> cây, tìm trạng thái hệ thống dẫn tới nó, nối bằng <b>AND/OR</b>. Ví dụ “sai liều insulin”: đo sai đường huyết, hệ phân phối hỏng, tiêm sai thời điểm → nguyên nhân gốc liên quan phần mềm: <b>algorithm error</b> và <b>arithmetic error</b>.</p>
-  <p><b>Risk reduction (S26–28):</b> hazard avoidance, hazard detection and removal, damage limitation; thực tế dùng <b>kết hợp</b>. Insulin pump: arithmetic error → exception handler cho từng loại; algorithmic error → so liều với liều trước hoặc liều tối đa an toàn.</p>
-  <p><b>Ví dụ yêu cầu (S29):</b> SR1 không tiêm một liều &gt; max dose; SR2 không vượt tổng liều ngày; SR3 chẩn đoán phần cứng ≥ 4 lần/giờ; SR6 khi báo động thì dừng tiêm đến khi người dùng reset.</p>
-  <p><b>Hazard log</b> theo dõi hazard suốt quá trình; <b>safety reviews</b> được dẫn dắt bởi hazard register (S30–32).</p>
+  <p><b>Phân tích cây lỗi:</b> đặt mối nguy ở <b>gốc</b> cây, tìm các trạng thái hệ thống dẫn tới nó, nối bằng cổng <b>AND/OR</b>. Ví dụ mối nguy “tiêm sai liều insulin”: đo sai đường huyết, hệ thống bơm hỏng, tiêm sai thời điểm → các nguyên nhân gốc liên quan phần mềm là <b>lỗi thuật toán (algorithm error)</b> và <b>lỗi tính toán số học (arithmetic error)</b>.<span class="s">S23–25</span></p>
+  <p><b>Giảm rủi ro:</b> dùng cả ba cách tránh mối nguy, phát hiện và loại bỏ mối nguy, hạn chế thiệt hại; thực tế thường <b>kết hợp</b>. Với bơm insulin: lỗi số học → viết bộ xử lý ngoại lệ cho từng loại lỗi; lỗi thuật toán → so liều vừa tính với liều trước đó hoặc với liều tối đa an toàn.<span class="s">S26–28</span></p>
+  <p><b>Ví dụ yêu cầu an toàn:</b> SR1 không tiêm một liều vượt liều tối đa; SR2 không vượt tổng liều trong ngày; SR3 tự chẩn đoán phần cứng ít nhất 4 lần mỗi giờ; SR6 khi có báo động thì ngừng tiêm cho đến khi người dùng đặt lại (reset).<span class="s">S29</span></p>
+  <p><b>Sổ theo dõi mối nguy (hazard log)</b> ghi lại các mối nguy suốt quá trình phát triển; các buổi <b>rà soát an toàn (safety reviews)</b> bám theo sổ này.<span class="s">S30–32</span></p>
 
-  <h3 id="c5-4">4. Formal verification, model checking, static analysis</h3>
-  <p>Formal methods là kỹ thuật <span class="key">static verification tối thượng</span> (S33). Nhưng <b>không bảo đảm được safety</b>: đặc tả có thể không phản ánh yêu cầu thật (người dùng không đọc được ký hiệu hình thức); chứng minh có thể sai vì lớn và phức tạp (S34).</p>
-  <p><b>Model checking (S35):</b> tạo mô hình <b>trạng thái hữu hạn mở rộng</b>, model checker duyệt <b>mọi đường</b> kiểm tra thuộc tính; đặc biệt giá trị cho <span class="key">hệ thống đồng thời (concurrent)</span>; tốn tính toán nhưng khả thi cho hệ critical nhỏ và vừa.</p>
-  <p><b>Static analysis (S37–39):</b> công cụ phân tích mã nguồn tìm điều kiện có thể sai; là <b>bổ sung chứ không thay thế inspection</b>. Đặc biệt giá trị cho <b>security</b> (buffer overflow, unchecked inputs). Kiểm tra được <b>mọi phần chương trình</b>, không chỉ phần test chạy qua.</p>
-  <table><tr><th style="width:26%">Fault class (S38)</th><th>Static analysis check</th></tr>
-  <tr><td><b>Data faults</b></td><td>Biến dùng trước khi khởi tạo; khai báo không dùng; gán hai lần không dùng; vượt biên mảng; biến chưa khai báo.</td></tr>
-  <tr><td><b>Control faults</b></td><td>Unreachable code; nhảy không điều kiện vào vòng lặp.</td></tr>
-  <tr><td><b>Input/output faults</b></td><td>Biến xuất hai lần không gán giữa chừng.</td></tr>
-  <tr><td><b>Interface faults</b></td><td>Sai kiểu/số tham số; không dùng kết quả hàm; hàm không được gọi.</td></tr>
-  <tr><td><b>Storage management faults</b></td><td>Con trỏ chưa gán; pointer arithmetic; memory leaks.</td></tr></table>
+  <h3 id="c5-4">4. Kiểm chứng hình thức, kiểm tra mô hình, phân tích tĩnh</h3>
+  <p class="intro">Ba kỹ thuật kiểm tra phần mềm mà không cần chạy nó; mạnh nhưng không kỹ thuật nào bảo đảm tuyệt đối an toàn.</p>
+  <p>Phương pháp hình thức là kỹ thuật <span class="key">kiểm chứng tĩnh (static verification) mạnh nhất</span>.<span class="s">S33</span> Nhưng nó <b>không bảo đảm được an toàn</b>: đặc tả có thể không đúng yêu cầu thật (người dùng không đọc được ký hiệu toán học); bản chứng minh có thể sai vì quá lớn và phức tạp.<span class="s">S34</span></p>
+  <p><b>Kiểm tra mô hình (model checking):</b> xây một mô hình <b>trạng thái hữu hạn mở rộng</b> của hệ thống, rồi công cụ model checker duyệt <b>mọi đường đi</b> để kiểm tra các thuộc tính. Đặc biệt có giá trị với <span class="key">hệ thống chạy đồng thời (concurrent)</span>; tốn nhiều tính toán nhưng làm được với hệ thống quan trọng cỡ nhỏ và vừa.<span class="s">S35</span></p>
+  <p><b>Phân tích tĩnh (static analysis):</b> công cụ đọc mã nguồn để tìm chỗ có thể gây lỗi; là <b>bổ sung chứ không thay thế kiểm duyệt (inspection)</b>. Đặc biệt có giá trị cho <b>bảo mật</b> (tràn bộ đệm, dữ liệu vào không được kiểm tra). Kiểm tra được <b>mọi phần của chương trình</b>, không chỉ những phần test chạy qua.<span class="s">S37–39</span></p>
+  <table><tr><th style="width:28%">Loại lỗi</th><th>Phân tích tĩnh kiểm tra gì <span class="s">S38</span></th></tr>
+  <tr><td><b>Data faults</b> <span class="g">(lỗi dữ liệu)</span></td><td>Biến được dùng trước khi khởi tạo; khai báo mà không dùng; gán hai lần mà không dùng giữa chừng; vượt biên mảng; biến chưa khai báo.</td></tr>
+  <tr><td><b>Control faults</b> <span class="g">(lỗi điều khiển)</span></td><td>Đoạn code không bao giờ chạy tới (unreachable code); nhảy không điều kiện vào giữa vòng lặp.</td></tr>
+  <tr><td><b>Input/output faults</b> <span class="g">(lỗi vào/ra)</span></td><td>Một biến được xuất ra hai lần mà không được gán lại ở giữa.</td></tr>
+  <tr><td><b>Interface faults</b> <span class="g">(lỗi giao diện)</span></td><td>Sai kiểu hoặc sai số lượng tham số; không dùng kết quả trả về của hàm; hàm không bao giờ được gọi.</td></tr>
+  <tr><td><b>Storage management faults</b> <span class="g">(lỗi quản lý bộ nhớ)</span></td><td>Con trỏ chưa được gán; tính toán trên con trỏ; rò rỉ bộ nhớ (memory leak).</td></tr></table>
 
-  <h3 id="c5-5">5. Safety cases và safety arguments</h3>
-  <div class="quote"><b>Safety case</b> là một tập bằng chứng được ghi lại thành tài liệu, đưa ra lập luận thuyết phục và hợp lệ rằng hệ thống đủ an toàn cho một ứng dụng cụ thể trong một môi trường cụ thể.<cite>Ch12 S42</cite></div>
-  <p>Safety/dependability case là tài liệu có cấu trúc; thường <span class="key">cơ quan quản lý yêu cầu</span> trước khi chứng nhận. Regulator và developer <b>cùng thương lượng</b> nội dung. Software safety case thường là một phần của system safety case rộng hơn (S41–42).</p>
-  <p><b>Nội dung (S43–44):</b> system description, safety requirements, hazard and risk analysis, design analysis, verification and validation, review reports, <b>team competences</b>, process QA, change management processes, associated safety cases.</p>
-  <p><b>Structured arguments (S45–48):</b> dựa trên <b>claim</b> và <b>evidence</b>; theo <b>claim hierarchy</b>, chứng minh từ <b>lá</b> lên. Không cần chứng minh chương trình chạy đúng ý, <b>chỉ cần chứng minh an toàn</b>.</p>
-  <div class="trap">Safety argument <b>yếu hơn</b> correctness argument (S50): chỉ cần chỉ ra hệ thống không đến trạng thái không an toàn, dựa trên <span class="key">proof by contradiction</span>: giả sử đạt được trạng thái unsafe, chỉ ra code mâu thuẫn. Cách dựng: xác định điều kiện thoát an toàn → đi <b>ngược từ cuối code</b> → giả sử điều kiện thoát sai → chỉ ra mỗi đường đều mâu thuẫn (S51).</div>
+  <h3 id="c5-5">5. Safety case <span class="g">(hồ sơ an toàn)</span> và lập luận an toàn</h3>
+  <p class="intro">Muốn được phép vận hành, phải nộp hồ sơ chứng minh hệ thống đủ an toàn; lập luận an toàn chỉ cần chứng minh “không đến được trạng thái nguy hiểm”.</p>
+  <div class="quote"><b>Safety case</b> là một tập bằng chứng được ghi thành tài liệu, đưa ra lập luận thuyết phục và hợp lệ rằng hệ thống đủ an toàn cho một ứng dụng cụ thể trong một môi trường cụ thể.<cite>Ch12 S42</cite></div>
+  <p>Safety case (hay dependability case) là tài liệu có cấu trúc, thường do <span class="key">cơ quan quản lý yêu cầu</span> trước khi cấp chứng nhận. Cơ quan quản lý và bên phát triển <b>cùng thương lượng</b> nội dung hồ sơ. Hồ sơ an toàn phần mềm thường là một phần của hồ sơ an toàn cho cả hệ thống.<span class="s">S41–42</span></p>
+  <p><b>Nội dung hồ sơ:</b> mô tả hệ thống; yêu cầu an toàn; phân tích mối nguy và rủi ro; phân tích thiết kế; kiểm chứng và thẩm định; biên bản rà soát; <b>năng lực của đội</b>; đảm bảo chất lượng quy trình; quy trình quản lý thay đổi; các hồ sơ an toàn liên quan.<span class="s">S43–44</span></p>
+  <p><b>Lập luận có cấu trúc (structured arguments):</b> dựa trên <b>khẳng định (claim)</b> và <b>bằng chứng (evidence)</b>; các khẳng định xếp thành <b>cây phân cấp (claim hierarchy)</b> và được chứng minh từ <b>lá</b> đi lên. Không cần chứng minh chương trình chạy đúng ý, <b>chỉ cần chứng minh nó an toàn</b>.<span class="s">S45–48</span></p>
+  <div class="trap">Lập luận an toàn (safety argument) <b>yếu hơn</b> lập luận về tính đúng đắn (correctness argument): chỉ cần chỉ ra hệ thống không bao giờ rơi vào trạng thái không an toàn, bằng <span class="key">chứng minh phản chứng (proof by contradiction)</span>: giả sử đạt được trạng thái không an toàn, rồi chỉ ra điều đó mâu thuẫn với code.<span class="s">S50</span> Các bước: xác định điều kiện thoát an toàn → đi <b>ngược từ cuối đoạn code</b> → giả sử điều kiện thoát bị sai → chỉ ra đường đi nào cũng dẫn tới mâu thuẫn.<span class="s">S51</span></div>
 </section>
 
 <!-- ================= PHẦN 6 · CH13 SECURITY ================= -->
 <section class="chap" id="c6" data-chap="6">
-  <div class="chap-head"><span class="chap-num">Phần 6</span><h2>Security engineering (Ch13)</h2><label class="chap-done"><input type="checkbox"> Đã ôn</label></div>
-  <p class="chap-sum">Hay hỏi: CIA, 3 mức security, thuật ngữ asset/threat/vulnerability/attack/control/exposure, 4 loại threat, security vs safety, risk assessment, misuse case, 10 guideline thiết kế, security validation.</p>
+  <div class="chap-head"><span class="chap-num">Phần 6</span><h2>Kỹ nghệ bảo mật (Security engineering, Ch13)</h2><label class="chap-done"><input type="checkbox"> Đã ôn</label></div>
+  <p class="chap-sum">Hay hỏi: bộ ba CIA, 3 mức bảo mật, thuật ngữ asset/threat/vulnerability/attack/control/exposure, 4 loại mối đe dọa, security khác safety thế nào, đánh giá rủi ro, misuse case, 10 nguyên tắc thiết kế, thẩm định bảo mật.</p>
 
   <h3 id="c6-1">1. Khái niệm cơ bản</h3>
-  <p>Security engineering: công cụ, kỹ thuật, phương pháp phát triển và bảo trì hệ thống <b>chống lại tấn công có chủ ý</b>; là nhánh con của computer security (S3).</p>
+  <p class="intro">Bảo mật là chống lại tấn công có chủ ý; khi bị tấn công, hệ thống có thể mất một trong ba thứ: bí mật, toàn vẹn, sẵn sàng (CIA).</p>
+  <p>Kỹ nghệ bảo mật gồm công cụ, kỹ thuật và phương pháp để làm ra và bảo trì hệ thống <b>chống được tấn công có chủ ý</b>; là một nhánh của bảo mật máy tính (computer security).<span class="s">S3</span></p>
+  <p>Khi bị tấn công, hệ thống có thể mất:</p>
   <div class="grid2">
-    <div class="mini"><b>Confidentiality</b>Thông tin bị lộ cho người/chương trình <b>không được phép</b>.</div>
-    <div class="mini"><b>Integrity</b>Thông tin bị <b>hư hỏng hoặc làm sai</b>, không còn tin cậy.</div>
-    <div class="mini"><b>Availability</b>Truy cập hệ thống hoặc dữ liệu bình thường <b>không thể thực hiện</b>.</div>
+    <div class="mini"><b>Confidentiality <span class="g">(tính bí mật)</span></b>Thông tin bị lộ cho người hoặc chương trình <b>không có quyền</b>.</div>
+    <div class="mini"><b>Integrity <span class="g">(tính toàn vẹn)</span></b>Thông tin bị <b>hỏng hoặc bị sửa sai</b>, không còn tin được.</div>
+    <div class="mini"><b>Availability <span class="g">(tính sẵn sàng)</span></b>Người dùng <b>không truy cập được</b> hệ thống hoặc dữ liệu như bình thường.</div>
   </div>
-  <table><tr><th style="width:26%">Mức security (S5, S7)</th><th>Ý chính</th></tr>
-  <tr><td><b>Infrastructure security</b></td><td>Bảo mật mạng, hệ thống dùng chung; là vấn đề <b>quản trị hệ thống</b> (cấu hình hạ tầng).</td></tr>
-  <tr><td><b>Application security</b></td><td>Bảo mật từng ứng dụng; là vấn đề <span class="key">kỹ nghệ phần mềm</span> (thiết kế để chống tấn công). Trọng tâm của chương.</td></tr>
-  <tr><td><b>Operational security</b></td><td>Vận hành và sử dụng an toàn; chủ yếu là vấn đề <b>con người và xã hội</b> (cho người khác mật khẩu, để máy đăng nhập). Có trade-off giữa security và hiệu quả công việc.</td></tr></table>
-  <p><b>System security management (S8):</b> quản lý user và quyền; triển khai và bảo trì phần mềm; giám sát, phát hiện tấn công và phục hồi.</p>
-  <p>Security là <span class="key">tiền đề thiết yếu</span> cho availability, reliability và safety (S11). Hệ thống mạng không an toàn thì mọi khẳng định về reliability, safety đều không đáng tin, vì xâm nhập có thể <b>làm thay đổi hệ thống đang chạy</b> so với hệ thống đã phát triển (S12).</p>
+  <table><tr><th style="width:28%">Mức bảo mật</th><th>Ý chính <span class="s">S5, S7</span></th></tr>
+  <tr><td><b>Infrastructure security</b> <span class="g">(bảo mật hạ tầng)</span></td><td>Bảo vệ mạng và các hệ thống dùng chung; là việc của <b>quản trị hệ thống</b> (cấu hình hạ tầng).</td></tr>
+  <tr><td><b>Application security</b> <span class="g">(bảo mật ứng dụng)</span></td><td>Bảo vệ từng ứng dụng; là việc của <span class="key">kỹ nghệ phần mềm</span> (thiết kế ứng dụng để chống tấn công). Đây là trọng tâm của chương.</td></tr>
+  <tr><td><b>Operational security</b> <span class="g">(bảo mật vận hành)</span></td><td>Vận hành và sử dụng hệ thống một cách an toàn; chủ yếu là vấn đề <b>con người và xã hội</b> (đưa mật khẩu cho người khác, bỏ máy đang đăng nhập). Luôn phải cân bằng giữa bảo mật và hiệu quả công việc.</td></tr></table>
+  <p><b>Quản lý bảo mật hệ thống:</b> quản lý người dùng và quyền truy cập; triển khai và bảo trì phần mềm; giám sát, phát hiện tấn công và phục hồi.<span class="s">S8</span></p>
+  <p>Security là <span class="key">điều kiện tiên quyết</span> cho availability, reliability và safety.<span class="s">S11</span> Hệ thống nối mạng mà không an toàn thì mọi khẳng định về reliability, safety đều không đáng tin, vì kẻ xâm nhập có thể <b>sửa đổi hệ thống đang chạy</b> khiến nó khác với hệ thống đã được phát triển và kiểm tra.<span class="s">S12</span></p>
 
-  <h3 id="c6-2">2. Thuật ngữ và loại threat</h3>
-  <table><tr><th style="width:18%">Thuật ngữ (S13)</th><th>Định nghĩa</th><th style="width:34%">Ví dụ Mentcare (S14)</th></tr>
-  <tr><td><b>Asset</b></td><td>Thứ có giá trị cần bảo vệ (phần mềm hoặc dữ liệu).</td><td>Hồ sơ bệnh nhân.</td></tr>
-  <tr><td><b>Attack</b></td><td>Việc <b>khai thác</b> lỗ hổng, thường từ bên ngoài, cố ý.</td><td>Giả mạo người dùng hợp lệ.</td></tr>
-  <tr><td><b>Control</b></td><td>Biện pháp bảo vệ <b>giảm vulnerability</b>. Mã hóa là ví dụ.</td><td>Trình kiểm tra cấm mật khẩu là tên riêng hoặc từ điển.</td></tr>
-  <tr><td><b>Exposure</b></td><td>Tổn thất hoặc tác hại <b>có thể xảy ra</b>.</td><td>Mất tiền do bệnh nhân mất niềm tin, bị kiện, mất uy tín.</td></tr>
-  <tr><td><b>Threat</b></td><td><b>Hoàn cảnh</b> có tiềm năng gây tổn thất; như một vulnerability chịu một attack.</td><td>Người không được phép đoán thông tin đăng nhập.</td></tr>
-  <tr><td><b>Vulnerability</b></td><td><b>Điểm yếu</b> có thể bị khai thác.</td><td>Hệ thống mật khẩu yếu; user id trùng tên.</td></tr></table>
-  <table><tr><th style="width:22%">Threat type (S15–16)</th><th>Ý nghĩa · ví dụ</th></tr>
-  <tr><td><b>Interception</b></td><td>Kẻ tấn công <b>truy cập</b> asset (xem hồ sơ bệnh nhân).</td></tr>
-  <tr><td><b>Interruption</b></td><td>Làm một phần hệ thống <b>không khả dụng</b> (DoS vào database server).</td></tr>
-  <tr><td><b>Modification</b></td><td><b>Sửa, phá</b> asset (sửa/xóa hồ sơ).</td></tr>
-  <tr><td><b>Fabrication</b></td><td><b>Chèn thông tin giả</b> (giao dịch giả trong ngân hàng).</td></tr></table>
-  <table><tr><th style="width:30%">Security assurance (S17)</th><th>Ví dụ</th></tr>
-  <tr><td><b>Vulnerability avoidance</b></td><td>Không có kết nối mạng ngoài thì không thể tấn công từ ngoài.</td></tr>
-  <tr><td><b>Attack detection and elimination</b></td><td>Trình diệt virus tìm và xóa virus trước khi nhiễm.</td></tr>
-  <tr><td><b>Exposure limitation and recovery</b></td><td>Chính sách backup để khôi phục thông tin bị hỏng.</td></tr></table>
-  <p><b>Security và dependability (S18–19):</b> tấn công làm hỏng dữ liệu → giảm reliability; <b>DoS</b> → giảm availability; code chạy khác mã nguồn đã phân tích → <b>safety case mất hiệu lực</b>; resilience chủ yếu nhắm vào răn đe, phát hiện, phục hồi sau tấn công mạng.</p>
+  <h3 id="c6-2">2. Thuật ngữ và các loại mối đe dọa (threat)</h3>
+  <p class="intro">Sáu thuật ngữ hay bị đánh tráo trong đề; nhớ kèm ví dụ Mentcare cho dễ phân biệt.</p>
+  <table><tr><th style="width:20%">Thuật ngữ</th><th>Định nghĩa <span class="s">S13</span></th><th style="width:32%">Ví dụ Mentcare <span class="s">S14</span></th></tr>
+  <tr><td><b>Asset</b> <span class="g">(tài sản)</span></td><td>Thứ có giá trị cần được bảo vệ (phần mềm hoặc dữ liệu).</td><td>Hồ sơ bệnh nhân.</td></tr>
+  <tr><td><b>Attack</b> <span class="g">(tấn công)</span></td><td>Hành động <b>khai thác</b> lỗ hổng, thường từ bên ngoài và có chủ ý.</td><td>Giả danh một người dùng hợp lệ.</td></tr>
+  <tr><td><b>Control</b> <span class="g">(biện pháp kiểm soát)</span></td><td>Biện pháp bảo vệ giúp <b>giảm lỗ hổng</b>. Mã hóa là một ví dụ.</td><td>Bộ kiểm tra cấm đặt mật khẩu là tên riêng hoặc từ trong từ điển.</td></tr>
+  <tr><td><b>Exposure</b> <span class="g">(tổn thất tiềm tàng)</span></td><td>Tổn thất hoặc tác hại <b>có thể xảy ra</b>.</td><td>Mất tiền vì bệnh nhân mất niềm tin, bị kiện, mất uy tín.</td></tr>
+  <tr><td><b>Threat</b> <span class="g">(mối đe dọa)</span></td><td><b>Hoàn cảnh</b> có khả năng gây tổn thất; có thể hiểu là một lỗ hổng đang chịu một cuộc tấn công.</td><td>Người không có quyền đoán ra thông tin đăng nhập.</td></tr>
+  <tr><td><b>Vulnerability</b> <span class="g">(lỗ hổng)</span></td><td><b>Điểm yếu</b> có thể bị khai thác.</td><td>Hệ thống mật khẩu yếu; tên đăng nhập trùng với tên người.</td></tr></table>
+  <table><tr><th style="width:24%">Loại mối đe dọa</th><th>Ý nghĩa · ví dụ <span class="s">S15–16</span></th></tr>
+  <tr><td><b>Interception</b> <span class="g">(chặn bắt)</span></td><td>Kẻ tấn công <b>truy cập được</b> tài sản (xem trộm hồ sơ bệnh nhân).</td></tr>
+  <tr><td><b>Interruption</b> <span class="g">(gián đoạn)</span></td><td>Làm một phần hệ thống <b>không dùng được</b> (tấn công DoS vào máy chủ cơ sở dữ liệu).</td></tr>
+  <tr><td><b>Modification</b> <span class="g">(sửa đổi)</span></td><td><b>Sửa hoặc phá</b> tài sản (sửa, xóa hồ sơ).</td></tr>
+  <tr><td><b>Fabrication</b> <span class="g">(làm giả)</span></td><td><b>Chèn thông tin giả</b> vào hệ thống (tạo giao dịch giả trong ngân hàng).</td></tr></table>
+  <table><tr><th style="width:34%">Cách đảm bảo bảo mật</th><th>Ví dụ <span class="s">S17</span></th></tr>
+  <tr><td><b>Vulnerability avoidance</b> <span class="g">(tránh lỗ hổng)</span></td><td>Không nối mạng ra ngoài thì không thể bị tấn công từ bên ngoài.</td></tr>
+  <tr><td><b>Attack detection and elimination</b> <span class="g">(phát hiện và loại bỏ tấn công)</span></td><td>Phần mềm diệt virus tìm và xóa virus trước khi nó lây nhiễm.</td></tr>
+  <tr><td><b>Exposure limitation and recovery</b> <span class="g">(hạn chế tổn thất và phục hồi)</span></td><td>Có chính sách sao lưu (backup) để khôi phục dữ liệu bị hỏng.</td></tr></table>
+  <p><b>Security ảnh hưởng tới các thuộc tính tin cậy khác:</b> tấn công làm hỏng dữ liệu → giảm reliability; tấn công <b>DoS</b> → giảm availability; code đang chạy khác với mã nguồn đã phân tích → <b>hồ sơ an toàn mất hiệu lực</b>; resilience chủ yếu hướng tới răn đe, phát hiện và phục hồi sau tấn công mạng.<span class="s">S18–19</span></p>
 
-  <h3 id="c6-3">3. Security và tổ chức</h3>
-  <p>Security là <b>vấn đề kinh doanh</b>: <span class="key">không chi nhiều hơn giá trị của asset</span> để bảo vệ nó; dùng cách tiếp cận dựa trên rủi ro; <b>security risk analysis là quy trình kinh doanh hơn là kỹ thuật</b> (S21).</p>
-  <p><b>Security policy (S22–24):</b> nên ngắn, không phải tài liệu kỹ thuật dài; định nghĩa mục tiêu security của tổ chức. Nội dung: asset cần bảo vệ; mức bảo vệ cho từng loại; trách nhiệm của user, quản lý, tổ chức; thủ tục và công nghệ hiện có cần duy trì.</p>
-  <table><tr><th style="width:28%">Risk assessment (S25–28)</th><th>Khi nào · nhằm gì</th></tr>
-  <tr><td><b>Preliminary</b></td><td>Đầu dự án; rủi ro chung, mức cao; quyết định có đạt security đủ với chi phí hợp lý; giúp xác định security requirements.</td></tr>
-  <tr><td><b>Life cycle / Design</b></td><td>Trong vòng đời phát triển, dựa vào quyết định thiết kế và cài đặt; có thể đổi hoặc thêm yêu cầu.</td></tr>
-  <tr><td><b>Operational</b></td><td>Khi sử dụng, rủi ro từ <b>hành vi con người</b>; tiếp tục sau khi cài đặt.</td></tr></table>
+  <h3 id="c6-3">3. Bảo mật trong tổ chức</h3>
+  <p class="intro">Bảo mật là bài toán kinh doanh: chi bao nhiêu để bảo vệ phải tương xứng với giá trị của thứ được bảo vệ.</p>
+  <p>Bảo mật là <b>vấn đề kinh doanh</b>: <span class="key">không chi nhiều hơn giá trị của tài sản</span> để bảo vệ nó; làm theo hướng dựa trên rủi ro; <b>phân tích rủi ro bảo mật là quy trình kinh doanh nhiều hơn là quy trình kỹ thuật</b>.<span class="s">S21</span></p>
+  <p><b>Chính sách bảo mật (security policy):</b> nên ngắn gọn, không phải tài liệu kỹ thuật dài; nêu mục tiêu bảo mật của tổ chức. Gồm: tài sản nào cần bảo vệ; mức bảo vệ cho từng loại tài sản; trách nhiệm của người dùng, cấp quản lý và tổ chức; các thủ tục và công nghệ hiện có cần duy trì.<span class="s">S22–24</span></p>
+  <table><tr><th style="width:30%">Đánh giá rủi ro (risk assessment)</th><th>Khi nào · nhằm mục đích gì <span class="s">S25–28</span></th></tr>
+  <tr><td><b>Preliminary</b> <span class="g">(sơ bộ)</span></td><td>Đầu dự án; xem rủi ro chung ở mức tổng quát; quyết định có đạt được mức bảo mật đủ với chi phí hợp lý không; giúp xác định yêu cầu bảo mật.</td></tr>
+  <tr><td><b>Life cycle / Design</b> <span class="g">(trong vòng đời, khi thiết kế)</span></td><td>Trong lúc phát triển, dựa trên các quyết định thiết kế và cài đặt; có thể làm đổi hoặc thêm yêu cầu.</td></tr>
+  <tr><td><b>Operational</b> <span class="g">(khi vận hành)</span></td><td>Khi hệ thống đã được dùng, xét rủi ro từ <b>hành vi con người</b>; tiếp tục sau khi đã cài đặt.</td></tr></table>
 
-  <h3 id="c6-4">4. Security requirements</h3>
-  <table><tr><th style="width:24%">Safety</th><th>Security (4 khác biệt, S30)</th></tr>
-  <tr><td>Lỗi vô tình, môi trường không thù địch.</td><td>Phải giả định kẻ tấn công <b>biết điểm yếu</b>.</td></tr>
-  <tr><td>Tìm được nguyên nhân gốc sau sự cố.</td><td>Kẻ tấn công có thể <b>che giấu nguyên nhân</b>.</td></tr>
-  <tr><td>Tắt hệ thống có thể tránh sự cố.</td><td><span class="key">Gây tắt hệ thống có thể chính là mục tiêu tấn công</span>.</td></tr>
-  <tr><td>Không có đối thủ thông minh.</td><td>Kẻ tấn công thăm dò lâu dài để tìm điểm yếu.</td></tr></table>
-  <p><b>10 loại yêu cầu (S31):</b> identification, authentication, authorisation, immunity, integrity, intrusion detection, <b>non-repudiation</b>, privacy, security auditing, system maintenance security.</p>
+  <h3 id="c6-4">4. Yêu cầu bảo mật</h3>
+  <p class="intro">Yêu cầu bảo mật khó hơn yêu cầu an toàn vì phải tính đến một đối thủ thông minh, cố tình tấn công.</p>
+  <table><tr><th style="width:44%">Safety (an toàn)</th><th>Security (bảo mật) <span class="s">S30</span></th></tr>
+  <tr><td>Lỗi xảy ra vô tình, môi trường không có ai chống phá.</td><td>Phải giả định kẻ tấn công <b>biết rõ điểm yếu</b> của hệ thống.</td></tr>
+  <tr><td>Sau sự cố, tìm được nguyên nhân gốc.</td><td>Kẻ tấn công có thể <b>che giấu nguyên nhân</b>.</td></tr>
+  <tr><td>Tắt hệ thống có thể giúp tránh sự cố.</td><td><span class="key">Làm hệ thống phải tắt có thể chính là mục tiêu của cuộc tấn công</span>.</td></tr>
+  <tr><td>Không có đối thủ thông minh.</td><td>Kẻ tấn công kiên trì thăm dò lâu dài để tìm điểm yếu.</td></tr></table>
+  <p><b>10 loại yêu cầu bảo mật:</b> nhận dạng (identification), xác thực (authentication), phân quyền (authorisation), miễn nhiễm (immunity), toàn vẹn (integrity), phát hiện xâm nhập (intrusion detection), <b>chống chối bỏ (non-repudiation)</b>, quyền riêng tư (privacy), kiểm toán bảo mật (security auditing), bảo mật khi bảo trì hệ thống.<span class="s">S31</span></p>
+  <p>Phân loại theo cách xử lý rủi ro:</p>
   <div class="grid2">
-    <div class="mini"><b>Risk avoidance</b>Thiết kế để rủi ro <b>không thể xảy ra</b>.</div>
-    <div class="mini"><b>Risk detection</b>Phát hiện và vô hiệu hóa rủi ro <b>trước khi</b> mất mát.</div>
-    <div class="mini"><b>Risk mitigation</b>Phục hồi, khôi phục asset <b>sau khi</b> mất mát.</div>
+    <div class="mini"><b>Risk avoidance <span class="g">(tránh rủi ro)</span></b>Thiết kế sao cho rủi ro <b>không thể xảy ra</b>.</div>
+    <div class="mini"><b>Risk detection <span class="g">(phát hiện rủi ro)</span></b>Phát hiện và vô hiệu hóa rủi ro <b>trước khi</b> gây mất mát.</div>
+    <div class="mini"><b>Risk mitigation <span class="g">(giảm nhẹ rủi ro)</span></b>Phục hồi, khôi phục tài sản <b>sau khi</b> đã mất mát.</div>
   </div>
-  <div class="flow"><b>Preliminary risk assessment (S34–35):</b><span>Asset identification</span><i>→</i><span>Asset value assessment</span><i>→</i><span>Exposure assessment</span><i>→</i><span>Threat identification</span><i>→</i><span>Attack assessment</span><i>→</i><span>Control identification</span><i>→</i><span>Feasibility assessment</span><i>→</i><span>Security requirements definition</span></div>
-  <p><b>Mentcare (S36–38):</b> hệ thống thông tin và CSDL bệnh nhân giá trị cao; một hồ sơ riêng lẻ thường thấp (trừ người nổi tiếng). Yêu cầu: tải dữ liệu đầu phiên khám vào vùng an toàn trên client, mã hóa, tải lên và xóa khi kết thúc; log thay đổi trên <b>máy tách khỏi database server</b>.</p>
-  <p><b>Misuse cases (S39–43):</b> là <span class="key">các trường hợp của threat</span> (interception, interruption, modification, fabrication). Ví dụ “Intercept transfer”: kẻ tấn công gắn network monitor hoặc dựng <b>spoof server</b>; giảm thiểu bằng khóa phòng thiết bị mạng, mã hóa, chứng chỉ; yêu cầu dùng <b>SSL/https</b>.</p>
+  <div class="flow"><b>Đánh giá rủi ro sơ bộ:</b><span>Asset identification</span><i>→</i><span>Asset value assessment</span><i>→</i><span>Exposure assessment</span><i>→</i><span>Threat identification</span><i>→</i><span>Attack assessment</span><i>→</i><span>Control identification</span><i>→</i><span>Feasibility assessment</span><i>→</i><span>Security requirements definition</span></div>
+  <p class="muted">Nghĩa lần lượt: xác định tài sản → định giá tài sản → đánh giá tổn thất → xác định mối đe dọa → đánh giá tấn công → xác định biện pháp kiểm soát → đánh giá tính khả thi → định nghĩa yêu cầu bảo mật.<span class="s">S34–35</span></p>
+  <p><b>Ví dụ Mentcare:</b> hệ thống thông tin và cơ sở dữ liệu bệnh nhân có giá trị cao; một hồ sơ riêng lẻ thường giá trị thấp (trừ hồ sơ người nổi tiếng). Yêu cầu đề ra: đầu buổi khám tải dữ liệu về vùng an toàn trên máy trạm, mã hóa, cuối buổi tải lên lại và xóa đi; ghi nhật ký thay đổi trên <b>một máy tách riêng khỏi máy chủ cơ sở dữ liệu</b>.<span class="s">S36–38</span></p>
+  <p><b>Misuse cases</b> <span class="g">(tình huống lạm dụng)</span>: là <span class="key">các trường hợp cụ thể của mối đe dọa</span> (chặn bắt, gián đoạn, sửa đổi, làm giả). Ví dụ “chặn bắt dữ liệu truyền”: kẻ tấn công gắn thiết bị nghe lén mạng hoặc dựng <b>máy chủ giả mạo (spoof server)</b>; giảm thiểu bằng khóa phòng đặt thiết bị mạng, mã hóa, chứng chỉ số; yêu cầu dùng <b>SSL/https</b>.<span class="s">S39–43</span></p>
 
-  <h3 id="c6-5">5. Secure systems design</h3>
-  <p>Security phải được <b>thiết kế từ đầu</b>; rất khó biến hệ thống không an toàn thành an toàn sau khi đã thiết kế (S45). Thêm security ảnh hưởng <b>performance</b> (kiểm tra làm chậm) và <b>usability</b> (phải nhớ, thêm thao tác) (S46).</p>
+  <h3 id="c6-5">5. Thiết kế hệ thống an toàn bảo mật</h3>
+  <p class="intro">Bảo mật phải được tính từ lúc thiết kế; kiến trúc phải cân giữa bảo vệ tập trung và phân tán, cùng 10 nguyên tắc thiết kế.</p>
+  <p>Bảo mật phải được <b>thiết kế ngay từ đầu</b>; rất khó biến một hệ thống không an toàn thành an toàn sau khi đã thiết kế xong.<span class="s">S45</span> Thêm bảo mật sẽ ảnh hưởng <b>hiệu năng</b> (các bước kiểm tra làm chậm hệ thống) và <b>tính dễ dùng</b> (phải nhớ nhiều thứ, thêm thao tác).<span class="s">S46</span></p>
   <div class="grid2">
-    <div class="mini"><b>Protection</b>Tổ chức hệ thống để bảo vệ asset quan trọng. Phân lớp: <b>platform-level, application-level, record-level</b> → layered protection architecture (S55).</div>
-    <div class="mini"><b>Distribution</b>Phân tán asset để tấn công một nơi không làm mất toàn bộ dịch vụ; đặc biệt quan trọng khi rủi ro <b>DoS</b> cao (S57).</div>
+    <div class="mini"><b>Protection <span class="g">(bảo vệ)</span></b>Tổ chức hệ thống để bảo vệ các tài sản quan trọng. Chia lớp: <b>mức nền tảng (platform), mức ứng dụng (application), mức bản ghi (record)</b> → kiến trúc bảo vệ nhiều lớp.<span class="s">S55</span></div>
+    <div class="mini"><b>Distribution <span class="g">(phân tán)</span></b>Phân tán tài sản ra nhiều nơi để tấn công một chỗ không làm mất toàn bộ dịch vụ; đặc biệt quan trọng khi nguy cơ bị <b>DoS</b> cao.<span class="s">S57</span></div>
   </div>
-  <div class="trap">Protection và distribution <b>có thể xung đột</b>: phân tán thì bảo vệ tốn kém hơn; bảo vệ chặt thì có thể hy sinh usability và performance (S54).</div>
-  <table><tr><th style="width:36%">10 design guidelines (S60–63)</th><th>Ý chính</th></tr>
-  <tr><td><b>Base decisions on an explicit security policy</b></td><td>Chính sách đặt yêu cầu nền cho mọi hệ thống.</td></tr>
-  <tr><td><b>Avoid a single point of failure</b></td><td>Chỉ thất bại khi <b>hơn một</b> thủ tục bảo mật thất bại (mật khẩu + câu hỏi).</td></tr>
-  <tr><td><b>Fail securely</b></td><td>Khi hỏng, thông tin nhạy cảm vẫn không bị truy cập trái phép.</td></tr>
-  <tr><td><b>Balance security and usability</b></td><td>Đôi khi chấp nhận bảo mật yếu hơn để dễ dùng.</td></tr>
-  <tr><td><b>Log user actions</b></td><td>Biết ai làm gì; người dùng biết có log thì ít làm bậy.</td></tr>
-  <tr><td><b>Use redundancy and diversity</b></td><td>Nhiều bản sao dữ liệu, hạ tầng đa dạng.</td></tr>
-  <tr><td><b>Specify the format of all system inputs</b></td><td>Kiểm tra input trong phạm vi.</td></tr>
-  <tr><td><b>Compartmentalize your assets</b></td><td>Người dùng chỉ truy cập thông tin cần.</td></tr>
-  <tr><td><b>Design for deployment</b></td><td>Tránh vấn đề triển khai.</td></tr>
-  <tr><td><b>Design for recoverability</b></td><td>Dễ phục hồi sau tấn công thành công.</td></tr></table>
-  <p>Guideline có 2 mục đích: <b>nâng nhận thức</b> về security trong đội và làm <b>checklist review</b> khi validation (S59). Lỗ hổng thường <b>phụ thuộc ngôn ngữ</b> (Java tự kiểm biên mảng, C/C++ thì không); cải thiện reliability cũng cải thiện security (S65).</p>
+  <div class="trap">Protection và distribution <b>có thể mâu thuẫn nhau</b>: phân tán thì việc bảo vệ tốn kém hơn; bảo vệ chặt thì có thể phải hy sinh tính dễ dùng và hiệu năng.<span class="s">S54</span></div>
+  <table><tr><th style="width:40%">10 nguyên tắc thiết kế <span class="s">S60–63</span></th><th>Ý chính</th></tr>
+  <tr><td><b>Base decisions on an explicit security policy</b> <span class="g">(quyết định dựa trên chính sách bảo mật rõ ràng)</span></td><td>Chính sách đặt ra yêu cầu nền cho mọi hệ thống.</td></tr>
+  <tr><td><b>Avoid a single point of failure</b> <span class="g">(tránh điểm hỏng duy nhất)</span></td><td>Hệ thống chỉ bị phá khi <b>nhiều hơn một</b> lớp bảo mật cùng thất bại (ví dụ mật khẩu + câu hỏi bí mật).</td></tr>
+  <tr><td><b>Fail securely</b> <span class="g">(hỏng một cách an toàn)</span></td><td>Khi hệ thống hỏng, thông tin nhạy cảm vẫn không bị truy cập trái phép.</td></tr>
+  <tr><td><b>Balance security and usability</b> <span class="g">(cân bằng bảo mật và tính dễ dùng)</span></td><td>Đôi khi chấp nhận bảo mật yếu hơn để hệ thống dễ dùng.</td></tr>
+  <tr><td><b>Log user actions</b> <span class="g">(ghi nhật ký hành động người dùng)</span></td><td>Biết được ai đã làm gì; người dùng biết mình bị ghi lại thì ít làm bậy.</td></tr>
+  <tr><td><b>Use redundancy and diversity</b> <span class="g">(dùng dư thừa và đa dạng)</span></td><td>Giữ nhiều bản sao dữ liệu, dùng hạ tầng đa dạng.</td></tr>
+  <tr><td><b>Specify the format of all system inputs</b> <span class="g">(quy định định dạng mọi dữ liệu vào)</span></td><td>Kiểm tra dữ liệu vào có nằm trong phạm vi cho phép.</td></tr>
+  <tr><td><b>Compartmentalize your assets</b> <span class="g">(chia ngăn tài sản)</span></td><td>Mỗi người dùng chỉ truy cập được thông tin họ cần.</td></tr>
+  <tr><td><b>Design for deployment</b> <span class="g">(thiết kế cho việc triển khai)</span></td><td>Tránh các lỗ hổng phát sinh khi triển khai.</td></tr>
+  <tr><td><b>Design for recoverability</b> <span class="g">(thiết kế để phục hồi được)</span></td><td>Dễ phục hồi sau một cuộc tấn công thành công.</td></tr></table>
+  <p>Các nguyên tắc này có 2 mục đích: <b>nâng ý thức</b> bảo mật trong đội và làm <b>danh sách kiểm tra khi rà soát</b> lúc thẩm định.<span class="s">S59</span> Lỗ hổng thường <b>phụ thuộc vào ngôn ngữ lập trình</b> (Java tự kiểm tra biên mảng, C/C++ thì không); cải thiện reliability cũng là cải thiện security.<span class="s">S65</span></p>
 
-  <h3 id="c6-6">6. Security testing và validation</h3>
-  <p>Khó vì yêu cầu security là <span class="key">“shall not”</span> (nói điều không được xảy ra), và kẻ tấn công thông minh, có nhiều thời gian thăm dò (S68).</p>
-  <table><tr><th style="width:28%">Security validation (S69)</th><th>Ý chính</th></tr>
-  <tr><td><b>Experience-based testing</b></td><td>Phân tích hệ thống theo các loại tấn công <b>đội validation đã biết</b>.</td></tr>
-  <tr><td><b>Penetration testing</b></td><td>Một đội được lập với mục tiêu <b>phá vỡ bảo mật</b> bằng cách mô phỏng tấn công.</td></tr>
-  <tr><td><b>Tool-based analysis</b></td><td>Dùng công cụ như password checker.</td></tr>
-  <tr><td><b>Formal verification</b></td><td>Kiểm chứng theo đặc tả security hình thức.</td></tr></table>
-  <p><b>Security checklist (S70):</b> quyền truy cập file; tự động kết thúc phiên khi không hoạt động; buffer overflow; mật khẩu mạnh; kiểm tra input theo đặc tả.</p>
+  <h3 id="c6-6">6. Kiểm thử và thẩm định bảo mật</h3>
+  <p class="intro">Kiểm thử bảo mật khó vì phải chứng minh điều xấu “không xảy ra”, trong khi kẻ tấn công có nhiều thời gian dò tìm.</p>
+  <p>Khó vì yêu cầu bảo mật là dạng <span class="key">“không được” (shall not)</span>, tức nói về điều không được xảy ra; và kẻ tấn công thông minh, có nhiều thời gian thăm dò.<span class="s">S68</span></p>
+  <table><tr><th style="width:30%">Cách thẩm định</th><th>Ý chính <span class="s">S69</span></th></tr>
+  <tr><td><b>Experience-based testing</b> <span class="g">(kiểm thử dựa trên kinh nghiệm)</span></td><td>Phân tích hệ thống theo những kiểu tấn công mà <b>đội thẩm định đã biết</b>.</td></tr>
+  <tr><td><b>Penetration testing</b> <span class="g">(kiểm thử xâm nhập)</span></td><td>Lập một đội có nhiệm vụ <b>phá vỡ hàng rào bảo mật</b> bằng cách mô phỏng tấn công.</td></tr>
+  <tr><td><b>Tool-based analysis</b> <span class="g">(phân tích bằng công cụ)</span></td><td>Dùng công cụ, ví dụ trình kiểm tra độ mạnh mật khẩu.</td></tr>
+  <tr><td><b>Formal verification</b> <span class="g">(kiểm chứng hình thức)</span></td><td>Kiểm chứng hệ thống theo đặc tả bảo mật viết bằng toán học.</td></tr></table>
+  <p><b>Danh sách kiểm tra bảo mật:</b> quyền truy cập tệp; tự động đăng xuất khi không hoạt động; tràn bộ đệm; mật khẩu đủ mạnh; kiểm tra dữ liệu vào theo đặc tả.<span class="s">S70</span></p>
 </section>
 
 <!-- ================= PHẦN 7 · CH14 RESILIENCE ================= -->
 <section class="chap" id="c7" data-chap="7">
-  <div class="chap-head"><span class="chap-num">Phần 7</span><h2>Resilience engineering (Ch14)</h2><label class="chap-done"><input type="checkbox"> Đã ôn</label></div>
-  <p class="chap-sum">Hay hỏi: 4R, giả định của resilience engineering, cybersecurity, cyber resilience planning, Swiss cheese model, survivable systems analysis, ví dụ Mentcare.</p>
+  <div class="chap-head"><span class="chap-num">Phần 7</span><h2>Kỹ nghệ khả năng chống chịu (Resilience engineering, Ch14)</h2><label class="chap-done"><input type="checkbox"> Đã ôn</label></div>
+  <p class="chap-sum">Hay hỏi: 4R, các giả định của resilience engineering, an ninh mạng (cybersecurity), lập kế hoạch chống chịu tấn công mạng, mô hình phô mai Thụy Sĩ, phân tích khả năng sống sót, ví dụ Mentcare.</p>
 
-  <h3 id="c7-1">1. Resilience là gì</h3>
-  <div class="quote"><b>Resilience</b> của hệ thống là một <b>judgment</b> (đánh giá) về mức độ hệ thống duy trì được sự liên tục của các <b>critical services</b> khi có các <b>disruptive events</b> như hỏng thiết bị hay cyberattack.<cite>Ch14 S3</cite></div>
-  <p><b>Ý tưởng cốt lõi (S4):</b> có <b>critical services</b>; có <b>disruptive events</b>; resilience là <span class="key">judgment: không có metric, không đo được</span>, chỉ chuyên gia đánh giá.</p>
-  <p><b>Giả định (S5):</b> <span class="key">không thể tránh hoàn toàn system failures</span> nên tập trung giới hạn chi phí và phục hồi; giả định đã dùng reliability engineering tốt nên nhấn mạnh lỗi từ <b>sự kiện bên ngoài</b> (lỗi người vận hành, tấn công mạng).</p>
-  <div class="flow"><b>4R (S6):</b><span>Recognition</span><i>→</i><span>Resistance</span><i>→</i><span>Recovery</span><i>→</i><span>Reinstatement</span></div>
-  <table><tr><th style="width:22%">Hoạt động</th><th>Ý nghĩa</th></tr>
-  <tr><td><b>Recognition</b></td><td>Nhận ra <b>dấu hiệu sớm</b> của sự cố.</td></tr>
-  <tr><td><b>Resistance</b></td><td>Phát hiện sớm thì dùng chiến lược chống để <b>giảm xác suất hỏng</b>.</td></tr>
-  <tr><td><b>Recovery</b></td><td>Khi đã hỏng, khôi phục nhanh <span class="key">các dịch vụ quan trọng</span>.</td></tr>
-  <tr><td><b>Reinstatement</b></td><td>Khôi phục <span class="key">toàn bộ dịch vụ</span>, trở lại vận hành bình thường.</td></tr></table>
-  <div class="trap">Recovery = <b>critical services</b>; Reinstatement = <b>all services</b>. “Redundancy” hay “Reliability” <b>không</b> nằm trong 4R.</div>
+  <h3 id="c7-1">1. Resilience <span class="g">(khả năng chống chịu)</span> là gì</h3>
+  <p class="intro">Resilience là khả năng giữ cho các dịch vụ quan trọng tiếp tục chạy khi có sự cố; nó không đo được bằng con số mà do chuyên gia đánh giá.</p>
+  <div class="quote"><b>Resilience</b> của hệ thống là một <b>sự đánh giá (judgment)</b> về mức độ hệ thống duy trì được sự liên tục của các <b>dịch vụ quan trọng (critical services)</b> khi có các <b>sự cố gây gián đoạn (disruptive events)</b> như hỏng thiết bị hay tấn công mạng.<cite>Ch14 S3</cite></div>
+  <p><b>Ý tưởng cốt lõi:</b> có những dịch vụ quan trọng; có những sự cố gây gián đoạn; và resilience là <span class="key">sự đánh giá: không có thước đo (metric), không đo được</span>, chỉ chuyên gia đánh giá.<span class="s">S4</span></p>
+  <p><b>Giả định:</b> <span class="key">không thể tránh hoàn toàn mọi sự cố hệ thống</span>, nên tập trung vào hạn chế thiệt hại và phục hồi. Giả định rằng đội đã làm tốt reliability engineering, nên resilience nhấn mạnh vào lỗi do <b>tác nhân bên ngoài</b> (người vận hành thao tác sai, tấn công mạng).<span class="s">S5</span></p>
+  <div class="flow"><b>4R:</b><span>Recognition</span><i>→</i><span>Resistance</span><i>→</i><span>Recovery</span><i>→</i><span>Reinstatement</span></div>
+  <table><tr><th style="width:28%">Hoạt động</th><th>Ý nghĩa <span class="s">S6</span></th></tr>
+  <tr><td><b>Recognition</b> <span class="g">(nhận biết)</span></td><td>Nhận ra <b>dấu hiệu sớm</b> của sự cố.</td></tr>
+  <tr><td><b>Resistance</b> <span class="g">(chống đỡ)</span></td><td>Nếu phát hiện sớm thì dùng biện pháp chống đỡ để <b>giảm khả năng bị hỏng</b>.</td></tr>
+  <tr><td><b>Recovery</b> <span class="g">(phục hồi)</span></td><td>Khi đã hỏng, nhanh chóng khôi phục <span class="key">các dịch vụ quan trọng</span>.</td></tr>
+  <tr><td><b>Reinstatement</b> <span class="g">(khôi phục hoàn toàn)</span></td><td>Khôi phục <span class="key">toàn bộ dịch vụ</span>, trở lại vận hành bình thường.</td></tr></table>
+  <div class="trap">Recovery = khôi phục <b>dịch vụ quan trọng</b>; Reinstatement = khôi phục <b>tất cả dịch vụ</b>. “Redundancy” hay “Reliability” <b>không</b> nằm trong 4R.</div>
 
-  <h3 id="c7-2">2. Cybersecurity</h3>
-  <p>Cybercrime là sử dụng trái phép hệ thống mạng. Cybersecurity <b>rộng hơn</b> system security engineering: là vấn đề <b>sociotechnical</b>, bảo vệ công dân, doanh nghiệp, hạ tầng quan trọng; bao trùm mọi tài sản CNTT từ mạng đến ứng dụng (S9).</p>
-  <p><b>Yếu tố gây thất bại (S10):</b> tổ chức không biết mức nghiêm trọng; thiết kế kém, áp dụng lỏng lẻo; con người bất cẩn; trade-off sai giữa usability và security.</p>
-  <p><b>Threats:</b> confidentiality (dữ liệu không hỏng nhưng bị lộ), integrity (bị hỏng), availability (từ chối người dùng hợp lệ) (S11). <b>Controls:</b> authentication, encryption, firewalls (S12).</p>
-  <p><b>Redundancy &amp; diversity (S13):</b> bản sao dữ liệu và phần mềm trên máy riêng → hỗ trợ <b>recovery và reinstatement</b>; xác thực nhiều bước đa dạng → biện pháp <b>resistance</b>; server <span class="key">over-provisioned</span> (mạnh hơn mức cần) để chịu tấn công mà không suy giảm nặng.</p>
-  <div class="flow"><b>Cyber resilience planning (S15–16):</b><span>Asset classification</span><i>→</i><span>Threat identification</span><i>→</i><span>Threat recognition</span><i>→</i><span>Threat resistance</span><i>→</i><span>Asset recovery</span><i>→</i><span>Asset reinstatement</span></div>
+  <h3 id="c7-2">2. An ninh mạng (Cybersecurity)</h3>
+  <p class="intro">An ninh mạng rộng hơn bảo mật một hệ thống: nó bảo vệ cả công dân, doanh nghiệp và hạ tầng quốc gia trước tội phạm mạng.</p>
+  <p>Tội phạm mạng (cybercrime) là việc sử dụng trái phép các hệ thống nối mạng. An ninh mạng <b>rộng hơn</b> kỹ nghệ bảo mật hệ thống: đây là vấn đề <b>kỹ thuật–xã hội</b>, bảo vệ công dân, doanh nghiệp và hạ tầng quan trọng; bao trùm mọi tài sản CNTT, từ mạng đến ứng dụng.<span class="s">S9</span></p>
+  <p><b>Nguyên nhân thất bại:</b> tổ chức không nhận ra vấn đề nghiêm trọng thế nào; thiết kế kém và áp dụng lỏng lẻo; con người bất cẩn; cân bằng sai giữa tính dễ dùng và bảo mật.<span class="s">S10</span></p>
+  <p><b>Các mối đe dọa:</b> với tính bí mật (dữ liệu không hỏng nhưng bị lộ), với tính toàn vẹn (dữ liệu bị hỏng), với tính sẵn sàng (người dùng hợp lệ bị từ chối truy cập).<span class="s">S11</span> <b>Biện pháp kiểm soát:</b> xác thực (authentication), mã hóa (encryption), tường lửa (firewalls).<span class="s">S12</span></p>
+  <p><b>Dư thừa và đa dạng trong an ninh mạng:</b> sao chép dữ liệu và phần mềm sang máy riêng → giúp <b>recovery và reinstatement</b>; xác thực nhiều bước bằng nhiều cách khác nhau → biện pháp <b>resistance</b>; máy chủ <span class="key">dư công suất (over-provisioned)</span>, tức mạnh hơn mức cần, để chịu được tấn công mà không bị chậm nghiêm trọng.<span class="s">S13</span></p>
+  <div class="flow"><b>Lập kế hoạch chống chịu tấn công mạng:</b><span>Asset classification</span><i>→</i><span>Threat identification</span><i>→</i><span>Threat recognition</span><i>→</i><span>Threat resistance</span><i>→</i><span>Asset recovery</span><i>→</i><span>Asset reinstatement</span></div>
+  <p class="muted">Nghĩa lần lượt: phân loại tài sản → xác định mối đe dọa → nhận biết mối đe dọa → chống đỡ mối đe dọa → phục hồi tài sản → khôi phục hoàn toàn tài sản.<span class="s">S15–16</span></p>
 
-  <h3 id="c7-3">3. Sociotechnical resilience và Swiss cheese</h3>
-  <p>Kỹ sư hệ thống nên <b>giả định lỗi con người sẽ xảy ra</b> và thiết kế các rào chắn (S17). Dùng redundancy và diversity để tạo <span class="key">defensive layers</span>, mỗi lớp một cách khác nhau (S19).</p>
-  <p><b>Reason’s Swiss Cheese Model (S20–21):</b> các lớp phòng thủ như lát phô mai có lỗ (vulnerability); lỗ là <b>động</b> (vị trí, kích thước thay đổi theo điều kiện vận hành); sự cố xảy ra khi <span class="key">các lỗ thẳng hàng</span> và mọi lớp đều thất bại.</p>
-  <p><b>Tăng resilience (S22):</b> giảm xác suất sự kiện bên ngoài; <b>tăng số lớp phòng thủ</b>; dùng <b>các loại rào chắn đa dạng</b> (lỗ ở chỗ khác nhau); <b>giảm latent conditions</b> (số và kích thước lỗ).</p>
+  <h3 id="c7-3">3. Chống chịu ở mức kỹ thuật–xã hội và mô hình phô mai Thụy Sĩ</h3>
+  <p class="intro">Con người chắc chắn sẽ mắc lỗi, nên cần nhiều lớp phòng thủ khác nhau để lỗi không lọt qua hết.</p>
+  <p>Kỹ sư hệ thống nên <b>giả định con người chắc chắn sẽ mắc lỗi</b> và thiết kế các hàng rào ngăn chặn.<span class="s">S17</span> Dùng dư thừa và đa dạng để tạo ra <span class="key">nhiều lớp phòng thủ (defensive layers)</span>, mỗi lớp hoạt động theo một cách khác nhau.<span class="s">S19</span></p>
+  <p><b>Mô hình phô mai Thụy Sĩ của Reason (Swiss Cheese Model):</b> các lớp phòng thủ giống những lát phô mai có lỗ (lỗ = điểm yếu). Các lỗ <b>luôn thay đổi</b> vị trí và kích thước theo điều kiện vận hành. Sự cố chỉ xảy ra khi <span class="key">các lỗ thẳng hàng nhau</span>, tức mọi lớp phòng thủ cùng thất bại.<span class="s">S20–21</span></p>
+  <p><b>Cách tăng khả năng chống chịu:</b> giảm khả năng xảy ra sự kiện bên ngoài; <b>thêm lớp phòng thủ</b>; dùng <b>nhiều loại hàng rào khác nhau</b> (để lỗ nằm ở những chỗ khác nhau); <b>giảm các điều kiện tiềm ẩn (latent conditions)</b>, tức giảm số lượng và kích thước các lỗ.<span class="s">S22</span></p>
 
-  <h3 id="c7-4">4. Resilient systems design</h3>
-  <p>Hai việc chính (S24): xác định <b>critical services và assets</b> (ví dụ điều phối xe cứu thương: nhận cuộc gọi, điều xe); thiết kế thành phần hỗ trợ recognition, resistance, recovery, reinstatement (ví dụ <b>watchdog timer</b> phát hiện hệ thống không phản hồi).</p>
-  <div class="flow"><b>Survivable systems analysis (S25–26):</b><span>System understanding</span><i>→</i><span>Critical service identification</span><i>→</i><span>Attack simulation</span><i>→</i><span>Survivability analysis</span></div>
-  <p>Survivability analysis: tìm thành phần <b>vừa thiết yếu vừa có thể bị xâm phạm</b>, đề ra chiến lược dựa trên resistance, recognition, recovery.</p>
-  <p><b>Các luồng công việc (S29):</b> xác định business resilience requirements; lập kế hoạch reinstatement; xác định failures và tấn công; lập kế hoạch recovery nhanh; <b>kiểm thử mọi khía cạnh</b> của kế hoạch.</p>
-  <p><b>Key points (S41–42):</b> lập kế hoạch giả định tấn công từ <b>insiders và outsiders</b> và <b>một số sẽ thành công</b>; quy trình nên <b>linh hoạt</b>: tự động hóa quy trình có thể làm con người khó xử lý sự cố; <span class="key">business resilience requirements là điểm khởi đầu</span>.</p>
+  <h3 id="c7-4">4. Thiết kế hệ thống có khả năng chống chịu</h3>
+  <p class="intro">Thiết kế bắt đầu từ việc xác định dịch vụ quan trọng, rồi xây các thành phần hỗ trợ đủ 4R.</p>
+  <p>Hai việc chính: xác định <b>dịch vụ và tài sản quan trọng</b> (ví dụ với hệ điều phối xe cứu thương: nhận cuộc gọi và điều xe); thiết kế các thành phần hỗ trợ nhận biết, chống đỡ, phục hồi, khôi phục hoàn toàn (ví dụ <b>bộ đếm giờ giám sát (watchdog timer)</b> phát hiện hệ thống không còn phản hồi).<span class="s">S24</span></p>
+  <div class="flow"><b>Phân tích khả năng sống sót (survivable systems analysis):</b><span>System understanding</span><i>→</i><span>Critical service identification</span><i>→</i><span>Attack simulation</span><i>→</i><span>Survivability analysis</span></div>
+  <p class="muted">Nghĩa lần lượt: hiểu hệ thống → xác định dịch vụ quan trọng → mô phỏng tấn công → phân tích khả năng sống sót.<span class="s">S25–26</span></p>
+  <p>Bước phân tích khả năng sống sót: tìm các thành phần <b>vừa thiết yếu vừa có thể bị xâm phạm</b>, rồi đề ra chiến lược dựa trên chống đỡ, nhận biết và phục hồi.</p>
+  <p><b>Các luồng công việc:</b> xác định yêu cầu chống chịu của doanh nghiệp; lập kế hoạch khôi phục hoàn toàn; xác định các kiểu hỏng và tấn công; lập kế hoạch phục hồi nhanh; <b>kiểm thử mọi khía cạnh</b> của kế hoạch.<span class="s">S29</span></p>
+  <p><b>Ý chính cần nhớ:</b> lập kế hoạch với giả định sẽ có tấn công từ <b>cả người trong lẫn người ngoài</b>, và <b>một số cuộc tấn công sẽ thành công</b>; quy trình nên <b>linh hoạt</b>, vì tự động hóa quy trình quá mức có thể khiến con người khó xử lý sự cố; <span class="key">yêu cầu chống chịu của doanh nghiệp là điểm khởi đầu</span>.<span class="s">S41–42</span></p>
 
   <h3 id="c7-5">5. Ví dụ Mentcare</h3>
-  <p><b>Dịch vụ quan trọng (S32):</b> dịch vụ thông tin chẩn đoán/điều trị hiện tại; dịch vụ <b>cảnh báo</b> bệnh nhân nguy hiểm.</p>
-  <p><b>Adverse events (S34):</b> database server không khả dụng (lỗi hệ thống, mạng, DoS); CSDL hoặc luật “bệnh nhân nguy hiểm” bị hỏng; malware ở client; truy cập trái phép.</p>
-  <table><tr><th style="width:22%">Sự kiện</th><th>Recognition</th><th>Resistance (S35)</th></tr>
-  <tr><td><b>Server unavailable</b></td><td>Watchdog timer ở client; tin nhắn từ quản trị.</td><td>Bản sao cục bộ; tìm peer-to-peer giữa các client; điện thoại cho nhân viên; backup server.</td></tr>
-  <tr><td><b>Database corruption</b></td><td><b>Record-level cryptographic checksums</b>; tự kiểm tra toàn vẹn; báo cáo thông tin sai.</td><td><b>Replayable transaction log</b>; bản sao cục bộ để khôi phục.</td></tr>
-  <tr><td><b>Malware</b></td><td>Người dùng báo hành vi lạ; quét malware khi khởi động.</td><td>Workshop nhận thức; tắt cổng USB; cài đặt client tự động; phần mềm bảo mật.</td></tr>
-  <tr><td><b>Unauthorized access</b></td><td>Tin nhắn cảnh báo; phân tích log bất thường.</td><td>Xác thực nhiều mức; tắt USB; log truy cập và phân tích thời gian thực.</td></tr></table>
-  <p><b>Kiến trúc resilience (S37–39):</b> hồ sơ tóm tắt trên client (trao đổi trực tiếp hoặc qua mạng ad hoc điện thoại); backup server chụp snapshot và có thể làm server chính; phần mềm kiểm tra toàn vẹn chạy nền và tự phục hồi từ backup + transaction log. Tải dữ liệu <b>đầu phiên khám</b> chỉ cho bệnh nhân hẹn hôm đó.</p>
-  <p><b>Giảm rủi ro confidentiality (S40):</b> chỉ tải hồ sơ tóm tắt của bệnh nhân có hẹn; <b>mã hóa ổ đĩa</b> client; <b>xóa an toàn</b> cuối phiên; mã hóa mọi giao dịch mạng.</p>
+  <p class="intro">Áp dụng 4R cho hệ thống quản lý bệnh nhân Mentcare: xác định dịch vụ quan trọng, các sự cố có thể gặp và cách nhận biết, chống đỡ.</p>
+  <p><b>Dịch vụ quan trọng:</b> cung cấp thông tin chẩn đoán và điều trị hiện tại của bệnh nhân; <b>cảnh báo</b> bệnh nhân có nguy cơ gây nguy hiểm.<span class="s">S32</span></p>
+  <p><b>Các sự cố bất lợi (adverse events):</b> máy chủ cơ sở dữ liệu không dùng được (do lỗi hệ thống, lỗi mạng, tấn công DoS); cơ sở dữ liệu hoặc các luật xác định “bệnh nhân nguy hiểm” bị hỏng; máy trạm nhiễm mã độc; truy cập trái phép.<span class="s">S34</span></p>
+  <table><tr><th style="width:22%">Sự cố</th><th>Nhận biết (recognition)</th><th>Chống đỡ (resistance) <span class="s">S35</span></th></tr>
+  <tr><td><b>Máy chủ không dùng được</b></td><td>Watchdog timer ở máy trạm; tin nhắn từ quản trị viên.</td><td>Giữ bản sao cục bộ; các máy trạm tìm dữ liệu của nhau theo kiểu ngang hàng (peer-to-peer); gọi điện cho nhân viên; máy chủ dự phòng.</td></tr>
+  <tr><td><b>Cơ sở dữ liệu bị hỏng</b></td><td><b>Mã kiểm tra mật mã cho từng bản ghi (record-level cryptographic checksums)</b>; tự kiểm tra toàn vẹn định kỳ; người dùng báo thông tin sai.</td><td><b>Nhật ký giao dịch chạy lại được (replayable transaction log)</b>; bản sao cục bộ để khôi phục.</td></tr>
+  <tr><td><b>Mã độc</b></td><td>Người dùng báo máy chạy bất thường; quét mã độc khi khởi động.</td><td>Tổ chức buổi nâng cao nhận thức; tắt cổng USB; cài đặt máy trạm tự động; phần mềm bảo mật.</td></tr>
+  <tr><td><b>Truy cập trái phép</b></td><td>Tin nhắn cảnh báo; phân tích nhật ký tìm hành vi bất thường.</td><td>Xác thực nhiều lớp; tắt cổng USB; ghi nhật ký truy cập và phân tích theo thời gian thực.</td></tr></table>
+  <p><b>Kiến trúc chống chịu:</b> máy trạm giữ hồ sơ tóm tắt của bệnh nhân (trao đổi trực tiếp với nhau hoặc qua mạng tạm thời bằng điện thoại); máy chủ dự phòng chụp ảnh nhanh (snapshot) dữ liệu và có thể thay máy chủ chính; phần mềm kiểm tra toàn vẹn chạy nền và tự phục hồi từ bản dự phòng cộng nhật ký giao dịch. Dữ liệu chỉ tải về <b>đầu buổi khám</b>, và chỉ của những bệnh nhân có hẹn hôm đó.<span class="s">S37–39</span></p>
+  <p><b>Giảm rủi ro lộ thông tin:</b> chỉ tải hồ sơ tóm tắt của bệnh nhân có hẹn; <b>mã hóa ổ đĩa</b> máy trạm; <b>xóa an toàn</b> dữ liệu cuối buổi; mã hóa mọi giao dịch qua mạng.<span class="s">S40</span></p>
 </section>
 
 <!-- ================= TỔNG HỢP ================= -->
@@ -687,60 +756,60 @@ header.top{box-shadow:inset 0 -1px 0 color-mix(in srgb,var(--accent) 30%,transpa
   <div class="chap-head"><span class="chap-num">Tổng hợp</span><h2>Bảng tra nhanh trước giờ thi</h2></div>
   <h3 id="th-1">Con số phải thuộc</h3>
   <table><tr><th style="width:44%">Mục</th><th>Giá trị</th></tr>
-  <tr><td>XP: giao increment</td><td>mỗi <b>2 tuần</b>; build nhiều lần/ngày</td></tr>
-  <tr><td>Slide Ch3: dev team · sprint</td><td><b>≤ 7</b> người · <b>2–4 tuần</b></td></tr>
+  <tr><td>XP: giao phần mới (increment)</td><td>mỗi <b>2 tuần</b>; build nhiều lần mỗi ngày</td></tr>
+  <tr><td>Slide Ch3: đội phát triển · sprint</td><td><b>≤ 7</b> người · <b>2–4 tuần</b></td></tr>
   <tr><td>Scrum Guide: Scrum Team · Sprint</td><td><b>≤ 10</b> người · <b>≤ 1 tháng</b></td></tr>
-  <tr><td>Timebox (Sprint 1 tháng)</td><td>Planning <b>8h</b> · Daily <b>15'</b> · Review <b>4h</b> · Retro <b>3h</b></td></tr>
-  <tr><td>Availability 0.9 / 0.99 / 0.999 / 0.9999</td><td>144' / 14.4' / 84s / 8.4s mỗi ngày</td></tr>
-  <tr><td>ROCOF 0.002</td><td>2 failure / 1000 đơn vị thời gian</td></tr>
-  <tr><td>Insulin pump POFOD</td><td>tạm thời <b>0.002</b> · vĩnh viễn <b>&lt; 0.00002</b></td></tr>
-  <tr><td>ATM availability</td><td>CSDL <b>0.9999</b> (7h–23h) · máy ATM <b>0.999</b></td></tr>
-  <tr><td>Airbus FCS</td><td><b>5</b> máy tính</td></tr>
-  <tr><td>N-version · cải thiện thực tế</td><td>số lẻ, thường <b>3</b> · <b>5–9 lần</b></td></tr>
-  <tr><td>SR3 insulin pump</td><td>chẩn đoán phần cứng ≥ <b>4 lần/giờ</b></td></tr></table>
+  <tr><td>Giới hạn thời gian (Sprint 1 tháng)</td><td>Planning <b>8 giờ</b> · Daily <b>15 phút</b> · Review <b>4 giờ</b> · Retrospective <b>3 giờ</b></td></tr>
+  <tr><td>Availability 0.9 / 0.99 / 0.999 / 0.9999</td><td>ngừng 144 phút / 14.4 phút / 84 giây / 8.4 giây mỗi ngày</td></tr>
+  <tr><td>ROCOF 0.002</td><td>2 lần hỏng trong 1000 đơn vị thời gian</td></tr>
+  <tr><td>POFOD của bơm insulin</td><td>lỗi tạm thời <b>0.002</b> · lỗi vĩnh viễn <b>&lt; 0.00002</b></td></tr>
+  <tr><td>Availability của ATM</td><td>cơ sở dữ liệu <b>0.9999</b> (7h–23h) · từng máy ATM <b>0.999</b></td></tr>
+  <tr><td>Hệ điều khiển bay Airbus</td><td><b>5</b> máy tính</td></tr>
+  <tr><td>Lập trình N phiên bản · mức cải thiện thực tế</td><td>số lẻ, thường <b>3</b> · tăng <b>5–9 lần</b></td></tr>
+  <tr><td>SR3 của bơm insulin</td><td>tự chẩn đoán phần cứng ≥ <b>4 lần mỗi giờ</b></td></tr></table>
 
-  <h3 id="th-2">Danh sách “thuộc thứ tự”</h3>
+  <h3 id="th-2">Danh sách phải thuộc theo thứ tự</h3>
   <table><tr><th style="width:34%">Danh sách</th><th>Các mục</th></tr>
-  <tr><td>Scrum pillars</td><td>Transparency · Inspection · Adaptation</td></tr>
-  <tr><td>Scrum values</td><td>Commitment · Focus · Openness · Respect · Courage</td></tr>
-  <tr><td>Artifact → commitment</td><td>Product Backlog → Product Goal · Sprint Backlog → Sprint Goal · Increment → Definition of Done</td></tr>
-  <tr><td>Dependability chính</td><td>Availability · Reliability · Safety · Security · Resilience</td></tr>
-  <tr><td>Reliability achievement</td><td>Fault avoidance · Fault detection &amp; removal · Fault tolerance</td></tr>
-  <tr><td>Safety achievement</td><td>Hazard avoidance · Hazard detection &amp; removal · Damage limitation</td></tr>
-  <tr><td>Security assurance</td><td>Vulnerability avoidance · Attack detection &amp; elimination · Exposure limitation &amp; recovery</td></tr>
-  <tr><td>Security req. classification</td><td>Risk avoidance · Risk detection · Risk mitigation</td></tr>
-  <tr><td>Resilience 4R</td><td>Recognition · Resistance · Recovery · Reinstatement</td></tr>
-  <tr><td>Hazard-driven</td><td>Identification · Assessment · Analysis · Safety requirements specification</td></tr>
-  <tr><td>Risk acceptability</td><td>Intolerable · ALARP · Acceptable</td></tr>
-  <tr><td>Threat types</td><td>Interception · Interruption · Modification · Fabrication</td></tr>
-  <tr><td>CIA</td><td>Confidentiality · Integrity · Availability</td></tr>
-  <tr><td>Security levels</td><td>Infrastructure · Application · Operational</td></tr>
-  <tr><td>Functional reliability req.</td><td>Checking · Recovery · Redundancy · Process</td></tr>
-  <tr><td>Fault-tolerant architectures</td><td>Protection systems · Self-monitoring · N-version programming</td></tr></table>
+  <tr><td>3 trụ cột Scrum</td><td>Transparency (minh bạch) · Inspection (kiểm tra) · Adaptation (thích ứng)</td></tr>
+  <tr><td>5 giá trị Scrum</td><td>Commitment (cam kết) · Focus (tập trung) · Openness (cởi mở) · Respect (tôn trọng) · Courage (can đảm)</td></tr>
+  <tr><td>Artifact → cam kết đi kèm</td><td>Product Backlog → Product Goal · Sprint Backlog → Sprint Goal · Increment → Definition of Done</td></tr>
+  <tr><td>5 thuộc tính dependability chính</td><td>Availability (sẵn sàng) · Reliability (tin cậy vận hành) · Safety (an toàn) · Security (bảo mật) · Resilience (chống chịu)</td></tr>
+  <tr><td>3 cách đạt reliability</td><td>Fault avoidance (tránh lỗi) · Fault detection &amp; removal (phát hiện và loại bỏ lỗi) · Fault tolerance (chịu lỗi)</td></tr>
+  <tr><td>3 cách đạt safety</td><td>Hazard avoidance (tránh mối nguy) · Hazard detection &amp; removal (phát hiện và loại bỏ mối nguy) · Damage limitation (hạn chế thiệt hại)</td></tr>
+  <tr><td>3 cách đảm bảo security</td><td>Vulnerability avoidance (tránh lỗ hổng) · Attack detection &amp; elimination (phát hiện và loại bỏ tấn công) · Exposure limitation &amp; recovery (hạn chế tổn thất và phục hồi)</td></tr>
+  <tr><td>Phân loại yêu cầu bảo mật</td><td>Risk avoidance (tránh) · Risk detection (phát hiện) · Risk mitigation (giảm nhẹ)</td></tr>
+  <tr><td>4R của resilience</td><td>Recognition (nhận biết) · Resistance (chống đỡ) · Recovery (phục hồi dịch vụ quan trọng) · Reinstatement (khôi phục toàn bộ)</td></tr>
+  <tr><td>Phân tích theo mối nguy</td><td>Identification (nhận diện) · Assessment (đánh giá) · Analysis (phân tích) · Safety requirements specification (đặc tả yêu cầu an toàn)</td></tr>
+  <tr><td>Mức chấp nhận rủi ro</td><td>Intolerable (không chấp nhận) · ALARP (thấp nhất trong mức khả thi) · Acceptable (chấp nhận được)</td></tr>
+  <tr><td>4 loại mối đe dọa</td><td>Interception (chặn bắt) · Interruption (gián đoạn) · Modification (sửa đổi) · Fabrication (làm giả)</td></tr>
+  <tr><td>CIA</td><td>Confidentiality (bí mật) · Integrity (toàn vẹn) · Availability (sẵn sàng)</td></tr>
+  <tr><td>3 mức bảo mật</td><td>Infrastructure (hạ tầng) · Application (ứng dụng) · Operational (vận hành)</td></tr>
+  <tr><td>Yêu cầu chức năng về reliability</td><td>Checking (kiểm tra) · Recovery (phục hồi) · Redundancy (dư thừa) · Process (quy trình)</td></tr>
+  <tr><td>3 kiến trúc chịu lỗi</td><td>Protection systems (hệ bảo vệ) · Self-monitoring (tự giám sát) · N-version programming (lập trình N phiên bản)</td></tr></table>
 
   <h3 id="th-3">Cặp dễ nhầm</h3>
-  <table><tr><th>Hỏi</th><th>Đúng</th><th>Phương án nhiễu thường gặp</th></tr>
-  <tr><td>Trạng thái sai của hệ thống</td><td>System <b>error</b></td><td>Fault (đặc điểm code), Failure (sự kiện)</td></tr>
+  <table><tr><th>Đề hỏi</th><th>Đáp án đúng</th><th>Phương án nhiễu hay gặp</th></tr>
+  <tr><td>Trạng thái sai của hệ thống</td><td>System <b>error</b></td><td>Fault (đặc điểm của code), Failure (sự kiện người dùng thấy)</td></tr>
   <tr><td>Xác suất chạy đúng trong một khoảng thời gian</td><td><b>Reliability</b></td><td>Availability (tại một thời điểm)</td></tr>
-  <tr><td>Metric cho hệ bảo vệ, yêu cầu thưa</td><td><b>POFOD</b></td><td>ROCOF (nhiều giao dịch), AVAIL (chạy liên tục)</td></tr>
-  <tr><td>Metric cho hệ giao dịch dài (CAD)</td><td><b>MTTF</b></td><td>POFOD</td></tr>
-  <tr><td>Bắt đầu từ hazard suy ra nguyên nhân</td><td><b>Deductive, top-down</b> (fault tree)</td><td>Inductive, bottom-up</td></tr>
-  <tr><td>Điều kiện có thể gây tai nạn</td><td><b>Hazard</b></td><td>Accident, Risk, Damage</td></tr>
-  <tr><td>Điểm yếu có thể bị khai thác</td><td><b>Vulnerability</b></td><td>Threat (hoàn cảnh), Exposure (tổn thất có thể)</td></tr>
-  <tr><td>Biện pháp giảm vulnerability</td><td><b>Control</b></td><td>Asset, Attack</td></tr>
-  <tr><td>Chèn dữ liệu giả</td><td><b>Fabrication</b></td><td>Modification (sửa cái có sẵn)</td></tr>
-  <tr><td>Khôi phục dịch vụ quan trọng</td><td><b>Recovery</b></td><td>Reinstatement (toàn bộ dịch vụ)</td></tr>
-  <tr><td>Ai hủy Sprint</td><td><b>Product Owner</b></td><td>Scrum Master, Developers, stakeholders</td></tr>
-  <tr><td>Ai ordering Product Backlog / sizing</td><td><b>PO</b> / <b>Developers</b></td><td>Scrum Master</td></tr>
-  <tr><td>Daily Scrum dành cho</td><td><b>Developers</b></td><td>Cả Scrum Team bắt buộc, stakeholders</td></tr>
-  <tr><td>Sự kiện kết thúc Sprint</td><td><b>Sprint Retrospective</b></td><td>Sprint Review (áp chót)</td></tr>
+  <tr><td>Thước đo cho hệ bảo vệ, ít khi được gọi</td><td><b>POFOD</b></td><td>ROCOF (nhiều giao dịch), AVAIL (chạy liên tục)</td></tr>
+  <tr><td>Thước đo cho hệ có giao dịch dài (CAD)</td><td><b>MTTF</b></td><td>POFOD</td></tr>
+  <tr><td>Bắt đầu từ mối nguy, suy ngược ra nguyên nhân</td><td><b>Deductive, top-down</b> (cây lỗi)</td><td>Inductive, bottom-up</td></tr>
+  <tr><td>Điều kiện có thể gây ra tai nạn</td><td><b>Hazard</b></td><td>Accident, Risk, Damage</td></tr>
+  <tr><td>Điểm yếu có thể bị khai thác</td><td><b>Vulnerability</b></td><td>Threat (hoàn cảnh), Exposure (tổn thất có thể xảy ra)</td></tr>
+  <tr><td>Biện pháp làm giảm lỗ hổng</td><td><b>Control</b></td><td>Asset, Attack</td></tr>
+  <tr><td>Chèn dữ liệu giả vào hệ thống</td><td><b>Fabrication</b></td><td>Modification (sửa cái đã có)</td></tr>
+  <tr><td>Khôi phục các dịch vụ quan trọng</td><td><b>Recovery</b></td><td>Reinstatement (khôi phục toàn bộ dịch vụ)</td></tr>
+  <tr><td>Ai được hủy Sprint</td><td><b>Product Owner</b></td><td>Scrum Master, Developers, các bên liên quan</td></tr>
+  <tr><td>Ai sắp thứ tự Product Backlog / ai ước lượng kích thước</td><td><b>Product Owner</b> / <b>Developers</b></td><td>Scrum Master</td></tr>
+  <tr><td>Daily Scrum dành cho ai</td><td><b>Developers</b></td><td>Cả Scrum Team bắt buộc dự, các bên liên quan</td></tr>
+  <tr><td>Sự kiện kết thúc Sprint</td><td><b>Sprint Retrospective</b></td><td>Sprint Review (là sự kiện áp chót)</td></tr>
   <tr><td>Scaling up / scaling out</td><td><b>Hệ thống lớn</b> / <b>tổ chức lớn</b></td><td>Đảo ngược hai khái niệm</td></tr>
-  <tr><td>Pair programming là dạng review</td><td><b>Informal</b> review</td><td>Formal inspection</td></tr>
-  <tr><td>Safety argument dựa trên</td><td><b>Proof by contradiction</b>, yếu hơn correctness</td><td>Chứng minh chương trình đúng đặc tả</td></tr>
-  <tr><td>Model checking đặc biệt tốt cho</td><td><b>Concurrent systems</b></td><td>UI, hệ thống lớn</td></tr>
-  <tr><td>Static analysis so với inspection</td><td><b>Bổ sung</b>, không thay thế</td><td>Thay thế inspection</td></tr>
-  <tr><td>Resilience có đo được?</td><td><b>Không</b>, là judgment của chuyên gia</td><td>Đo bằng MTTF/AVAIL</td></tr>
-  <tr><td>Security vs safety: tắt hệ thống</td><td>Có thể là <b>mục tiêu</b> của tấn công</td><td>Luôn là cách an toàn</td></tr></table>
+  <tr><td>Pair programming là kiểu review nào</td><td><b>Review không chính thức</b> (informal)</td><td>Kiểm duyệt chính thức (formal inspection)</td></tr>
+  <tr><td>Lập luận an toàn dựa trên</td><td><b>Chứng minh phản chứng</b> (proof by contradiction), yếu hơn chứng minh tính đúng</td><td>Chứng minh chương trình đúng đặc tả</td></tr>
+  <tr><td>Model checking đặc biệt hợp với</td><td><b>Hệ thống chạy đồng thời</b> (concurrent)</td><td>Giao diện người dùng, hệ thống lớn</td></tr>
+  <tr><td>Phân tích tĩnh so với kiểm duyệt (inspection)</td><td><b>Bổ sung</b>, không thay thế</td><td>Thay thế được inspection</td></tr>
+  <tr><td>Resilience có đo được không?</td><td><b>Không</b>, là sự đánh giá của chuyên gia</td><td>Đo bằng MTTF hay AVAIL</td></tr>
+  <tr><td>Bảo mật khác an toàn: việc tắt hệ thống</td><td>Có thể chính là <b>mục tiêu</b> của kẻ tấn công</td><td>Luôn là cách an toàn</td></tr></table>
 </section>
 
 </main>
