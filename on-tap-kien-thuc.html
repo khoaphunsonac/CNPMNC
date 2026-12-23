@@ -114,10 +114,6 @@ td b{font-family:var(--serif)}
 .timeline .ev{position:relative;margin:0 0 18px;font-size:16.5px;line-height:1.68;color:var(--ink-2)}
 .timeline .ev::before{content:"";position:absolute;left:-26px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--paper);border:2px solid var(--accent)}
 .timeline .ev > b:first-child{display:block;color:var(--ink);font-family:var(--sans);font-size:15.5px;margin-bottom:2px}
-.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0}
-.flow > b{font-size:14.5px;font-weight:600;color:var(--ink-2);margin-right:6px!important}
-.flow span{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:5px 11px;font-weight:600;font-size:14px}
-.flow i{font-style:normal;color:var(--muted)}
 mark{background:#ffe27a;color:#1d2433;border-radius:3px;padding:0 1px}
 .hidden-by-search{display:none!important}
 .muted{color:var(--muted)!important}
@@ -127,6 +123,79 @@ mark{background:#ffe27a;color:#1d2433;border-radius:3px;padding:0 1px}
 th .s{margin-left:4px;background:var(--paper)}
 main p.intro{font-family:var(--sans);font-size:16px;color:var(--muted);margin:0 0 12px;border-left:3px solid var(--accent-soft);padding-left:12px}
 p.muted{font-size:15px!important;margin-top:-4px}
+
+/* ---- sơ đồ ---- */
+.dia{margin:18px 0;padding:14px 18px 18px;font-family:var(--sans);background:var(--paper);border:1px solid var(--line);border-radius:14px}
+.dia figcaption{font-family:var(--sans);font-size:14px;font-weight:700;color:var(--ink-2);margin:0 0 14px}
+.dia .dia-note{font-family:var(--sans);font-size:14px!important;line-height:1.5;color:var(--muted);margin:14px 0 0}
+.dia .dia-note b{color:var(--ink-2)}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:16px 28px;counter-reset:st}
+main .steps>li{font-family:var(--sans);position:relative;counter-increment:st;margin:0;padding:10px 12px;background:var(--bg);border:1px solid var(--line);border-radius:10px;font-size:14px;line-height:1.4}
+.steps>li::before{content:counter(st);display:grid;place-items:center;width:22px;height:22px;margin-bottom:7px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:12px;font-weight:700}
+.steps>li b{display:block;font-size:14.5px;font-weight:700;color:var(--ink)}
+.steps>li span{display:block;margin-top:2px;font-size:13.5px;color:var(--muted)}
+.steps>li i{display:inline-block;margin-top:7px;padding:1px 8px;border-radius:6px;background:var(--accent-soft);color:var(--accent-ink);font-style:normal;font-size:12.5px;font-weight:600}
+.steps>li:not(:last-child)::after{content:"";position:absolute;right:-19px;top:50%;width:9px;height:9px;border-top:2px solid var(--accent);border-right:2px solid var(--accent);transform:translateY(-50%) rotate(45deg)}
+.steps.w3>li:nth-child(3n)::after,.steps.w4>li:nth-child(4n)::after{display:none}
+.steps.nonum>li::before{display:none}
+.cycle-back{position:relative;height:22px;margin:0 calc(100%/(var(--n)*2));border:2px solid var(--accent);border-top:none;border-radius:0 0 12px 12px}
+.cycle-back::before{content:"";position:absolute;left:-6px;top:-3px;width:9px;height:9px;border-top:2px solid var(--accent);border-left:2px solid var(--accent);transform:rotate(45deg)}
+.cycle-back span{position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);padding:0 8px;background:var(--paper);font-size:12.5px;font-weight:600;color:var(--accent-ink);white-space:nowrap}
+.sprint-box{position:relative;border:2px dashed color-mix(in srgb,var(--accent) 55%,transparent);border-radius:12px;padding:30px 14px 14px}
+.sprint-box>.lbl{position:absolute;top:7px;left:14px;font-size:12.5px;font-weight:700;color:var(--accent-ink)}
+.steps>li.many{box-shadow:4px 4px 0 -1px var(--bg),4px 4px 0 0 var(--line),8px 8px 0 -1px var(--bg),8px 8px 0 0 var(--line)}
+.stack{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+main .stack>li{font-family:var(--sans);display:grid;grid-template-columns:28px 1fr;align-items:baseline;gap:10px;margin:0 auto;padding:8px 14px;border-radius:9px;border:1px solid var(--line);background:var(--bg);font-size:14px;line-height:1.4;width:calc(58% + var(--k)*6%)}
+.stack>li>em{font-style:normal;font-weight:700;color:var(--accent);font-size:13px}
+.stack>li b{color:var(--ink);font-size:14.5px}
+.stack>li span{color:var(--muted);font-size:13.5px}
+.stack>li small{display:block;color:var(--muted);font-size:12.5px}
+.stack>li.hl{border-color:var(--accent);background:var(--accent-soft)}
+.tree{list-style:none;margin:0;padding:0;font-size:14px;line-height:1.45}
+.tree ul{list-style:none;margin:0;padding:0 0 0 22px}
+main .tree li{font-family:var(--sans);position:relative;margin:0;padding:5px 0 0 14px;font-size:14px}
+.tree ul>li::before{content:"";position:absolute;left:0;top:0;bottom:0;border-left:1.5px solid var(--line)}
+.tree ul>li:last-child::before{bottom:auto;height:17px}
+.tree ul>li::after{content:"";position:absolute;left:0;top:17px;width:10px;border-top:1.5px solid var(--line)}
+.tree .nd{display:inline-block;padding:3px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.tree .nd b{color:var(--ink)}
+.tree .nd span{color:var(--muted);font-size:13px}
+.tree .root{border-color:var(--gold-line);background:var(--gold-soft)}
+.tree .sw{border-color:var(--accent);background:var(--accent-soft)}
+.tree .gate{display:inline-block;margin-left:6px;padding:0 7px;border-radius:99px;background:var(--sunk);color:var(--muted);font-size:11.5px;font-weight:700;vertical-align:1px}
+.arch{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.arch figure{margin:0;padding:10px 10px 8px;background:var(--bg);border:1px solid var(--line);border-radius:10px}
+.arch figure>b{display:block;font-size:14px;color:var(--ink);margin:0 0 4px 2px}
+.arch figure>b .g{font-size:12.5px}
+.dia svg{display:block;width:100%;height:auto;font-family:var(--sans)}
+.dia svg.wide{max-width:560px;margin:0 auto}
+.dia svg .bx{fill:var(--paper);stroke:var(--line);stroke-width:1.5}
+.dia svg .bx.ac{fill:var(--accent-soft);stroke:var(--accent)}
+.dia svg .bx.gd{fill:var(--gold-soft);stroke:var(--gold-line)}
+.dia svg .t{fill:var(--ink);font-size:12.5px;font-weight:600;text-anchor:middle}
+.dia svg .t2{fill:var(--muted);font-size:11px;text-anchor:middle}
+.dia svg .ln{fill:none;stroke:var(--muted);stroke-width:1.5}
+.dia svg .ln.ac{stroke:var(--accent);stroke-width:2}
+.dia svg .ln.bad{stroke:var(--gold);stroke-width:2.5}
+.dia svg .ah{fill:var(--muted)}
+.dia svg .ah.ac{fill:var(--accent)}
+.dia svg .ah.bad{fill:var(--gold)}
+.dia svg .cheese{fill:var(--gold-soft);stroke:var(--gold-line);stroke-width:1.5}
+.dia svg .hole{fill:var(--paper);stroke:var(--gold-line)}
+@media (max-width:640px){
+  .dia{padding:12px 14px 14px}
+  .steps,.steps[style]{grid-template-columns:1fr;gap:18px}
+  main .steps>li{display:grid;grid-template-columns:22px 1fr;column-gap:10px;align-items:start}
+  .steps>li::before{grid-row:span 3;margin:0}
+  .steps.nonum>li{grid-template-columns:1fr}
+  .steps>li i{justify-self:start}
+  .steps>li:not(:last-child)::after,.steps.w3>li:not(:last-child)::after,.steps.w4>li:not(:last-child)::after{display:block;right:auto;left:22px;top:auto;bottom:-14px;transform:rotate(135deg)}
+  .cycle-back{height:auto;margin:12px 0 0;border:none}
+  .cycle-back::before{display:none}
+  .cycle-back span{position:static;transform:none;padding:0;background:none}
+  .cycle-back span::before{content:"↺ "}
+  main .stack>li{width:100%}
+}
 
 @media (max-width:960px){
   .layout{grid-template-columns:1fr;padding:28px 20px 100px}
@@ -263,7 +332,7 @@ header.top{box-shadow:inset 0 -1px 0 color-mix(in srgb,var(--accent) 30%,transpa
   <h3 id="c1-4">4. Scrum theo slide Ch3 (khác Scrum Guide 2020!)</h3>
   <p class="intro">Slide Ch3 mô tả Scrum theo cách cũ; nhiều con số và tên gọi khác với Scrum Guide 2020 ở Phần 2, đề rất hay bẫy chỗ này.</p>
   <p>Scrum là phương pháp agile tập trung vào <span class="key">quản lý quá trình phát triển lặp</span>, chứ không đi vào các thực hành kỹ thuật cụ thể.<span class="s">S35</span></p>
-  <div class="flow"><b>3 giai đoạn:</b><span>Outline planning</span><i>→</i><span>Sprint cycles</span><i>→</i><span>Project closure</span></div>
+  <figure class="dia"><figcaption>3 giai đoạn của Scrum theo slide Ch3 <span class="s">S35</span></figcaption><ol class="steps" style="--n:3"><li><b>Outline planning</b><span>lập kế hoạch tổng quát</span><i>mục tiêu + kiến trúc</i></li><li><b>Sprint cycles</b><span>các vòng sprint</span><i>lặp, mỗi vòng ra 1 increment</i></li><li><b>Project closure</b><span>kết thúc dự án</span><i>tài liệu + rút kinh nghiệm</i></li></ol></figure>
   <ul><li><b>Outline planning</b> <span class="g">(lập kế hoạch tổng quát)</span>: đặt mục tiêu chung và <b>thiết kế kiến trúc phần mềm</b>.</li><li><b>Sprint cycles</b> <span class="g">(các vòng sprint)</span>: mỗi vòng làm ra một phần mới (increment).</li><li><b>Project closure</b> <span class="g">(kết thúc dự án)</span>: hoàn thiện tài liệu (trang trợ giúp, hướng dẫn sử dụng) và rút kinh nghiệm.<span class="s">S35</span></li></ul>
   <table><tr><th style="width:32%">Thuật ngữ</th><th>Định nghĩa trong slide <span class="s">S36–37</span></th></tr>
   <tr><td><b>Development team</b> <span class="g">(đội phát triển)</span></td><td>Nhóm tự tổ chức, <span class="key">không quá 7 người</span>.</td></tr>
@@ -323,7 +392,7 @@ header.top{box-shadow:inset 0 -1px 0 color-mix(in srgb,var(--accent) 30%,transpa
   <h3 id="c2-1">1. Định nghĩa và nền tảng lý thuyết</h3>
   <p class="intro">Scrum là một khung làm việc gọn nhẹ, dựa trên kinh nghiệm thực tế; mọi thứ xoay quanh 3 trụ cột minh bạch, kiểm tra, thích ứng.</p>
   <div class="quote">Scrum là một <b>khung làm việc gọn nhẹ (lightweight framework)</b> giúp con người, đội và tổ chức tạo ra giá trị thông qua các giải pháp thích ứng (adaptive solutions) cho những vấn đề phức tạp.<cite>Định nghĩa Scrum · SG tr. 3</cite></div>
-  <div class="flow"><b>Vòng Scrum:</b><span>Product Owner xếp công việc vào Product Backlog</span><i>→</i><span>Scrum Team biến một phần thành Increment trong Sprint</span><i>→</i><span>Đội và các bên liên quan kiểm tra, điều chỉnh</span><i>→</i><span>Lặp lại</span></div>
+  <figure class="dia"><figcaption>Vòng Scrum <span class="s">SG tr. 3</span></figcaption><ol class="steps" style="--n:3"><li><b>Product Owner</b><span>xếp công việc vào Product Backlog</span></li><li><b>Scrum Team</b><span>biến một phần thành Increment trong một Sprint</span></li><li><b>Scrum Team + các bên liên quan</b><span>kiểm tra kết quả, điều chỉnh cho Sprint sau</span></li></ol><div class="cycle-back" style="--n:3"><span>lặp lại ở Sprint kế tiếp</span></div></figure>
   <p>Scrum <b>cố ý không đầy đủ (purposefully incomplete)</b>: chỉ định nghĩa những phần thật cần thiết. Scrum dựa trên <span class="key">chủ nghĩa kinh nghiệm (empiricism)</span>, tức tri thức đến từ trải nghiệm và quyết định dựa trên quan sát; và <span class="key">tư duy tinh gọn (lean thinking)</span>, tức giảm lãng phí, tập trung vào cái cốt lõi. Scrum làm theo cách <b>lặp và tăng dần (iterative, incremental)</b> để dự đoán tốt hơn và kiểm soát rủi ro.<span class="s">SG tr. 3</span></p>
   <p>Scrum có <b>4 sự kiện chính thức</b> để kiểm tra và thích ứng, cả 4 nằm trong sự kiện bao ngoài là <b>Sprint</b> (tổng cộng 5 sự kiện).</p>
   <div class="grid2">
@@ -348,6 +417,7 @@ header.top{box-shadow:inset 0 -1px 0 color-mix(in srgb,var(--accent) 30%,transpa
 
   <h3 id="c2-3">3. Các sự kiện Scrum (Scrum Events)</h3>
   <p class="intro">Có 5 sự kiện: Sprint bao ngoài, bên trong là Planning, Daily Scrum, Review và Retrospective; mỗi sự kiện có giới hạn thời gian (timebox) tối đa.</p>
+  <figure class="dia"><figcaption>Một Sprint nhìn từ đầu đến cuối (timebox với Sprint 1 tháng)</figcaption><div class="sprint-box"><span class="lbl">Sprint · ≤ 1 tháng · chứa cả 4 sự kiện bên trong</span><ol class="steps" style="--n:4"><li><b>Sprint Planning</b><span>lập kế hoạch: Why · What · How</span><i>≤ 8 giờ</i></li><li class="many"><b>Daily Scrum</b><span>họp hằng ngày, dành cho Developers</span><i>15 phút × mỗi ngày</i></li><li><b>Sprint Review</b><span>xem lại sản phẩm (Increment) với các bên liên quan</span><i>≤ 4 giờ</i></li><li><b>Sprint Retrospective</b><span>cải tiến cách làm việc, kết thúc Sprint</span><i>≤ 3 giờ</i></li></ol></div><p class="dia-note">Hết Retrospective là <b>Sprint mới bắt đầu ngay</b>. Thứ tự cuối Sprint: <b>Review trước, Retrospective sau</b>.</p></figure>
   <p>Sprint là <b>vật chứa (container)</b> cho mọi sự kiện khác. Các sự kiện giúp tạo nhịp đều đặn và <b>bớt những cuộc họp không có trong Scrum</b>; tốt nhất nên tổ chức cùng giờ, cùng nơi.<span class="s">SG tr. 7</span></p>
   <table><tr><th style="width:22%">Sự kiện</th><th style="width:22%">Giới hạn thời gian (với Sprint 1 tháng)</th><th>Mục đích, ghi nhớ</th></tr>
   <tr><td><b>Sprint</b></td><td>Cố định, <span class="key">≤ 1 tháng</span></td><td>“Nhịp tim của Scrum” (heartbeat of Scrum). Sprint mới bắt đầu <b>ngay</b> sau khi Sprint trước kết thúc. Trong Sprint: không thay đổi điều gì gây nguy hại cho Sprint Goal; chất lượng không được giảm; backlog được tinh chỉnh khi cần; phạm vi có thể làm rõ, thương lượng lại với Product Owner. Chỉ <span class="key">Product Owner được hủy Sprint</span>, khi Sprint Goal không còn phù hợp.<span class="s">SG tr. 7–8</span></td></tr>
@@ -398,9 +468,8 @@ header.top{box-shadow:inset 0 -1px 0 color-mix(in srgb,var(--accent) 30%,transpa
   <h3 id="c3-2">2. Hệ thống kỹ thuật–xã hội (Sociotechnical systems)</h3>
   <p class="intro">Phần mềm không đứng một mình mà nằm trong hệ thống lớn gồm thiết bị, con người, tổ chức và xã hội; lỗi ở tầng này lan sang tầng khác.</p>
   <p>Kỹ nghệ phần mềm là một phần của <b>kỹ nghệ hệ thống (systems engineering)</b>; phần mềm chỉ là một thành phần trong hệ thống lớn hơn phục vụ mục đích của con người, xã hội và tổ chức.<span class="s">S18</span></p>
-  <div class="flow"><b>7 tầng (từ dưới lên):</b><span>Equipment</span><i>→</i><span>Operating system</span><i>→</i><span>Communications &amp; data management</span><i>→</i><span>Application systems</span><i>→</i><span>Business processes</span><i>→</i><span>Organizations</span><i>→</i><span>Society</span></div>
-  <ul><li>Tên tiếng Việt lần lượt: thiết bị → hệ điều hành → truyền thông và quản lý dữ liệu → ứng dụng → quy trình nghiệp vụ → tổ chức → xã hội.</li>
-  <li><b>Communications and data management:</b> tầng <span class="key">phần mềm trung gian (middleware)</span>, giúp truy cập hệ thống và cơ sở dữ liệu ở xa.</li><li><b>Society:</b> luật pháp, quy định, văn hóa.<span class="s">S20–21</span></li>
+  <figure class="dia"><figcaption>7 tầng của hệ thống kỹ thuật–xã hội: đọc từ dưới (1) lên trên (7), tầng trên bao lấy tầng dưới <span class="s">S20–21</span></figcaption><ol class="stack"><li style="--k:7"><em>7</em><div><b>Society</b> <span>(xã hội)</span><small>luật pháp, quy định, văn hóa</small></div></li><li style="--k:6"><em>6</em><div><b>Organizations</b> <span>(tổ chức)</span></div></li><li style="--k:5"><em>5</em><div><b>Business processes</b> <span>(quy trình nghiệp vụ)</span></div></li><li style="--k:4"><em>4</em><div><b>Application systems</b> <span>(hệ thống ứng dụng)</span></div></li><li class="hl" style="--k:3"><em>3</em><div><b>Communications &amp; data management</b> <span>(truyền thông và quản lý dữ liệu)</span><small>middleware (phần mềm trung gian): truy cập hệ thống, CSDL ở xa</small></div></li><li style="--k:2"><em>2</em><div><b>Operating system</b> <span>(hệ điều hành)</span></div></li><li style="--k:1"><em>1</em><div><b>Equipment</b> <span>(thiết bị)</span></div></li></ol></figure>
+  <ul><li><b>Communications and data management:</b> tầng <span class="key">phần mềm trung gian (middleware)</span>, giúp truy cập hệ thống và cơ sở dữ liệu ở xa.</li><li><b>Society:</b> luật pháp, quy định, văn hóa.<span class="s">S20–21</span></li>
   <li><b>Thiết kế tổng thể (holistic design):</b> thay đổi ở một tầng lan sang tầng khác (luật đổi → quy trình nghiệp vụ đổi → phần mềm đổi). Cần <b>giữ lỗi phần mềm không lan ra các tầng bao quanh</b> và hiểu lỗi ở tầng kề bên ảnh hưởng tới phần mềm ra sao.<span class="s">S22</span></li></ul>
   <p><b>Hệ thống chịu quản lý (regulated systems):</b> phải được <span class="key">cơ quan quản lý bên ngoài phê duyệt</span> trước khi đưa vào vận hành (nhà máy hạt nhân, kiểm soát không lưu, thiết bị y tế). Cần có <b>hồ sơ an toàn (safety case / dependability case)</b>. Quy định áp lên <b>toàn bộ hệ thống kỹ thuật–xã hội</b>, không chỉ phần mềm. Chi phí làm hồ sơ chứng nhận có thể <b>ngang với chi phí phát triển hệ thống</b>.<span class="s">S24–25</span></p>
 
@@ -451,7 +520,7 @@ header.top{box-shadow:inset 0 -1px 0 color-mix(in srgb,var(--accent) 30%,transpa
   <tr><td><b>System fault</b> <span class="g">(khiếm khuyết)</span></td><td>Một <span class="key">đặc điểm của phần mềm</span> có thể dẫn tới system error. <i>Ví dụ:</i> đoạn code cộng 1 giờ mà không kiểm tra trường hợp từ 23:00 trở đi.</td></tr>
   <tr><td><b>System error</b> <span class="g">(trạng thái lỗi)</span></td><td>Một <span class="key">trạng thái sai</span> của hệ thống có thể dẫn tới hành vi ngoài mong đợi. <i>Ví dụ:</i> giờ truyền bị đặt thành 24.XX thay vì 00.XX.</td></tr>
   <tr><td><b>System failure</b> <span class="g">(sự cố)</span></td><td>Một <span class="key">sự kiện</span> xảy ra tại một thời điểm, khi hệ thống không cung cấp dịch vụ như người dùng mong đợi. <i>Ví dụ:</i> không truyền dữ liệu thời tiết.</td></tr></table>
-  <div class="flow"><b>Chuỗi:</b><span>Human error</span><i>→</i><span>Fault</span><i>→</i><span>Error</span><i>→</i><span>Failure</span></div>
+  <figure class="dia"><figcaption>Chuỗi từ con người sai đến người dùng thấy sự cố <span class="s">S4–5</span></figcaption><ol class="steps" style="--n:4"><li><b>Human error</b><span>lỗi của con người</span><i>hành động của người</i></li><li><b>Fault</b><span>khiếm khuyết</span><i>đặc điểm của code</i></li><li><b>Error</b><span>trạng thái lỗi</span><i>trạng thái sai</i></li><li><b>Failure</b><span>sự cố</span><i>sự kiện người dùng thấy</i></li></ol><p class="dia-note">Mũi tên 2 và 3 <b>không nhất thiết</b> xảy ra: <b>fault tolerance</b> (chịu lỗi) chặn ở đây, để fault không thành error, error không thành failure.</p></figure>
   <div class="trap">Fault <b>không nhất thiết</b> gây ra error (trạng thái sai thoáng qua rồi tự được sửa; đoạn code lỗi không bao giờ được chạy). Error <b>không nhất thiết</b> gây ra failure (hệ thống phát hiện và phục hồi kịp; có cơ chế bảo vệ).<span class="s">S5</span> Mẹo: “trạng thái sai” = <b>error</b>, “đặc điểm của code” = <b>fault</b>, “sự kiện người dùng nhìn thấy” = <b>failure</b>.</div>
   <table><tr><th style="width:30%">Cách đạt reliability</th><th>Ý chính <span class="s">S6–7</span></th></tr>
   <tr><td><b>Fault avoidance</b> <span class="g">(tránh lỗi)</span></td><td>Dùng kỹ thuật phát triển giảm khả năng mắc lỗi, hoặc bắt được lỗi <b>trước khi</b> nó thành fault.</td></tr>
@@ -497,6 +566,7 @@ header.top{box-shadow:inset 0 -1px 0 color-mix(in srgb,var(--accent) 30%,transpa
   <tr><td><b>Protection system</b> <span class="g">(hệ thống bảo vệ)</span></td><td>Một hệ chuyên biệt đi kèm hệ điều khiển, <b>giám sát độc lập</b> và ra lệnh khẩn cấp khi cần (dừng tàu khi vượt đèn đỏ, tắt lò phản ứng). Đây là dư thừa vì lặp lại chức năng giám sát; nên dùng <b>công nghệ khác</b> và <b>đơn giản hơn</b> hệ điều khiển; mục tiêu là POFOD thấp.<span class="s">S36–38</span></td></tr>
   <tr><td><b>Self-monitoring</b> <span class="g">(tự giám sát)</span></td><td>Có nhiều kênh, mỗi kênh tính cùng một phép tính rồi so kết quả; nếu khác nhau thì báo lỗi (raise failure exception). Phần cứng và phần mềm của mỗi kênh phải khác nhau. Cần availability cao thì chạy song song nhiều hệ tự giám sát: đây là cách của <span class="key">Airbus</span>.<span class="s">S39–41</span></td></tr>
   <tr><td><b>N-version programming</b> <span class="g">(lập trình N phiên bản)</span></td><td>Nhiều phiên bản phần mềm chạy cùng lúc, số lượng lẻ (thường là <b>3</b>), rồi <b>biểu quyết (voting)</b> lấy kết quả đa số. Ý tưởng lấy từ <b>TMR</b> ở phần cứng. Mỗi phiên bản do một đội khác nhau làm.<span class="s">S44, S48</span></td></tr></table>
+  <figure class="dia"><figcaption>3 kiến trúc chịu lỗi: phần tô xanh là chỗ dư thừa làm nhiệm vụ bắt lỗi <span class="s">S36–48</span></figcaption><div class="arch"><figure><b>Protection system <span class="g">(hệ thống bảo vệ)</span></b><svg viewBox="0 0 300 175" role="img" aria-label="Protection system: hệ bảo vệ đọc cảm biến độc lập và điều khiển bộ chấp hành khi khẩn cấp"><defs><marker id="mA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah " d="M0 0L10 5L0 10z"/></marker><marker id="mB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah ac" d="M0 0L10 5L0 10z"/></marker></defs><rect class="bx" x="4" y="20" width="80" height="44" rx="8"/><text class="t" x="44" y="40">Sensors</text><text class="t2" x="44" y="55">cảm biến</text><rect class="bx" x="110" y="20" width="80" height="44" rx="8"/><text class="t" x="150" y="40">Control</text><text class="t2" x="150" y="55">hệ điều khiển</text><rect class="bx" x="216" y="20" width="80" height="44" rx="8"/><text class="t" x="256" y="40">Actuators</text><text class="t2" x="256" y="55">bộ chấp hành</text><path class="ln" d="M84 42H108" marker-end="url(#mA)"/><path class="ln" d="M190 42H214" marker-end="url(#mA)"/><rect class="bx ac" x="76" y="112" width="148" height="48" rx="8"/><text class="t" x="150" y="133">Protection system</text><text class="t2" x="150" y="149">hệ bảo vệ, đơn giản hơn</text><path class="ln ac" d="M44 64V136H74" marker-end="url(#mB)"/><path class="ln ac" d="M224 136H256V66" marker-end="url(#mB)"/><text class="t2" x="50" y="96" style="text-anchor:start">giám sát độc lập</text><text class="t2" x="250" y="96" style="text-anchor:end">dừng khẩn cấp</text></svg></figure><figure><b>Self-monitoring <span class="g">(tự giám sát)</span></b><svg viewBox="0 0 300 175" role="img" aria-label="Self-monitoring: hai kênh khác nhau cùng tính, bộ so sánh báo lỗi nếu khác"><defs><marker id="mC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah " d="M0 0L10 5L0 10z"/></marker><marker id="mD" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah ac" d="M0 0L10 5L0 10z"/></marker></defs><text class="t2" x="18" y="91">vào</text><path class="ln" d="M30 87H44"/><path class="ln" d="M44 87V45H64" marker-end="url(#mC)"/><path class="ln" d="M44 87V129H64" marker-end="url(#mC)"/><rect class="bx" x="66" y="24" width="88" height="42" rx="8"/><text class="t" x="110" y="43">Kênh 1</text><text class="t2" x="110" y="58">HW + SW loại A</text><rect class="bx" x="66" y="108" width="88" height="42" rx="8"/><text class="t" x="110" y="127">Kênh 2</text><text class="t2" x="110" y="142">HW + SW loại B</text><path class="ln" d="M154 45H176V75H186" marker-end="url(#mC)"/><path class="ln" d="M154 129H176V99H186" marker-end="url(#mC)"/><rect class="bx ac" x="188" y="62" width="64" height="50" rx="8"/><text class="t" x="220" y="84">So sánh</text><text class="t2" x="220" y="99">comparator</text><path class="ln ac" d="M252 87H294" marker-end="url(#mD)"/><text class="t2" x="273" y="75">kết quả</text><text class="t2" x="220" y="134">khác nhau →</text><text class="t2" x="220" y="148">báo lỗi</text></svg></figure><figure><b>N-version programming <span class="g">(lập trình N phiên bản)</span></b><svg viewBox="0 0 300 175" role="img" aria-label="N-version programming: ba phiên bản do ba đội viết, bộ biểu quyết lấy đa số"><defs><marker id="mE" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah " d="M0 0L10 5L0 10z"/></marker><marker id="mF" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah ac" d="M0 0L10 5L0 10z"/></marker></defs><text class="t2" x="18" y="91">vào</text><path class="ln" d="M30 87H44"/><path class="ln" d="M44 87V33H64" marker-end="url(#mE)"/><path class="ln" d="M44 87H64" marker-end="url(#mE)"/><path class="ln" d="M44 87V141H64" marker-end="url(#mE)"/><rect class="bx" x="66" y="16" width="90" height="34" rx="8"/><text class="t" x="111" y="37">Version 1</text><rect class="bx" x="66" y="70" width="90" height="34" rx="8"/><text class="t" x="111" y="91">Version 2</text><rect class="bx" x="66" y="124" width="90" height="34" rx="8"/><text class="t" x="111" y="145">Version 3</text><path class="ln" d="M156 33H174V77H186" marker-end="url(#mE)"/><path class="ln" d="M156 87H186" marker-end="url(#mE)"/><path class="ln" d="M156 141H174V97H186" marker-end="url(#mE)"/><rect class="bx ac" x="188" y="62" width="70" height="50" rx="8"/><text class="t" x="223" y="84">Voting</text><text class="t2" x="223" y="99">biểu quyết</text><path class="ln ac" d="M258 87H292" marker-end="url(#mF)"/><text class="t2" x="276" y="76">đa số</text><text class="t2" x="188" y="134" style="text-anchor:start">mỗi bản 1 đội viết,</text><text class="t2" x="188" y="148" style="text-anchor:start">số lẻ (thường 3)</text></svg></figure></div></figure>
   <p><b>Hệ điều khiển bay Airbus:</b> có <span class="key">5 máy tính</span>, máy nào cũng chạy được phần mềm điều khiển; máy chính và máy phụ dùng bộ xử lý và chipset của các hãng khác nhau; phần mềm máy phụ đơn giản hơn (chỉ có chức năng quan trọng); mỗi kênh do một đội khác viết bằng ngôn ngữ khác.<span class="s">S43</span></p>
   <p><b>TMR</b> <span class="g">(Triple Modular Redundancy, dư thừa bộ ba)</span>: 3 thành phần giống hệt nhau nhận cùng dữ liệu vào, so sánh kết quả; kết quả nào khác thì bị bỏ. Dựa trên giả định lỗi chủ yếu do <b>linh kiện hỏng</b> chứ không phải lỗi thiết kế, và xác suất hai linh kiện hỏng cùng lúc là thấp.<span class="s">S45</span></p>
   <p><b>Đa dạng phần mềm (software diversity)</b> giả định các bản cài đặt (a) độc lập với nhau và (b) không có lỗi chung. Cách tạo đa dạng: dùng ngôn ngữ khác nhau, phương pháp và công cụ thiết kế khác nhau, chỉ định thuật toán khác nhau.<span class="s">S49</span></p>
@@ -556,8 +626,8 @@ header.top{box-shadow:inset 0 -1px 0 color-mix(in srgb,var(--accent) 30%,transpa
   <h3 id="c5-3">3. Yêu cầu an toàn và phân tích theo mối nguy</h3>
   <p class="intro">Yêu cầu an toàn được rút ra theo 4 bước: nhận diện mối nguy → đánh giá → phân tích nguyên nhân → viết yêu cầu.</p>
   <p>Yêu cầu an toàn thường viết dạng <span class="key">“không được” (shall not)</span>. Yêu cầu chức năng về an toàn định nghĩa các tính năng kiểm tra, phục hồi và bảo vệ.<span class="s">S14</span></p>
-  <div class="flow"><b>Quy trình:</b><span>Hazard identification</span><i>→</i><span>Hazard assessment</span><i>→</i><span>Hazard analysis</span><i>→</i><span>Safety requirements specification</span></div>
-  <p class="muted">Nghĩa lần lượt: nhận diện mối nguy → đánh giá mối nguy → phân tích nguyên nhân → đặc tả yêu cầu an toàn.<span class="s">S15</span></p>
+  <figure class="dia"><figcaption>Quy trình rút ra yêu cầu an toàn <span class="s">S15</span></figcaption><ol class="steps" style="--n:4"><li><b>Hazard identification</b><span>nhận diện mối nguy</span></li><li><b>Hazard assessment</b><span>đánh giá mối nguy</span></li><li><b>Hazard analysis</b><span>phân tích nguyên nhân</span></li><li><b>Safety requirements specification</b><span>đặc tả yêu cầu an toàn</span></li></ol></figure>
+
   <p><b>Nhận diện mối nguy:</b> chia theo loại vật lý, điện, sinh học, lỗi dịch vụ… Ví dụ bơm insulin: tiêm quá liều hoặc thiếu liều (lỗi dịch vụ); hết pin, nhiễu điện (điện); máy gắn không khớp, linh kiện vỡ trong cơ thể (vật lý); nhiễm trùng, dị ứng (sinh học).<span class="s">S16–17</span></p>
   <table><tr><th style="width:26%">Mức chấp nhận rủi ro</th><th>Ý nghĩa <span class="s">S18</span></th></tr>
   <tr><td><b>Intolerable</b> <span class="g">(không thể chấp nhận)</span></td><td>Không bao giờ được xảy ra hoặc gây tai nạn.</td></tr>
@@ -569,6 +639,7 @@ header.top{box-shadow:inset 0 -1px 0 color-mix(in srgb,var(--accent) 30%,transpa
     <div class="mini"><b>Deductive, top-down <span class="g">(diễn dịch, từ trên xuống)</span></b>Bắt đầu từ một <b>mối nguy (hazard)</b>, suy ngược ra nguyên nhân. <span class="key">Phân tích cây lỗi (fault-tree analysis)</span> thuộc loại này.</div>
   </div>
   <p><b>Phân tích cây lỗi:</b> đặt mối nguy ở <b>gốc</b> cây, tìm các trạng thái hệ thống dẫn tới nó, nối bằng cổng <b>AND/OR</b>. Ví dụ mối nguy “tiêm sai liều insulin”: đo sai đường huyết, hệ thống bơm hỏng, tiêm sai thời điểm → các nguyên nhân gốc liên quan phần mềm là <b>lỗi thuật toán (algorithm error)</b> và <b>lỗi tính toán số học (arithmetic error)</b>.<span class="s">S23–25</span></p>
+  <figure class="dia"><figcaption>Cây lỗi của bơm insulin: mối nguy ở gốc, suy ngược xuống nguyên nhân; ô xanh là nguyên nhân gốc do phần mềm <span class="s">S23–25</span></figcaption><ul class="tree"><li><span class="nd root"><b>Incorrect insulin dose administered</b> <span>(tiêm sai liều insulin)</span></span><span class="gate">OR · hoặc</span><ul><li><span class="nd"><b>Incorrect sugar level measured</b> <span>(đo sai đường huyết)</span></span><span class="gate">OR · hoặc</span><ul><li><span class="nd"><b>Sensor failure</b> <span>(hỏng cảm biến)</span></span></li><li><span class="nd"><b>Sugar computation error</b> <span>(tính sai đường huyết)</span></span><span class="gate">OR · hoặc</span><ul><li><span class="nd sw"><b>Algorithm error</b> <span>(lỗi thuật toán)</span></span></li><li><span class="nd sw"><b>Arithmetic error</b> <span>(lỗi số học)</span></span></li></ul></li></ul></li><li><span class="nd"><b>Correct dose delivered at wrong time</b> <span>(đúng liều nhưng sai thời điểm)</span></span><ul><li><span class="nd"><b>Timer failure</b> <span>(hỏng bộ định giờ)</span></span></li></ul></li><li><span class="nd"><b>Delivery system failure</b> <span>(hệ thống bơm hỏng)</span></span><span class="gate">OR · hoặc</span><ul><li><span class="nd"><b>Insulin computation incorrect</b> <span>(tính sai liều insulin)</span></span><span class="gate">OR · hoặc</span><ul><li><span class="nd sw"><b>Algorithm error</b> <span>(lỗi thuật toán)</span></span></li><li><span class="nd sw"><b>Arithmetic error</b> <span>(lỗi số học)</span></span></li></ul></li><li><span class="nd"><b>Pump signals incorrect</b> <span>(tín hiệu điều khiển bơm sai)</span></span></li></ul></li></ul></li></ul></figure>
   <p><b>Giảm rủi ro:</b> dùng cả ba cách tránh mối nguy, phát hiện và loại bỏ mối nguy, hạn chế thiệt hại; thực tế thường <b>kết hợp</b>. Với bơm insulin: lỗi số học → viết bộ xử lý ngoại lệ cho từng loại lỗi; lỗi thuật toán → so liều vừa tính với liều trước đó hoặc với liều tối đa an toàn.<span class="s">S26–28</span></p>
   <p><b>Ví dụ yêu cầu an toàn:</b> SR1 không tiêm một liều vượt liều tối đa; SR2 không vượt tổng liều trong ngày; SR3 tự chẩn đoán phần cứng ít nhất 4 lần mỗi giờ; SR6 khi có báo động thì ngừng tiêm cho đến khi người dùng đặt lại (reset).<span class="s">S29</span></p>
   <p><b>Sổ theo dõi mối nguy (hazard log)</b> ghi lại các mối nguy suốt quá trình phát triển; các buổi <b>rà soát an toàn (safety reviews)</b> bám theo sổ này.<span class="s">S30–32</span></p>
@@ -658,8 +729,8 @@ header.top{box-shadow:inset 0 -1px 0 color-mix(in srgb,var(--accent) 30%,transpa
     <div class="mini"><b>Risk detection <span class="g">(phát hiện rủi ro)</span></b>Phát hiện và vô hiệu hóa rủi ro <b>trước khi</b> gây mất mát.</div>
     <div class="mini"><b>Risk mitigation <span class="g">(giảm nhẹ rủi ro)</span></b>Phục hồi, khôi phục tài sản <b>sau khi</b> đã mất mát.</div>
   </div>
-  <div class="flow"><b>Đánh giá rủi ro sơ bộ:</b><span>Asset identification</span><i>→</i><span>Asset value assessment</span><i>→</i><span>Exposure assessment</span><i>→</i><span>Threat identification</span><i>→</i><span>Attack assessment</span><i>→</i><span>Control identification</span><i>→</i><span>Feasibility assessment</span><i>→</i><span>Security requirements definition</span></div>
-  <p class="muted">Nghĩa lần lượt: xác định tài sản → định giá tài sản → đánh giá tổn thất → xác định mối đe dọa → đánh giá tấn công → xác định biện pháp kiểm soát → đánh giá tính khả thi → định nghĩa yêu cầu bảo mật.<span class="s">S34–35</span></p>
+  <figure class="dia"><figcaption>Đánh giá rủi ro bảo mật sơ bộ (8 bước, đọc theo số) <span class="s">S34–35</span></figcaption><ol class="steps w4" style="--n:4"><li><b>Asset identification</b><span>xác định tài sản</span></li><li><b>Asset value assessment</b><span>định giá tài sản</span></li><li><b>Exposure assessment</b><span>đánh giá tổn thất</span></li><li><b>Threat identification</b><span>xác định mối đe dọa</span></li><li><b>Attack assessment</b><span>đánh giá tấn công</span></li><li><b>Control identification</b><span>xác định biện pháp kiểm soát</span></li><li><b>Feasibility assessment</b><span>đánh giá tính khả thi</span></li><li><b>Security requirements definition</b><span>định nghĩa yêu cầu bảo mật</span></li></ol></figure>
+
   <p><b>Ví dụ Mentcare:</b> hệ thống thông tin và cơ sở dữ liệu bệnh nhân có giá trị cao; một hồ sơ riêng lẻ thường giá trị thấp (trừ hồ sơ người nổi tiếng). Yêu cầu đề ra: đầu buổi khám tải dữ liệu về vùng an toàn trên máy trạm, mã hóa, cuối buổi tải lên lại và xóa đi; ghi nhật ký thay đổi trên <b>một máy tách riêng khỏi máy chủ cơ sở dữ liệu</b>.<span class="s">S36–38</span></p>
   <p><b>Misuse cases</b> <span class="g">(tình huống lạm dụng)</span>: là <span class="key">các trường hợp cụ thể của mối đe dọa</span> (chặn bắt, gián đoạn, sửa đổi, làm giả). Ví dụ “chặn bắt dữ liệu truyền”: kẻ tấn công gắn thiết bị nghe lén mạng hoặc dựng <b>máy chủ giả mạo (spoof server)</b>; giảm thiểu bằng khóa phòng đặt thiết bị mạng, mã hóa, chứng chỉ số; yêu cầu dùng <b>SSL/https</b>.<span class="s">S39–43</span></p>
 
@@ -705,7 +776,7 @@ header.top{box-shadow:inset 0 -1px 0 color-mix(in srgb,var(--accent) 30%,transpa
   <div class="quote"><b>Resilience</b> của hệ thống là một <b>sự đánh giá (judgment)</b> về mức độ hệ thống duy trì được sự liên tục của các <b>dịch vụ quan trọng (critical services)</b> khi có các <b>sự cố gây gián đoạn (disruptive events)</b> như hỏng thiết bị hay tấn công mạng.<cite>Ch14 S3</cite></div>
   <p><b>Ý tưởng cốt lõi:</b> có những dịch vụ quan trọng; có những sự cố gây gián đoạn; và resilience là <span class="key">sự đánh giá: không có thước đo (metric), không đo được</span>, chỉ chuyên gia đánh giá.<span class="s">S4</span></p>
   <p><b>Giả định:</b> <span class="key">không thể tránh hoàn toàn mọi sự cố hệ thống</span>, nên tập trung vào hạn chế thiệt hại và phục hồi. Giả định rằng đội đã làm tốt reliability engineering, nên resilience nhấn mạnh vào lỗi do <b>tác nhân bên ngoài</b> (người vận hành thao tác sai, tấn công mạng).<span class="s">S5</span></p>
-  <div class="flow"><b>4R:</b><span>Recognition</span><i>→</i><span>Resistance</span><i>→</i><span>Recovery</span><i>→</i><span>Reinstatement</span></div>
+  <figure class="dia"><figcaption>4R: bốn hoạt động của resilience, theo thứ tự thời gian <span class="s">S6</span></figcaption><ol class="steps" style="--n:4"><li><b>Recognition</b><span>nhận biết</span><i>dấu hiệu sớm</i></li><li><b>Resistance</b><span>chống đỡ</span><i>giảm khả năng hỏng</i></li><li><b>Recovery</b><span>phục hồi</span><i>dịch vụ quan trọng</i></li><li><b>Reinstatement</b><span>khôi phục hoàn toàn</span><i>toàn bộ dịch vụ</i></li></ol></figure>
   <table><tr><th style="width:28%">Hoạt động</th><th>Ý nghĩa <span class="s">S6</span></th></tr>
   <tr><td><b>Recognition</b> <span class="g">(nhận biết)</span></td><td>Nhận ra <b>dấu hiệu sớm</b> của sự cố.</td></tr>
   <tr><td><b>Resistance</b> <span class="g">(chống đỡ)</span></td><td>Nếu phát hiện sớm thì dùng biện pháp chống đỡ để <b>giảm khả năng bị hỏng</b>.</td></tr>
@@ -719,20 +790,21 @@ header.top{box-shadow:inset 0 -1px 0 color-mix(in srgb,var(--accent) 30%,transpa
   <p><b>Nguyên nhân thất bại:</b> tổ chức không nhận ra vấn đề nghiêm trọng thế nào; thiết kế kém và áp dụng lỏng lẻo; con người bất cẩn; cân bằng sai giữa tính dễ dùng và bảo mật.<span class="s">S10</span></p>
   <p><b>Các mối đe dọa:</b> với tính bí mật (dữ liệu không hỏng nhưng bị lộ), với tính toàn vẹn (dữ liệu bị hỏng), với tính sẵn sàng (người dùng hợp lệ bị từ chối truy cập).<span class="s">S11</span> <b>Biện pháp kiểm soát:</b> xác thực (authentication), mã hóa (encryption), tường lửa (firewalls).<span class="s">S12</span></p>
   <p><b>Dư thừa và đa dạng trong an ninh mạng:</b> sao chép dữ liệu và phần mềm sang máy riêng → giúp <b>recovery và reinstatement</b>; xác thực nhiều bước bằng nhiều cách khác nhau → biện pháp <b>resistance</b>; máy chủ <span class="key">dư công suất (over-provisioned)</span>, tức mạnh hơn mức cần, để chịu được tấn công mà không bị chậm nghiêm trọng.<span class="s">S13</span></p>
-  <div class="flow"><b>Lập kế hoạch chống chịu tấn công mạng:</b><span>Asset classification</span><i>→</i><span>Threat identification</span><i>→</i><span>Threat recognition</span><i>→</i><span>Threat resistance</span><i>→</i><span>Asset recovery</span><i>→</i><span>Asset reinstatement</span></div>
-  <p class="muted">Nghĩa lần lượt: phân loại tài sản → xác định mối đe dọa → nhận biết mối đe dọa → chống đỡ mối đe dọa → phục hồi tài sản → khôi phục hoàn toàn tài sản.<span class="s">S15–16</span></p>
+  <figure class="dia"><figcaption>Lập kế hoạch chống chịu tấn công mạng (6 bước) <span class="s">S15–16</span></figcaption><ol class="steps w3" style="--n:3"><li><b>Asset classification</b><span>phân loại tài sản</span></li><li><b>Threat identification</b><span>xác định mối đe dọa</span></li><li><b>Threat recognition</b><span>nhận biết mối đe dọa</span></li><li><b>Threat resistance</b><span>chống đỡ mối đe dọa</span></li><li><b>Asset recovery</b><span>phục hồi tài sản</span></li><li><b>Asset reinstatement</b><span>khôi phục hoàn toàn tài sản</span></li></ol></figure>
+
 
   <h3 id="c7-3">3. Chống chịu ở mức kỹ thuật–xã hội và mô hình phô mai Thụy Sĩ</h3>
   <p class="intro">Con người chắc chắn sẽ mắc lỗi, nên cần nhiều lớp phòng thủ khác nhau để lỗi không lọt qua hết.</p>
   <p>Kỹ sư hệ thống nên <b>giả định con người chắc chắn sẽ mắc lỗi</b> và thiết kế các hàng rào ngăn chặn.<span class="s">S17</span> Dùng dư thừa và đa dạng để tạo ra <span class="key">nhiều lớp phòng thủ (defensive layers)</span>, mỗi lớp hoạt động theo một cách khác nhau.<span class="s">S19</span></p>
   <p><b>Mô hình phô mai Thụy Sĩ của Reason (Swiss Cheese Model):</b> các lớp phòng thủ giống những lát phô mai có lỗ (lỗ = điểm yếu). Các lỗ <b>luôn thay đổi</b> vị trí và kích thước theo điều kiện vận hành. Sự cố chỉ xảy ra khi <span class="key">các lỗ thẳng hàng nhau</span>, tức mọi lớp phòng thủ cùng thất bại.<span class="s">S20–21</span></p>
+  <figure class="dia"><figcaption>Mô hình phô mai Thụy Sĩ: mỗi lát là một lớp phòng thủ, mỗi lỗ là một điểm yếu <span class="s">S20–21</span></figcaption><svg class="wide" viewBox="0 0 340 190" role="img" aria-label="Mô hình phô mai Thụy Sĩ: sự cố chỉ xảy ra khi lỗ ở mọi lớp thẳng hàng"><defs><marker id="mG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah bad" d="M0 0L10 5L0 10z"/></marker><marker id="mH" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah " d="M0 0L10 5L0 10z"/></marker></defs><path class="cheese" d="M80 30l28 -14v130l-28 14z"/><ellipse class="hole" cx="94" cy="60" rx="6" ry="9"/><ellipse class="hole" cx="94" cy="92" rx="5" ry="8"/><ellipse class="hole" cx="94" cy="128" rx="4" ry="7"/><path class="cheese" d="M140 30l28 -14v130l-28 14z"/><ellipse class="hole" cx="154" cy="48" rx="4" ry="7"/><ellipse class="hole" cx="154" cy="92" rx="6" ry="9"/><ellipse class="hole" cx="154" cy="140" rx="5" ry="8"/><path class="cheese" d="M200 30l28 -14v130l-28 14z"/><ellipse class="hole" cx="214" cy="70" rx="5" ry="8"/><ellipse class="hole" cx="214" cy="92" rx="5" ry="8"/><ellipse class="hole" cx="214" cy="120" rx="4" ry="7"/><path class="cheese" d="M260 30l28 -14v130l-28 14z"/><ellipse class="hole" cx="274" cy="56" rx="4" ry="7"/><ellipse class="hole" cx="274" cy="92" rx="6" ry="9"/><ellipse class="hole" cx="274" cy="134" rx="5" ry="8"/><path class="ln bad" d="M14 92H330" marker-end="url(#mG)"/><path class="ln" d="M14 150H148" marker-end="url(#mH)"/><text class="t2" x="8" y="80" style="text-anchor:start">mối nguy</text><text class="t2" x="334" y="80" style="text-anchor:end;fill:var(--gold);font-weight:700">sự cố</text><text class="t2" x="8" y="174" style="text-anchor:start">bị lớp 2 chặn lại</text><text class="t2" x="94" y="12">lớp 1</text><text class="t2" x="154" y="12">lớp 2</text><text class="t2" x="214" y="12">lớp 3</text><text class="t2" x="274" y="12">lớp 4</text></svg><p class="dia-note">Sự cố chỉ lọt qua khi <b>các lỗ thẳng hàng</b> (mọi lớp cùng thất bại). Muốn tăng chống chịu: thêm lớp, dùng <b>lớp khác loại</b> để lỗ lệch nhau, thu nhỏ lỗ (giảm <b>latent conditions</b>).</p></figure>
   <p><b>Cách tăng khả năng chống chịu:</b> giảm khả năng xảy ra sự kiện bên ngoài; <b>thêm lớp phòng thủ</b>; dùng <b>nhiều loại hàng rào khác nhau</b> (để lỗ nằm ở những chỗ khác nhau); <b>giảm các điều kiện tiềm ẩn (latent conditions)</b>, tức giảm số lượng và kích thước các lỗ.<span class="s">S22</span></p>
 
   <h3 id="c7-4">4. Thiết kế hệ thống có khả năng chống chịu</h3>
   <p class="intro">Thiết kế bắt đầu từ việc xác định dịch vụ quan trọng, rồi xây các thành phần hỗ trợ đủ 4R.</p>
   <p>Hai việc chính: xác định <b>dịch vụ và tài sản quan trọng</b> (ví dụ với hệ điều phối xe cứu thương: nhận cuộc gọi và điều xe); thiết kế các thành phần hỗ trợ nhận biết, chống đỡ, phục hồi, khôi phục hoàn toàn (ví dụ <b>bộ đếm giờ giám sát (watchdog timer)</b> phát hiện hệ thống không còn phản hồi).<span class="s">S24</span></p>
-  <div class="flow"><b>Phân tích khả năng sống sót (survivable systems analysis):</b><span>System understanding</span><i>→</i><span>Critical service identification</span><i>→</i><span>Attack simulation</span><i>→</i><span>Survivability analysis</span></div>
-  <p class="muted">Nghĩa lần lượt: hiểu hệ thống → xác định dịch vụ quan trọng → mô phỏng tấn công → phân tích khả năng sống sót.<span class="s">S25–26</span></p>
+  <figure class="dia"><figcaption>Phân tích khả năng sống sót (survivable systems analysis) <span class="s">S25–26</span></figcaption><ol class="steps" style="--n:4"><li><b>System understanding</b><span>hiểu hệ thống</span></li><li><b>Critical service identification</b><span>xác định dịch vụ quan trọng</span></li><li><b>Attack simulation</b><span>mô phỏng tấn công</span></li><li><b>Survivability analysis</b><span>phân tích khả năng sống sót</span></li></ol></figure>
+
   <p>Bước phân tích khả năng sống sót: tìm các thành phần <b>vừa thiết yếu vừa có thể bị xâm phạm</b>, rồi đề ra chiến lược dựa trên chống đỡ, nhận biết và phục hồi.</p>
   <p><b>Các luồng công việc:</b> xác định yêu cầu chống chịu của doanh nghiệp; lập kế hoạch khôi phục hoàn toàn; xác định các kiểu hỏng và tấn công; lập kế hoạch phục hồi nhanh; <b>kiểm thử mọi khía cạnh</b> của kế hoạch.<span class="s">S29</span></p>
   <p><b>Ý chính cần nhớ:</b> lập kế hoạch với giả định sẽ có tấn công từ <b>cả người trong lẫn người ngoài</b>, và <b>một số cuộc tấn công sẽ thành công</b>; quy trình nên <b>linh hoạt</b>, vì tự động hóa quy trình quá mức có thể khiến con người khó xử lý sự cố; <span class="key">yêu cầu chống chịu của doanh nghiệp là điểm khởi đầu</span>.<span class="s">S41–42</span></p>
@@ -858,14 +930,14 @@ upd();
 // Tìm kiếm không dấu
 const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D").toLowerCase();
 const all = [...document.querySelectorAll("main p, main li, main tr, main .quote, main .trap, main .mini, main .ev")];
-const blocks = all.filter(b => !all.some(o => o!==b && b.contains(o)));
+const blocks = all.filter(b => !b.closest(".dia") && !all.some(o => o!==b && b.contains(o)));
 const original = new Map(blocks.map(b => [b, b.innerHTML]));
 let tmr;
 document.getElementById("q").addEventListener("input", e => {
   clearTimeout(tmr); tmr = setTimeout(() => {
     const k = norm(e.target.value.trim());
     blocks.forEach(b => { b.innerHTML = original.get(b); b.classList.remove("hidden-by-search"); });
-    document.querySelectorAll("section.chap, main h3, main h4, .hero").forEach(x => x.classList.remove("hidden-by-search"));
+    document.querySelectorAll("section.chap, main h3, main h4, .hero, .dia").forEach(x => x.classList.remove("hidden-by-search"));
     if (k.length < 2) return;
     // chỉ ẩn khối lá (không chứa khối con khớp)
     blocks.forEach(b => { if (!norm(b.textContent).includes(k)) b.classList.add("hidden-by-search"); });
@@ -876,6 +948,7 @@ document.getElementById("q").addEventListener("input", e => {
       sec.querySelectorAll("h3,h4").forEach(h => h.classList.add("hidden-by-search"));
     });
     document.querySelector(".hero").classList.add("hidden-by-search");
+    document.querySelectorAll(".dia").forEach(d => d.classList.add("hidden-by-search"));
   }, 150);
 });
 function highlight(el, k){
