@@ -1,0 +1,163 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "Một Sprint (≤ 1 tháng) và 4 sự kiện bên trong",
+  "locale": "vi",
+  "output": "sprint.html",
+  "quality_profile": "showcase",
+  "feedback_links": false,
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "layout": {
+  "mode": "auto"
+ },
+ "lanes": [
+  {
+   "id": "po",
+   "label": "Product Owner"
+  },
+  {
+   "id": "team",
+   "label": "Cả Scrum Team"
+  },
+  {
+   "id": "dev",
+   "label": "Developers"
+  }
+ ],
+ "mainPath": [
+  "pb",
+  "plan",
+  "daily",
+  "review",
+  "retro",
+  "next"
+ ],
+ "nodes": [
+  {
+   "id": "pb",
+   "lane": "po",
+   "type": "database",
+   "label": "Product Backlog",
+   "sublabel": "Sắp xếp theo giá trị",
+   "icon": "doc"
+  },
+  {
+   "id": "plan",
+   "lane": "team",
+   "type": "backend",
+   "label": "Sprint Planning",
+   "sublabel": "Why · What · How",
+   "tag": "≤ 8 giờ",
+   "icon": "calendar"
+  },
+  {
+   "id": "daily",
+   "lane": "dev",
+   "type": "backend",
+   "label": "Daily Scrum",
+   "sublabel": "Kiểm tra tiến độ tới Sprint Goal",
+   "tag": "15 phút / ngày",
+   "icon": "clock"
+  },
+  {
+   "id": "inc",
+   "lane": "dev",
+   "type": "database",
+   "label": "Increment",
+   "sublabel": "Đạt Definition of Done",
+   "icon": "success"
+  },
+  {
+   "id": "review",
+   "lane": "team",
+   "type": "backend",
+   "label": "Sprint Review",
+   "sublabel": "Xem sản phẩm cùng các bên liên quan",
+   "tag": "≤ 4 giờ",
+   "icon": "eye"
+  },
+  {
+   "id": "retro",
+   "lane": "team",
+   "type": "backend",
+   "label": "Sprint Retrospective",
+   "sublabel": "Cải tiến cách làm việc",
+   "tag": "≤ 3 giờ",
+   "icon": "sync"
+  },
+  {
+   "id": "next",
+   "lane": "team",
+   "type": "external",
+   "label": "Sprint kế tiếp",
+   "sublabel": "Bắt đầu ngay lập tức",
+   "icon": "start"
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "from": "pb",
+   "to": "plan",
+   "label": "chọn PBI",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e1",
+   "from": "plan",
+   "to": "daily",
+   "label": "Sprint Goal + Sprint Backlog",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e2",
+   "from": "daily",
+   "to": "inc",
+   "label": "làm việc mỗi ngày",
+   "role": "branch"
+  },
+  {
+   "id": "e3",
+   "from": "daily",
+   "to": "review",
+   "label": "hết thời gian Sprint",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e4",
+   "from": "inc",
+   "to": "review",
+   "label": "trình bày",
+   "variant": "dashed"
+  },
+  {
+   "id": "e5",
+   "from": "review",
+   "to": "retro",
+   "label": "áp chót → cuối",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e6",
+   "from": "retro",
+   "to": "next",
+   "label": "kết thúc Sprint",
+   "variant": "emphasis"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "amber",
+   "title": "Bẫy đề",
+   "items": [
+    "Review trước, Retrospective sau.",
+    "Chỉ Product Owner được hủy Sprint.",
+    "Backlog Refinement không phải sự kiện chính thức."
+   ]
+  }
+ ]
+}

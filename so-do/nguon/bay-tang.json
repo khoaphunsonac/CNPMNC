@@ -1,0 +1,178 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "7 tầng của hệ thống kỹ thuật–xã hội",
+  "locale": "vi",
+  "output": "bay-tang.html",
+  "quality_profile": "showcase",
+  "feedback_links": false,
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "layout": {
+  "mode": "grid",
+  "cols": 1,
+  "cellW": 340,
+  "cellH": 64,
+  "gapY": 48
+ },
+ "components": [
+  {
+   "id": "eq",
+   "type": "backend",
+   "label": "1. Thiết bị",
+   "sublabel": "Equipment",
+   "row": 6,
+   "col": 0,
+   "emphasis": false,
+   "size": [
+    300,
+    56
+   ]
+  },
+  {
+   "id": "os",
+   "type": "backend",
+   "label": "2. Hệ điều hành",
+   "sublabel": "Operating system",
+   "row": 5,
+   "col": 0,
+   "emphasis": false,
+   "size": [
+    300,
+    56
+   ]
+  },
+  {
+   "id": "cm",
+   "type": "backend",
+   "label": "3. Truyền thông & quản lý dữ liệu",
+   "sublabel": "Communications & data management · middleware",
+   "row": 4,
+   "col": 0,
+   "emphasis": true,
+   "size": [
+    300,
+    56
+   ]
+  },
+  {
+   "id": "ap",
+   "type": "backend",
+   "label": "4. Hệ thống ứng dụng",
+   "sublabel": "Application systems",
+   "row": 3,
+   "col": 0,
+   "emphasis": false,
+   "size": [
+    300,
+    56
+   ]
+  },
+  {
+   "id": "bp",
+   "type": "external",
+   "label": "5. Quy trình nghiệp vụ",
+   "sublabel": "Business processes",
+   "row": 2,
+   "col": 0,
+   "emphasis": false,
+   "size": [
+    300,
+    56
+   ]
+  },
+  {
+   "id": "org",
+   "type": "external",
+   "label": "6. Tổ chức",
+   "sublabel": "Organizations",
+   "row": 1,
+   "col": 0,
+   "emphasis": false,
+   "size": [
+    300,
+    56
+   ]
+  },
+  {
+   "id": "soc",
+   "type": "external",
+   "label": "7. Xã hội",
+   "sublabel": "Society · luật pháp, quy định, văn hóa",
+   "row": 0,
+   "col": 0,
+   "emphasis": false,
+   "size": [
+    300,
+    56
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "u0",
+   "from": "eq",
+   "to": "os",
+   "label": "phục vụ tầng trên"
+  },
+  {
+   "id": "u1",
+   "from": "os",
+   "to": "cm"
+  },
+  {
+   "id": "u2",
+   "from": "cm",
+   "to": "ap"
+  },
+  {
+   "id": "u3",
+   "from": "ap",
+   "to": "bp"
+  },
+  {
+   "id": "u4",
+   "from": "bp",
+   "to": "org"
+  },
+  {
+   "id": "u5",
+   "from": "org",
+   "to": "soc"
+  }
+ ],
+ "boundaries": [
+  {
+   "kind": "region",
+   "label": "Tầng xã hội",
+   "wraps": [
+    "bp",
+    "org",
+    "soc"
+   ]
+  },
+  {
+   "kind": "region",
+   "label": "Tầng kỹ thuật",
+   "wraps": [
+    "eq",
+    "os",
+    "cm",
+    "ap"
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "dot": "violet",
+   "title": "Thiết kế tổng thể",
+   "items": [
+    "Thay đổi lan giữa các tầng: luật đổi → quy trình đổi → phần mềm đổi.",
+    "Giữ lỗi phần mềm không lan ra tầng bao quanh."
+   ]
+  }
+ ]
+}

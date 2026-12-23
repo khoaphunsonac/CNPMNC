@@ -1,0 +1,112 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Self-monitoring (tự giám sát)",
+  "locale": "vi",
+  "output": "tu-giam-sat.html",
+  "quality_profile": "showcase",
+  "feedback_links": false,
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "layout": {
+  "mode": "auto"
+ },
+ "components": [
+  {
+   "id": "in",
+   "type": "external",
+   "label": "Giá trị vào",
+   "sublabel": "Input value",
+   "icon": "download"
+  },
+  {
+   "id": "k1",
+   "type": "backend",
+   "label": "Kênh 1",
+   "sublabel": "HW + SW loại A"
+  },
+  {
+   "id": "k2",
+   "type": "backend",
+   "label": "Kênh 2",
+   "sublabel": "HW + SW loại B"
+  },
+  {
+   "id": "cmp",
+   "type": "security",
+   "label": "Bộ so sánh",
+   "sublabel": "Comparator",
+   "emphasis": true,
+   "icon": "filter"
+  },
+  {
+   "id": "out",
+   "type": "frontend",
+   "label": "Giá trị ra",
+   "sublabel": "Kết quả khi hai kênh khớp",
+   "icon": "success"
+  },
+  {
+   "id": "err",
+   "type": "security",
+   "label": "Báo lỗi",
+   "sublabel": "Failure exception khi khác nhau",
+   "icon": "failure"
+  }
+ ],
+ "connections": [
+  {
+   "id": "a1",
+   "from": "in",
+   "to": "k1",
+   "label": "cùng đầu vào"
+  },
+  {
+   "id": "a2",
+   "from": "in",
+   "to": "k2",
+   "label": "cùng đầu vào"
+  },
+  {
+   "id": "a3",
+   "from": "k1",
+   "to": "cmp",
+   "label": "kết quả 1",
+   "variant": "emphasis"
+  },
+  {
+   "id": "a4",
+   "from": "k2",
+   "to": "cmp",
+   "label": "kết quả 2",
+   "variant": "emphasis"
+  },
+  {
+   "id": "a5",
+   "from": "cmp",
+   "to": "out",
+   "label": "khớp",
+   "variant": "emphasis"
+  },
+  {
+   "id": "a6",
+   "from": "cmp",
+   "to": "err",
+   "label": "khác nhau",
+   "variant": "security"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "cyan",
+   "title": "Airbus",
+   "items": [
+    "Cần availability cao thì chạy song song nhiều hệ tự giám sát.",
+    "Hệ điều khiển bay Airbus có 5 máy tính."
+   ]
+  }
+ ]
+}

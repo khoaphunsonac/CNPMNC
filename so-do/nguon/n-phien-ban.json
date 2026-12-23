@@ -1,0 +1,114 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "N-version programming (lập trình N phiên bản)",
+  "locale": "vi",
+  "output": "n-phien-ban.html",
+  "quality_profile": "showcase",
+  "feedback_links": false,
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "layout": {
+  "mode": "auto"
+ },
+ "components": [
+  {
+   "id": "in",
+   "type": "external",
+   "label": "Giá trị vào",
+   "sublabel": "Input",
+   "icon": "download"
+  },
+  {
+   "id": "v2",
+   "type": "backend",
+   "label": "Phiên bản 2",
+   "sublabel": "Đội B viết"
+  },
+  {
+   "id": "v1",
+   "type": "backend",
+   "label": "Phiên bản 1",
+   "sublabel": "Đội A viết"
+  },
+  {
+   "id": "v3",
+   "type": "backend",
+   "label": "Phiên bản 3",
+   "sublabel": "Đội C viết"
+  },
+  {
+   "id": "vote",
+   "type": "security",
+   "label": "Bộ biểu quyết",
+   "sublabel": "Output selector · voting",
+   "emphasis": true,
+   "icon": "decision"
+  },
+  {
+   "id": "out",
+   "type": "frontend",
+   "label": "Kết quả đa số",
+   "sublabel": "Bản khác biệt bị loại",
+   "icon": "success"
+  }
+ ],
+ "connections": [
+  {
+   "id": "b1",
+   "from": "in",
+   "to": "v1"
+  },
+  {
+   "id": "b2",
+   "from": "in",
+   "to": "v2"
+  },
+  {
+   "id": "b3",
+   "from": "in",
+   "to": "v3"
+  },
+  {
+   "id": "b4",
+   "from": "v1",
+   "to": "vote",
+   "label": "kết quả",
+   "variant": "emphasis"
+  },
+  {
+   "id": "b5",
+   "from": "v2",
+   "to": "vote",
+   "label": "kết quả",
+   "variant": "emphasis"
+  },
+  {
+   "id": "b6",
+   "from": "v3",
+   "to": "vote",
+   "label": "kết quả",
+   "variant": "emphasis"
+  },
+  {
+   "id": "b7",
+   "from": "vote",
+   "to": "out",
+   "label": "lấy đa số",
+   "variant": "emphasis"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "amber",
+   "title": "Ghi nhớ",
+   "items": [
+    "Số phiên bản lẻ, thường là 3; ý tưởng lấy từ TMR phần cứng.",
+    "Lỗi đặc tả vẫn ảnh hưởng mọi phiên bản."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,100 @@
+{
+ "schema_version": 1,
+ "diagram_type": "tree",
+ "meta": {
+  "title": "Cây lỗi bơm insulin (Fault tree)",
+  "locale": "vi",
+  "output": "cay-loi.html",
+  "quality_profile": "showcase",
+  "feedback_links": false
+ },
+ "layout": {
+  "direction": "down",
+  "nodeW": 200,
+  "nodeMaxW": 240
+ },
+ "nodes": [
+  {
+   "id": "root",
+   "label": "Tiêm sai liều",
+   "sublabel": "Incorrect insulin dose · mối nguy gốc · OR",
+   "emphasis": true
+  },
+  {
+   "id": "sugar",
+   "parent": "root",
+   "label": "Đo sai đường huyết",
+   "sublabel": "Incorrect sugar level · OR"
+  },
+  {
+   "id": "time",
+   "parent": "root",
+   "label": "Đúng liều, sai thời điểm",
+   "sublabel": "Dose at wrong time"
+  },
+  {
+   "id": "deliv",
+   "parent": "root",
+   "label": "Hệ thống bơm hỏng",
+   "sublabel": "Delivery system failure · OR"
+  },
+  {
+   "id": "sensor",
+   "parent": "sugar",
+   "label": "Hỏng cảm biến",
+   "sublabel": "Sensor failure"
+  },
+  {
+   "id": "sugarcomp",
+   "parent": "sugar",
+   "label": "Tính sai đường huyết",
+   "sublabel": "Sugar computation · OR"
+  },
+  {
+   "id": "alg1",
+   "parent": "sugarcomp",
+   "label": "Lỗi thuật toán",
+   "sublabel": "Algorithm error · phần mềm",
+   "emphasis": true
+  },
+  {
+   "id": "ari1",
+   "parent": "sugarcomp",
+   "label": "Lỗi số học",
+   "sublabel": "Arithmetic error · phần mềm",
+   "emphasis": true
+  },
+  {
+   "id": "timer",
+   "parent": "time",
+   "label": "Hỏng bộ định giờ",
+   "sublabel": "Timer failure"
+  },
+  {
+   "id": "inscomp",
+   "parent": "deliv",
+   "label": "Tính sai liều insulin",
+   "sublabel": "Insulin computation · OR"
+  },
+  {
+   "id": "pump",
+   "parent": "deliv",
+   "label": "Tín hiệu bơm sai",
+   "sublabel": "Pump signals incorrect"
+  },
+  {
+   "id": "alg2",
+   "parent": "inscomp",
+   "label": "Lỗi thuật toán",
+   "sublabel": "Algorithm error · phần mềm",
+   "emphasis": true
+  },
+  {
+   "id": "ari2",
+   "parent": "inscomp",
+   "label": "Lỗi số học",
+   "sublabel": "Arithmetic error · phần mềm",
+   "emphasis": true
+  }
+ ]
+}

@@ -1,0 +1,111 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Protection system (hệ thống bảo vệ)",
+  "locale": "vi",
+  "output": "bao-ve.html",
+  "quality_profile": "showcase",
+  "feedback_links": false,
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "layout": {
+  "mode": "auto"
+ },
+ "components": [
+  {
+   "id": "env",
+   "type": "external",
+   "label": "Môi trường hệ thống",
+   "sublabel": "System environment",
+   "icon": "globe"
+  },
+  {
+   "id": "sens",
+   "type": "frontend",
+   "label": "Cảm biến",
+   "sublabel": "Sensors",
+   "icon": "eye"
+  },
+  {
+   "id": "ctl",
+   "type": "backend",
+   "label": "Hệ điều khiển",
+   "sublabel": "Control system"
+  },
+  {
+   "id": "prot",
+   "type": "security",
+   "label": "Hệ bảo vệ",
+   "sublabel": "Protection system · đơn giản hơn, công nghệ khác",
+   "emphasis": true
+  },
+  {
+   "id": "act",
+   "type": "backend",
+   "label": "Bộ chấp hành",
+   "sublabel": "Actuators",
+   "icon": "tool"
+  },
+  {
+   "id": "eq",
+   "type": "external",
+   "label": "Thiết bị",
+   "sublabel": "Controlled equipment"
+  }
+ ],
+ "connections": [
+  {
+   "id": "c1",
+   "from": "env",
+   "to": "sens",
+   "label": "đo"
+  },
+  {
+   "id": "c2",
+   "from": "sens",
+   "to": "ctl",
+   "label": "dữ liệu đo",
+   "variant": "emphasis"
+  },
+  {
+   "id": "c3",
+   "from": "ctl",
+   "to": "act",
+   "label": "lệnh thường",
+   "variant": "emphasis"
+  },
+  {
+   "id": "c4",
+   "from": "sens",
+   "to": "prot",
+   "label": "giám sát độc lập",
+   "variant": "security"
+  },
+  {
+   "id": "c5",
+   "from": "prot",
+   "to": "act",
+   "label": "lệnh khẩn cấp",
+   "variant": "security"
+  },
+  {
+   "id": "c6",
+   "from": "act",
+   "to": "eq",
+   "label": "tác động"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "rose",
+   "title": "Vì sao là dư thừa",
+   "items": [
+    "Hệ bảo vệ lặp lại chức năng giám sát của hệ điều khiển.",
+    "Dùng công nghệ khác và đơn giản hơn để không chung lỗi."
+   ]
+  }
+ ]
+}

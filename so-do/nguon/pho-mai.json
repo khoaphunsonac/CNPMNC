@@ -1,0 +1,124 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Mô hình phô mai Thụy Sĩ (Swiss Cheese Model)",
+  "locale": "vi",
+  "output": "pho-mai.html",
+  "quality_profile": "showcase",
+  "feedback_links": false,
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "layout": {
+  "mode": "auto"
+ },
+ "components": [
+  {
+   "id": "hz",
+   "type": "external",
+   "label": "Mối nguy",
+   "sublabel": "Lỗi người, sự kiện bên ngoài",
+   "icon": "bell"
+  },
+  {
+   "id": "l1",
+   "type": "backend",
+   "label": "Lớp phòng thủ 1",
+   "sublabel": "Có lỗ = điểm yếu"
+  },
+  {
+   "id": "l2",
+   "type": "backend",
+   "label": "Lớp phòng thủ 2",
+   "sublabel": "Có lỗ = điểm yếu"
+  },
+  {
+   "id": "l3",
+   "type": "backend",
+   "label": "Lớp phòng thủ 3",
+   "sublabel": "Có lỗ = điểm yếu"
+  },
+  {
+   "id": "acc",
+   "type": "security",
+   "label": "Sự cố",
+   "sublabel": "Chỉ khi các lỗ thẳng hàng",
+   "emphasis": true,
+   "icon": "failure"
+  },
+  {
+   "id": "stop",
+   "type": "frontend",
+   "label": "Bị chặn lại",
+   "sublabel": "Gặp phần đặc của một lớp",
+   "icon": "success"
+  }
+ ],
+ "connections": [
+  {
+   "id": "d1",
+   "from": "hz",
+   "to": "l1",
+   "label": "lọt qua lỗ",
+   "variant": "security"
+  },
+  {
+   "id": "d2",
+   "from": "l1",
+   "to": "l2",
+   "label": "lọt qua lỗ",
+   "variant": "security"
+  },
+  {
+   "id": "d3",
+   "from": "l2",
+   "to": "l3",
+   "label": "lọt qua lỗ",
+   "variant": "security"
+  },
+  {
+   "id": "d4",
+   "from": "l3",
+   "to": "acc",
+   "label": "mọi lớp cùng thất bại",
+   "variant": "security"
+  },
+  {
+   "id": "d5",
+   "from": "l1",
+   "to": "stop",
+   "label": "không trúng lỗ",
+   "variant": "dashed"
+  }
+ ],
+ "boundaries": [
+  {
+   "kind": "region",
+   "label": "Các lớp khác loại nhau (dư thừa + đa dạng)",
+   "wraps": [
+    "l1",
+    "l2",
+    "l3"
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "dot": "emerald",
+   "title": "Tăng khả năng chống chịu",
+   "items": [
+    "Thêm lớp; dùng lớp khác loại để lỗ lệch nhau.",
+    "Thu nhỏ lỗ: giảm latent conditions (điều kiện tiềm ẩn)."
+   ]
+  },
+  {
+   "dot": "rose",
+   "title": "Lỗ luôn thay đổi",
+   "items": [
+    "Vị trí và kích thước lỗ đổi theo điều kiện vận hành."
+   ]
+  }
+ ]
+}
